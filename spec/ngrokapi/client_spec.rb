@@ -14,6 +14,12 @@ RSpec.describe NgrokAPI::Client do
     end
   end
 
+  describe "#personal_access_tokens" do
+    it "returns an instance of the PersonalAccessTokensClient" do
+      expect(@client.personal_access_tokens.class).to eq(NgrokAPI::Services::PersonalAccessTokensClient)
+    end
+  end
+
   describe "#agent_ingresses" do
     it "returns an instance of the AgentIngressesClient" do
       expect(@client.agent_ingresses.class).to eq(NgrokAPI::Services::AgentIngressesClient)

@@ -56,7 +56,7 @@ module NgrokAPI
       ##
       # Delete an SSH Host Certificate
       #
-      # https://ngrok.com/docs/api#api-ssh-host-certificates-delete
+      # https://ngrok.com/docs/api-reference/sshhostcertificates/delete
       def delete
         @client.delete(
           id: @id
@@ -66,7 +66,7 @@ module NgrokAPI
       ##
       # Update an SSH Host Certificate
       #
-      # https://ngrok.com/docs/api#api-ssh-host-certificates-update
+      # https://ngrok.com/docs/api-reference/sshhostcertificates/update
       def update(
         description: nil,
         metadata: nil

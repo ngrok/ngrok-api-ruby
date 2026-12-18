@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-https-edge-tls-termination-module
+    # https://ngrok.com/docs/api-reference/httpsedgetlsterminationmodule
     class HTTPSEdgeTLSTerminationModuleClient
       # The API path for the requests
       PATH = '/edges/https/%{id}/tls_termination'
@@ -21,7 +21,7 @@ module NgrokAPI
       # @param [EndpointTLSTerminationAtEdge] a_module
       # @return [NgrokAPI::Models::EndpointTLSTermination] result from the API request
       #
-      # https://ngrok.com/docs/api#api-https-edge-tls-termination-module-replace
+      # https://ngrok.com/docs/api-reference/httpsedgetlsterminationmodule/replace
       def replace(id: "", a_module: nil)
         path = '/edges/https/%{id}/tls_termination'
         replacements = {
@@ -37,7 +37,7 @@ module NgrokAPI
       # @param [EndpointTLSTerminationAtEdge] a_module
       # @return [NgrokAPI::Models::EndpointTLSTermination] result from the API request
       #
-      # https://ngrok.com/docs/api#api-https-edge-tls-termination-module-replace
+      # https://ngrok.com/docs/api-reference/httpsedgetlsterminationmodule/replace
       def replace!(id: "", a_module: nil)
         path = '/edges/https/%{id}/tls_termination'
         replacements = {
@@ -52,7 +52,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EndpointTLSTermination] result from the API request
       #
-      # https://ngrok.com/docs/api#api-https-edge-tls-termination-module-get
+      # https://ngrok.com/docs/api-reference/httpsedgetlsterminationmodule/get
       def get(id: "")
         path = '/edges/https/%{id}/tls_termination'
         replacements = {
@@ -67,7 +67,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EndpointTLSTermination] result from the API request
       #
-      # https://ngrok.com/docs/api#api-https-edge-tls-termination-module-get
+      # https://ngrok.com/docs/api-reference/httpsedgetlsterminationmodule/get
       def get!(id: "")
         path = '/edges/https/%{id}/tls_termination'
         replacements = {
@@ -82,7 +82,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-https-edge-tls-termination-module-delete
+      # https://ngrok.com/docs/api-reference/httpsedgetlsterminationmodule/delete
       def delete(id: "")
         path = '/edges/https/%{id}/tls_termination'
         replacements = {
@@ -95,7 +95,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-https-edge-tls-termination-module-delete
+      # https://ngrok.com/docs/api-reference/httpsedgetlsterminationmodule/delete
       def delete!(id: "")
         path = '/edges/https/%{id}/tls_termination'
         replacements = {

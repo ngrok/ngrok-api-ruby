@@ -12,7 +12,7 @@ module NgrokAPI
     #  requests, log in to the dashboard, start ngrok agents, and connect to your
     #  public-facing endpoints.
     #
-    # https://ngrok.com/docs/api#api-ip-restrictions
+    # https://ngrok.com/docs/api-reference/iprestrictions
     class IPRestrictionsClient
       # The API path for the requests
       PATH = '/ip_restrictions'
@@ -35,7 +35,7 @@ module NgrokAPI
       # @param [List<string>] ip_policy_ids the set of IP policy identifiers that are used to enforce the restriction
       # @return [NgrokAPI::Models::IPRestriction] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-restrictions-create
+      # https://ngrok.com/docs/api-reference/iprestrictions/create
       def create(description: "", metadata: "", enforced: False, type:, ip_policy_ids:)
         path = '/ip_restrictions'
         replacements = {
@@ -61,7 +61,7 @@ module NgrokAPI
       # @param [List<string>] ip_policy_ids the set of IP policy identifiers that are used to enforce the restriction
       # @return [NgrokAPI::Models::IPRestriction] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-restrictions-create
+      # https://ngrok.com/docs/api-reference/iprestrictions/create
       def create!(description: "", metadata: "", enforced: False, type:, ip_policy_ids:)
         path = '/ip_restrictions'
         replacements = {
@@ -82,7 +82,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-restrictions-delete
+      # https://ngrok.com/docs/api-reference/iprestrictions/delete
       def delete(id: "")
         path = '/ip_restrictions/%{id}'
         replacements = {
@@ -98,7 +98,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-restrictions-delete
+      # https://ngrok.com/docs/api-reference/iprestrictions/delete
       def delete!(id: "")
         path = '/ip_restrictions/%{id}'
         replacements = {
@@ -113,7 +113,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::IPRestriction] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-restrictions-get
+      # https://ngrok.com/docs/api-reference/iprestrictions/get
       def get(id: "")
         path = '/ip_restrictions/%{id}'
         replacements = {
@@ -131,7 +131,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::IPRestriction] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-restrictions-get
+      # https://ngrok.com/docs/api-reference/iprestrictions/get
       def get!(id: "")
         path = '/ip_restrictions/%{id}'
         replacements = {
@@ -151,7 +151,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-restrictions-list
+      # https://ngrok.com/docs/api-reference/iprestrictions/list
       def list(
         before_id: nil,
         limit: nil,
@@ -184,7 +184,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-restrictions-list
+      # https://ngrok.com/docs/api-reference/iprestrictions/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -219,7 +219,7 @@ module NgrokAPI
       # @param [List<string>] ip_policy_ids the set of IP policy identifiers that are used to enforce the restriction
       # @return [NgrokAPI::Models::IPRestriction] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-restrictions-update
+      # https://ngrok.com/docs/api-reference/iprestrictions/update
       def update(id: "", description: nil, metadata: nil, enforced: nil, ip_policy_ids: [])
         path = '/ip_restrictions/%{id}'
         replacements = {
@@ -245,7 +245,7 @@ module NgrokAPI
       # @param [List<string>] ip_policy_ids the set of IP policy identifiers that are used to enforce the restriction
       # @return [NgrokAPI::Models::IPRestriction] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-restrictions-update
+      # https://ngrok.com/docs/api-reference/iprestrictions/update
       def update!(id: "", description: nil, metadata: nil, enforced: nil, ip_policy_ids: [])
         path = '/ip_restrictions/%{id}'
         replacements = {

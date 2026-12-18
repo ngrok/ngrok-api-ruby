@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-edges-https
+    # https://ngrok.com/docs/api-reference/edgeshttps
     class EdgesHTTPSClient
       # The API path for the requests
       PATH = '/edges/https'
@@ -28,7 +28,7 @@ module NgrokAPI
       # @param [EndpointTLSTerminationAtEdge] tls_termination
       # @return [NgrokAPI::Models::HTTPSEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-create
+      # https://ngrok.com/docs/api-reference/edgeshttps/create
       def create(description: "", metadata: "", hostports: nil, mutual_tls: nil, tls_termination: nil)
         path = '/edges/https'
         replacements = {
@@ -54,7 +54,7 @@ module NgrokAPI
       # @param [EndpointTLSTerminationAtEdge] tls_termination
       # @return [NgrokAPI::Models::HTTPSEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-create
+      # https://ngrok.com/docs/api-reference/edgeshttps/create
       def create!(description: "", metadata: "", hostports: nil, mutual_tls: nil, tls_termination: nil)
         path = '/edges/https'
         replacements = {
@@ -75,7 +75,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::HTTPSEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-get
+      # https://ngrok.com/docs/api-reference/edgeshttps/get
       def get(id: "")
         path = '/edges/https/%{id}'
         replacements = {
@@ -93,7 +93,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::HTTPSEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-get
+      # https://ngrok.com/docs/api-reference/edgeshttps/get
       def get!(id: "")
         path = '/edges/https/%{id}'
         replacements = {
@@ -112,7 +112,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-list
+      # https://ngrok.com/docs/api-reference/edgeshttps/list
       def list(
         before_id: nil,
         limit: nil,
@@ -142,7 +142,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-list
+      # https://ngrok.com/docs/api-reference/edgeshttps/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -179,7 +179,7 @@ module NgrokAPI
       # @param [EndpointTLSTerminationAtEdge] tls_termination
       # @return [NgrokAPI::Models::HTTPSEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-update
+      # https://ngrok.com/docs/api-reference/edgeshttps/update
       def update(id: "", description: nil, metadata: nil, hostports: nil, mutual_tls: nil, tls_termination: nil)
         path = '/edges/https/%{id}'
         replacements = {
@@ -210,7 +210,7 @@ module NgrokAPI
       # @param [EndpointTLSTerminationAtEdge] tls_termination
       # @return [NgrokAPI::Models::HTTPSEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-update
+      # https://ngrok.com/docs/api-reference/edgeshttps/update
       def update!(id: "", description: nil, metadata: nil, hostports: nil, mutual_tls: nil, tls_termination: nil)
         path = '/edges/https/%{id}'
         replacements = {
@@ -232,7 +232,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-delete
+      # https://ngrok.com/docs/api-reference/edgeshttps/delete
       def delete(id: "")
         path = '/edges/https/%{id}'
         replacements = {
@@ -248,7 +248,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-delete
+      # https://ngrok.com/docs/api-reference/edgeshttps/delete
       def delete!(id: "")
         path = '/edges/https/%{id}'
         replacements = {

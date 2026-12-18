@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-tcp-edge-traffic-policy-module
+    # https://ngrok.com/docs/api-reference/tcpedgetrafficpolicymodule
     class TCPEdgeTrafficPolicyModuleClient
       # The API path for the requests
       PATH = '/edges/tcp/%{id}/traffic_policy'
@@ -21,7 +21,7 @@ module NgrokAPI
       # @param [EndpointTrafficPolicy] a_module
       # @return [NgrokAPI::Models::EndpointTrafficPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-traffic-policy-module-replace
+      # https://ngrok.com/docs/api-reference/tcpedgetrafficpolicymodule/replace
       def replace(id: "", a_module: nil)
         path = '/edges/tcp/%{id}/traffic_policy'
         replacements = {
@@ -37,7 +37,7 @@ module NgrokAPI
       # @param [EndpointTrafficPolicy] a_module
       # @return [NgrokAPI::Models::EndpointTrafficPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-traffic-policy-module-replace
+      # https://ngrok.com/docs/api-reference/tcpedgetrafficpolicymodule/replace
       def replace!(id: "", a_module: nil)
         path = '/edges/tcp/%{id}/traffic_policy'
         replacements = {
@@ -52,7 +52,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EndpointTrafficPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-traffic-policy-module-get
+      # https://ngrok.com/docs/api-reference/tcpedgetrafficpolicymodule/get
       def get(id: "")
         path = '/edges/tcp/%{id}/traffic_policy'
         replacements = {
@@ -67,7 +67,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EndpointTrafficPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-traffic-policy-module-get
+      # https://ngrok.com/docs/api-reference/tcpedgetrafficpolicymodule/get
       def get!(id: "")
         path = '/edges/tcp/%{id}/traffic_policy'
         replacements = {
@@ -82,7 +82,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-traffic-policy-module-delete
+      # https://ngrok.com/docs/api-reference/tcpedgetrafficpolicymodule/delete
       def delete(id: "")
         path = '/edges/tcp/%{id}/traffic_policy'
         replacements = {
@@ -95,7 +95,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-traffic-policy-module-delete
+      # https://ngrok.com/docs/api-reference/tcpedgetrafficpolicymodule/delete
       def delete!(id: "")
         path = '/edges/tcp/%{id}/traffic_policy'
         replacements = {

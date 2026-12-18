@@ -22,11 +22,13 @@ RSpec.describe NgrokAPI::Services::ServiceUsersClient do
       data = {}
       data[:name] = "New name"
       data[:active] = "New active"
+      data[:roles] = "New roles"
       expect(@client).to receive(:post).with(path % replacements, data: data).
         and_return(service_user_result)
       result = @service_users_client.create(
         name: "New name",
-        active: "New active"
+        active: "New active",
+        roles: "New roles"
       )
       expect(result.class).to eq(NgrokAPI::Models::ServiceUser)
     end
@@ -40,11 +42,13 @@ RSpec.describe NgrokAPI::Services::ServiceUsersClient do
       data = {}
       data[:name] = "New name"
       data[:active] = "New active"
+      data[:roles] = "New roles"
       expect(@client).to receive(:post).with(path % replacements, data: data).
         and_return(service_user_result)
       result = @service_users_client.create(
         name: "New name",
-        active: "New active"
+        active: "New active",
+        roles: "New roles"
       )
       expect(result.class).to eq(NgrokAPI::Models::ServiceUser)
       # expect(result.id).to eq(service_user_result["id"])
@@ -144,12 +148,14 @@ RSpec.describe NgrokAPI::Services::ServiceUsersClient do
       data = {}
       data[:name] = "New name"
       data[:active] = "New active"
+      data[:roles] = "New roles"
       expect(@client).to receive(:patch).with(path % replacements, data: data).
         and_return(service_user_result)
       result = @service_users_client.update(
         id: service_user_result["id"],
         name: "New name",
-        active: "New active"
+        active: "New active",
+        roles: "New roles"
       )
       expect(result.class).to eq(NgrokAPI::Models::ServiceUser)
     end
@@ -164,12 +170,14 @@ RSpec.describe NgrokAPI::Services::ServiceUsersClient do
       data = {}
       data[:name] = "New name"
       data[:active] = "New active"
+      data[:roles] = "New roles"
       expect(@client).to receive(:patch).with(path % replacements, data: data).
         and_return(service_user_result)
       result = @service_users_client.update(
         id: service_user_result["id"],
         name: "New name",
-        active: "New active"
+        active: "New active",
+        roles: "New roles"
       )
       expect(result.class).to eq(NgrokAPI::Models::ServiceUser)
       # expect(result.id).to eq(service_user_result["id"])

@@ -77,7 +77,7 @@ module NgrokAPI
       # will completely replace the existing value. There is no way to delete an
       # existing module via this API, instead use the delete module API.
       #
-      # https://ngrok.com/docs/api#api-edges-https-routes-update
+      # https://ngrok.com/docs/api-reference/edgeshttpsroutes/update
       def update(
         match_type: "",
         match: "",
@@ -140,7 +140,7 @@ module NgrokAPI
       ##
       # Delete an HTTPS Edge Route by ID
       #
-      # https://ngrok.com/docs/api#api-edges-https-routes-delete
+      # https://ngrok.com/docs/api-reference/edgeshttpsroutes/delete
       def delete(
       )
         @client.delete(

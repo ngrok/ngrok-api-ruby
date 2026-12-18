@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-http-response-backends
+    # https://ngrok.com/docs/api-reference/httpresponsebackends
     class HTTPResponseBackendsClient
       # The API path for the requests
       PATH = '/backends/http_response'
@@ -26,7 +26,7 @@ module NgrokAPI
       # @param [int32] status_code status code to return
       # @return [NgrokAPI::Models::HTTPResponseBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-http-response-backends-create
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/create
       def create(description: "", metadata: "", body: "", headers: {}, status_code: nil)
         path = '/backends/http_response'
         replacements = {
@@ -49,7 +49,7 @@ module NgrokAPI
       # @param [int32] status_code status code to return
       # @return [NgrokAPI::Models::HTTPResponseBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-http-response-backends-create
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/create
       def create!(description: "", metadata: "", body: "", headers: {}, status_code: nil)
         path = '/backends/http_response'
         replacements = {
@@ -68,7 +68,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-http-response-backends-delete
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/delete
       def delete(id: "")
         path = '/backends/http_response/%{id}'
         replacements = {
@@ -81,7 +81,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-http-response-backends-delete
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/delete
       def delete!(id: "")
         path = '/backends/http_response/%{id}'
         replacements = {
@@ -94,7 +94,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::HTTPResponseBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-http-response-backends-get
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/get
       def get(id: "")
         path = '/backends/http_response/%{id}'
         replacements = {
@@ -109,7 +109,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::HTTPResponseBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-http-response-backends-get
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/get
       def get!(id: "")
         path = '/backends/http_response/%{id}'
         replacements = {
@@ -126,7 +126,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-http-response-backends-list
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/list
       def list(
         before_id: nil,
         limit: nil,
@@ -153,7 +153,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-http-response-backends-list
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -185,7 +185,7 @@ module NgrokAPI
       # @param [int32] status_code status code to return
       # @return [NgrokAPI::Models::HTTPResponseBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-http-response-backends-update
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/update
       def update(id: "", description: nil, metadata: nil, body: nil, headers: nil, status_code: nil)
         path = '/backends/http_response/%{id}'
         replacements = {
@@ -210,7 +210,7 @@ module NgrokAPI
       # @param [int32] status_code status code to return
       # @return [NgrokAPI::Models::HTTPResponseBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-http-response-backends-update
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/update
       def update!(id: "", description: nil, metadata: nil, body: nil, headers: nil, status_code: nil)
         path = '/backends/http_response/%{id}'
         replacements = {

@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-edges-tls
+    # https://ngrok.com/docs/api-reference/edgestls
     class EdgesTLSClient
       # The API path for the requests
       PATH = '/edges/tls'
@@ -28,10 +28,10 @@ module NgrokAPI
       # @param [EndpointIPPolicyMutate] ip_restriction
       # @param [EndpointMutualTLSMutate] mutual_tls
       # @param [EndpointTLSTermination] tls_termination
-      # @param [EndpointTrafficPolicy] traffic_policy the traffic policy associated with this edge or null
+      # @param [EndpointTrafficPolicy] traffic_policy the Traffic Policy associated with this edge or null
       # @return [NgrokAPI::Models::TLSEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tls-create
+      # https://ngrok.com/docs/api-reference/edgestls/create
       def create(description: "", metadata: "", hostports: nil, backend: nil, ip_restriction: nil, mutual_tls: nil, tls_termination: nil, policy: nil, traffic_policy: nil)
         path = '/edges/tls'
         replacements = {
@@ -60,10 +60,10 @@ module NgrokAPI
       # @param [EndpointIPPolicyMutate] ip_restriction
       # @param [EndpointMutualTLSMutate] mutual_tls
       # @param [EndpointTLSTermination] tls_termination
-      # @param [EndpointTrafficPolicy] traffic_policy the traffic policy associated with this edge or null
+      # @param [EndpointTrafficPolicy] traffic_policy the Traffic Policy associated with this edge or null
       # @return [NgrokAPI::Models::TLSEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tls-create
+      # https://ngrok.com/docs/api-reference/edgestls/create
       def create!(description: "", metadata: "", hostports: nil, backend: nil, ip_restriction: nil, mutual_tls: nil, tls_termination: nil, policy: nil, traffic_policy: nil)
         path = '/edges/tls'
         replacements = {
@@ -87,7 +87,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::TLSEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tls-get
+      # https://ngrok.com/docs/api-reference/edgestls/get
       def get(id: "")
         path = '/edges/tls/%{id}'
         replacements = {
@@ -105,7 +105,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::TLSEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tls-get
+      # https://ngrok.com/docs/api-reference/edgestls/get
       def get!(id: "")
         path = '/edges/tls/%{id}'
         replacements = {
@@ -124,7 +124,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tls-list
+      # https://ngrok.com/docs/api-reference/edgestls/list
       def list(
         before_id: nil,
         limit: nil,
@@ -154,7 +154,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tls-list
+      # https://ngrok.com/docs/api-reference/edgestls/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -191,10 +191,10 @@ module NgrokAPI
       # @param [EndpointIPPolicyMutate] ip_restriction
       # @param [EndpointMutualTLSMutate] mutual_tls
       # @param [EndpointTLSTermination] tls_termination
-      # @param [EndpointTrafficPolicy] traffic_policy the traffic policy associated with this edge or null
+      # @param [EndpointTrafficPolicy] traffic_policy the Traffic Policy associated with this edge or null
       # @return [NgrokAPI::Models::TLSEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tls-update
+      # https://ngrok.com/docs/api-reference/edgestls/update
       def update(id: "", description: nil, metadata: nil, hostports: nil, backend: nil, ip_restriction: nil, mutual_tls: nil, tls_termination: nil, policy: nil, traffic_policy: nil)
         path = '/edges/tls/%{id}'
         replacements = {
@@ -228,10 +228,10 @@ module NgrokAPI
       # @param [EndpointIPPolicyMutate] ip_restriction
       # @param [EndpointMutualTLSMutate] mutual_tls
       # @param [EndpointTLSTermination] tls_termination
-      # @param [EndpointTrafficPolicy] traffic_policy the traffic policy associated with this edge or null
+      # @param [EndpointTrafficPolicy] traffic_policy the Traffic Policy associated with this edge or null
       # @return [NgrokAPI::Models::TLSEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tls-update
+      # https://ngrok.com/docs/api-reference/edgestls/update
       def update!(id: "", description: nil, metadata: nil, hostports: nil, backend: nil, ip_restriction: nil, mutual_tls: nil, tls_termination: nil, policy: nil, traffic_policy: nil)
         path = '/edges/tls/%{id}'
         replacements = {
@@ -256,7 +256,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tls-delete
+      # https://ngrok.com/docs/api-reference/edgestls/delete
       def delete(id: "")
         path = '/edges/tls/%{id}'
         replacements = {
@@ -272,7 +272,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tls-delete
+      # https://ngrok.com/docs/api-reference/edgestls/delete
       def delete!(id: "")
         path = '/edges/tls/%{id}'
         replacements = {

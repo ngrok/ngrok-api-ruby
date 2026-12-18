@@ -8,7 +8,7 @@ module NgrokAPI
     # IP Policy Rules are the IPv4 or IPv6 CIDRs entries that
     #  make up an IP Policy.
     #
-    # https://ngrok.com/docs/api#api-ip-policy-rules
+    # https://ngrok.com/docs/api-reference/ippolicyrules
     class IPPolicyRulesClient
       # The API path for the requests
       PATH = '/ip_policy_rules'
@@ -31,7 +31,7 @@ module NgrokAPI
       # @param [string] action the action to apply to the policy rule, either ``allow`` or ``deny``
       # @return [NgrokAPI::Models::IPPolicyRule] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-create
+      # https://ngrok.com/docs/api-reference/ippolicyrules/create
       def create(description: "", metadata: "", cidr:, ip_policy_id:, action:)
         path = '/ip_policy_rules'
         replacements = {
@@ -57,7 +57,7 @@ module NgrokAPI
       # @param [string] action the action to apply to the policy rule, either ``allow`` or ``deny``
       # @return [NgrokAPI::Models::IPPolicyRule] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-create
+      # https://ngrok.com/docs/api-reference/ippolicyrules/create
       def create!(description: "", metadata: "", cidr:, ip_policy_id:, action:)
         path = '/ip_policy_rules'
         replacements = {
@@ -78,7 +78,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-delete
+      # https://ngrok.com/docs/api-reference/ippolicyrules/delete
       def delete(id: "")
         path = '/ip_policy_rules/%{id}'
         replacements = {
@@ -94,7 +94,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-delete
+      # https://ngrok.com/docs/api-reference/ippolicyrules/delete
       def delete!(id: "")
         path = '/ip_policy_rules/%{id}'
         replacements = {
@@ -109,7 +109,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::IPPolicyRule] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-get
+      # https://ngrok.com/docs/api-reference/ippolicyrules/get
       def get(id: "")
         path = '/ip_policy_rules/%{id}'
         replacements = {
@@ -127,7 +127,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::IPPolicyRule] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-get
+      # https://ngrok.com/docs/api-reference/ippolicyrules/get
       def get!(id: "")
         path = '/ip_policy_rules/%{id}'
         replacements = {
@@ -147,7 +147,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-list
+      # https://ngrok.com/docs/api-reference/ippolicyrules/list
       def list(
         before_id: nil,
         limit: nil,
@@ -180,7 +180,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-list
+      # https://ngrok.com/docs/api-reference/ippolicyrules/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -214,7 +214,7 @@ module NgrokAPI
       # @param [string] cidr an IP or IP range specified in CIDR notation. IPv4 and IPv6 are both supported.
       # @return [NgrokAPI::Models::IPPolicyRule] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-update
+      # https://ngrok.com/docs/api-reference/ippolicyrules/update
       def update(id: "", description: nil, metadata: nil, cidr: nil)
         path = '/ip_policy_rules/%{id}'
         replacements = {
@@ -238,7 +238,7 @@ module NgrokAPI
       # @param [string] cidr an IP or IP range specified in CIDR notation. IPv4 and IPv6 are both supported.
       # @return [NgrokAPI::Models::IPPolicyRule] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-update
+      # https://ngrok.com/docs/api-reference/ippolicyrules/update
       def update!(id: "", description: nil, metadata: nil, cidr: nil)
         path = '/ip_policy_rules/%{id}'
         replacements = {

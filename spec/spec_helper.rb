@@ -1687,3 +1687,22 @@ def service_user_results
     "next_page_uri" => "https://api.ngrok.com/service_users?before_id=bot_2feR0ilITzTz046nJryEWY2XTrd&limit=1",
   }
 end
+
+def personal_access_token_result
+  {
+    "id" => "pat_2feR0ilITzTz046nJryEWY2XTrd",
+    "uri" => "https://api.ngrok.com/access_tokens/pat_2feR0ilITzTz046nJryEWY2XTrd",
+    "description" => "my token",
+    "created_at" => "2021-09-08T17:49:56Z",
+  }
+end
+
+def personal_access_token_results
+  {
+    "tokens" => [
+      personal_access_token_result,
+    ],
+    "uri" => "https://api.ngrok.com/access_tokens",
+    "next_page_uri" => "https://api.ngrok.com/access_tokens?before_id=pat_2feR0ilITzTz046nJryEWY2XTrd&limit=1",
+  }
+end
