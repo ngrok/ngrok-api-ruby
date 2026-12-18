@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-application-sessions
+    # https://ngrok.com/docs/api-reference/applicationsessions
     class ApplicationSessionsClient
       # The API path for the requests
       PATH = '/app/sessions/%{id}'
@@ -24,7 +24,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::ApplicationSession] result from the API request
       #
-      # https://ngrok.com/docs/api#api-application-sessions-get
+      # https://ngrok.com/docs/api-reference/applicationsessions/get
       def get(id: "")
         path = '/app/sessions/%{id}'
         replacements = {
@@ -42,7 +42,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::ApplicationSession] result from the API request
       #
-      # https://ngrok.com/docs/api#api-application-sessions-get
+      # https://ngrok.com/docs/api-reference/applicationsessions/get
       def get!(id: "")
         path = '/app/sessions/%{id}'
         replacements = {
@@ -59,7 +59,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-application-sessions-delete
+      # https://ngrok.com/docs/api-reference/applicationsessions/delete
       def delete(id: "")
         path = '/app/sessions/%{id}'
         replacements = {
@@ -75,7 +75,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-application-sessions-delete
+      # https://ngrok.com/docs/api-reference/applicationsessions/delete
       def delete!(id: "")
         path = '/app/sessions/%{id}'
         replacements = {
@@ -92,7 +92,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-application-sessions-list
+      # https://ngrok.com/docs/api-reference/applicationsessions/list
       def list(
         before_id: nil,
         limit: nil,
@@ -122,7 +122,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-application-sessions-list
+      # https://ngrok.com/docs/api-reference/applicationsessions/list
       def list!(
         before_id: nil,
         limit: nil,

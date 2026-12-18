@@ -8,7 +8,7 @@ module NgrokAPI
     # Secrets is an api service for securely storing and managing sensitive data such
     # as secrets, credentials, and tokens.
     #
-    # https://ngrok.com/docs/api#api-secrets
+    # https://ngrok.com/docs/api-reference/secrets
     class SecretsClient
       # The API path for the requests
       PATH = '/vault_secrets'
@@ -32,7 +32,7 @@ module NgrokAPI
       # @param [string] vault_name name of the referenced vault
       # @return [NgrokAPI::Models::Secret] result from the API request
       #
-      # https://ngrok.com/docs/api#api-secrets-create
+      # https://ngrok.com/docs/api-reference/secrets/create
       def create(name: "", value: "", metadata: "", description: "", vault_id: "", vault_name: "")
         path = '/vault_secrets'
         replacements = {
@@ -60,7 +60,7 @@ module NgrokAPI
       # @param [string] vault_name name of the referenced vault
       # @return [NgrokAPI::Models::Secret] result from the API request
       #
-      # https://ngrok.com/docs/api#api-secrets-create
+      # https://ngrok.com/docs/api-reference/secrets/create
       def create!(name: "", value: "", metadata: "", description: "", vault_id: "", vault_name: "")
         path = '/vault_secrets'
         replacements = {
@@ -86,7 +86,7 @@ module NgrokAPI
       # @param [string] description description of Secret
       # @return [NgrokAPI::Models::Secret] result from the API request
       #
-      # https://ngrok.com/docs/api#api-secrets-update
+      # https://ngrok.com/docs/api-reference/secrets/update
       def update(id: "", name: nil, value: nil, metadata: nil, description: nil)
         path = '/vault_secrets/%{id}'
         replacements = {
@@ -112,7 +112,7 @@ module NgrokAPI
       # @param [string] description description of Secret
       # @return [NgrokAPI::Models::Secret] result from the API request
       #
-      # https://ngrok.com/docs/api#api-secrets-update
+      # https://ngrok.com/docs/api-reference/secrets/update
       def update!(id: "", name: nil, value: nil, metadata: nil, description: nil)
         path = '/vault_secrets/%{id}'
         replacements = {
@@ -133,7 +133,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-secrets-delete
+      # https://ngrok.com/docs/api-reference/secrets/delete
       def delete(id: "")
         path = '/vault_secrets/%{id}'
         replacements = {
@@ -149,7 +149,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-secrets-delete
+      # https://ngrok.com/docs/api-reference/secrets/delete
       def delete!(id: "")
         path = '/vault_secrets/%{id}'
         replacements = {
@@ -164,7 +164,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Secret] result from the API request
       #
-      # https://ngrok.com/docs/api#api-secrets-get
+      # https://ngrok.com/docs/api-reference/secrets/get
       def get(id: "")
         path = '/vault_secrets/%{id}'
         replacements = {
@@ -182,7 +182,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Secret] result from the API request
       #
-      # https://ngrok.com/docs/api#api-secrets-get
+      # https://ngrok.com/docs/api-reference/secrets/get
       def get!(id: "")
         path = '/vault_secrets/%{id}'
         replacements = {
@@ -202,7 +202,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-secrets-list
+      # https://ngrok.com/docs/api-reference/secrets/list
       def list(
         before_id: nil,
         limit: nil,
@@ -235,7 +235,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-secrets-list
+      # https://ngrok.com/docs/api-reference/secrets/list
       def list!(
         before_id: nil,
         limit: nil,

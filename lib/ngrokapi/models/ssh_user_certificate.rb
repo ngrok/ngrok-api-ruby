@@ -60,7 +60,7 @@ module NgrokAPI
       ##
       # Delete an SSH User Certificate
       #
-      # https://ngrok.com/docs/api#api-ssh-user-certificates-delete
+      # https://ngrok.com/docs/api-reference/sshusercertificates/delete
       def delete
         @client.delete(
           id: @id
@@ -70,7 +70,7 @@ module NgrokAPI
       ##
       # Update an SSH User Certificate
       #
-      # https://ngrok.com/docs/api#api-ssh-user-certificates-update
+      # https://ngrok.com/docs/api-reference/sshusercertificates/update
       def update(
         description: nil,
         metadata: nil

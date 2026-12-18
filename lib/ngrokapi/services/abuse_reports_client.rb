@@ -8,7 +8,7 @@ module NgrokAPI
     # Abuse Reports allow you to submit take-down requests for URLs hosted by
     #  ngrok that violate ngrok's terms of service.
     #
-    # https://ngrok.com/docs/api#api-abuse-reports
+    # https://ngrok.com/docs/api-reference/abusereports
     class AbuseReportsClient
       # The API path for the requests
       PATH = '/abuse_reports'
@@ -20,7 +20,7 @@ module NgrokAPI
       end
 
       ##
-      # Creates a new abuse report which will be reviewed by our system and abuse
+      # Creates a new abuse report which will be reviewed by the ngrok abuse system and
       # response team. This API is only available to authorized accounts. Contact
       # abuse@ngrok.com to request access
       #
@@ -28,7 +28,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined data about this abuse report. Optional, max 4096 bytes.
       # @return [NgrokAPI::Models::AbuseReport] result from the API request
       #
-      # https://ngrok.com/docs/api#api-abuse-reports-create
+      # https://ngrok.com/docs/api-reference/abusereports/create
       def create(urls:, metadata: "")
         path = '/abuse_reports'
         replacements = {
@@ -41,7 +41,7 @@ module NgrokAPI
       end
 
       ##
-      # Creates a new abuse report which will be reviewed by our system and abuse
+      # Creates a new abuse report which will be reviewed by the ngrok abuse system and
       # response team. This API is only available to authorized accounts. Contact
       # abuse@ngrok.com to request access
       # Throws an exception if API error.
@@ -50,7 +50,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined data about this abuse report. Optional, max 4096 bytes.
       # @return [NgrokAPI::Models::AbuseReport] result from the API request
       #
-      # https://ngrok.com/docs/api#api-abuse-reports-create
+      # https://ngrok.com/docs/api-reference/abusereports/create
       def create!(urls:, metadata: "")
         path = '/abuse_reports'
         replacements = {
@@ -68,7 +68,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::AbuseReport] result from the API request
       #
-      # https://ngrok.com/docs/api#api-abuse-reports-get
+      # https://ngrok.com/docs/api-reference/abusereports/get
       def get(id: "")
         path = '/abuse_reports/%{id}'
         replacements = {
@@ -86,7 +86,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::AbuseReport] result from the API request
       #
-      # https://ngrok.com/docs/api#api-abuse-reports-get
+      # https://ngrok.com/docs/api-reference/abusereports/get
       def get!(id: "")
         path = '/abuse_reports/%{id}'
         replacements = {

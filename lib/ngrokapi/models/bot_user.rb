@@ -42,7 +42,7 @@ module NgrokAPI
       ##
       # Delete a bot user by ID
       #
-      # https://ngrok.com/docs/api#api-bot-users-delete
+      # https://ngrok.com/docs/api-reference/botusers/delete
       def delete
         @client.delete(
           id: @id
@@ -52,7 +52,7 @@ module NgrokAPI
       ##
       # Update attributes of a bot user by ID.
       #
-      # https://ngrok.com/docs/api#api-bot-users-update
+      # https://ngrok.com/docs/api-reference/botusers/update
       def update(
         name: nil,
         active: nil

@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-edge-route-user-agent-filter-module
+    # https://ngrok.com/docs/api-reference/edgerouteuseragentfiltermodule
     class EdgeRouteUserAgentFilterModuleClient
       # The API path for the requests
       PATH = '/edges/https/%{edge_id}/routes/%{id}/user_agent_filter'
@@ -22,7 +22,7 @@ module NgrokAPI
       # @param [EndpointUserAgentFilter] a_module
       # @return [NgrokAPI::Models::EndpointUserAgentFilter] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-user-agent-filter-module-replace
+      # https://ngrok.com/docs/api-reference/edgerouteuseragentfiltermodule/replace
       def replace(edge_id: "", id: "", a_module: nil)
         path = '/edges/https/%{edge_id}/routes/%{id}/user_agent_filter'
         replacements = {
@@ -40,7 +40,7 @@ module NgrokAPI
       # @param [EndpointUserAgentFilter] a_module
       # @return [NgrokAPI::Models::EndpointUserAgentFilter] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-user-agent-filter-module-replace
+      # https://ngrok.com/docs/api-reference/edgerouteuseragentfiltermodule/replace
       def replace!(edge_id: "", id: "", a_module: nil)
         path = '/edges/https/%{edge_id}/routes/%{id}/user_agent_filter'
         replacements = {
@@ -57,7 +57,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::EndpointUserAgentFilter] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-user-agent-filter-module-get
+      # https://ngrok.com/docs/api-reference/edgerouteuseragentfiltermodule/get
       def get(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/user_agent_filter'
         replacements = {
@@ -74,7 +74,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::EndpointUserAgentFilter] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-user-agent-filter-module-get
+      # https://ngrok.com/docs/api-reference/edgerouteuseragentfiltermodule/get
       def get!(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/user_agent_filter'
         replacements = {
@@ -91,7 +91,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-user-agent-filter-module-delete
+      # https://ngrok.com/docs/api-reference/edgerouteuseragentfiltermodule/delete
       def delete(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/user_agent_filter'
         replacements = {
@@ -106,7 +106,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-user-agent-filter-module-delete
+      # https://ngrok.com/docs/api-reference/edgerouteuseragentfiltermodule/delete
       def delete!(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/user_agent_filter'
         replacements = {

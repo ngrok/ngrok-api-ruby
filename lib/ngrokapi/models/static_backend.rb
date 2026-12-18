@@ -46,7 +46,7 @@ module NgrokAPI
       ##
       # Delete a static backend by ID.
       #
-      # https://ngrok.com/docs/api#api-static-backends-delete
+      # https://ngrok.com/docs/api-reference/staticbackends/delete
       def delete
         @client.delete(
           id: @id
@@ -56,7 +56,7 @@ module NgrokAPI
       ##
       # Update static backend by ID
       #
-      # https://ngrok.com/docs/api#api-static-backends-update
+      # https://ngrok.com/docs/api-reference/staticbackends/update
       def update(
         description: nil,
         metadata: nil,

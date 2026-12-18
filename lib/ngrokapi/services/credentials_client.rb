@@ -10,7 +10,7 @@ module NgrokAPI
     #  the `ngrok config add-authtoken` command or by specifying it in the `ngrok.yml`
     #  configuration file with the `authtoken` property.
     #
-    # https://ngrok.com/docs/api#api-credentials
+    # https://ngrok.com/docs/api-reference/credentials
     class CredentialsClient
       # The API path for the requests
       PATH = '/credentials'
@@ -31,11 +31,11 @@ module NgrokAPI
       #
       # @param [string] description human-readable description of who or what will use the credential to authenticate. Optional, max 255 bytes.
       # @param [string] metadata arbitrary user-defined machine-readable data of this credential. Optional, max 4096 bytes.
-      # @param [List<string>] acl optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the ``bind`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. A rule of ``'*'`` is equivalent to no acl at all and will explicitly permit all actions.
+      # @param [List<string>] acl optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the ``bind`` rule and the ``traffic_policy:deny`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. The ``traffic_policy:deny`` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when ``bind`` rules restrict the endpoints it can create. A rule of ``'*'`` permits all binds. It does not override ``traffic_policy:deny``.
       # @param [string] owner_id If supplied at credential creation, ownership will be assigned to the specified User or Service User. Only admins may specify an owner other than themselves. Defaults to the authenticated User or Service User. Accepts one of: User ID, User email, or SCIM User ID.
       # @return [NgrokAPI::Models::Credential] result from the API request
       #
-      # https://ngrok.com/docs/api#api-credentials-create
+      # https://ngrok.com/docs/api-reference/credentials/create
       def create(description: "", metadata: "", acl: [], owner_id: nil, owner_email: "", precomputed_token: nil, scim_user_id: "")
         path = '/credentials'
         replacements = {
@@ -58,11 +58,11 @@ module NgrokAPI
       #
       # @param [string] description human-readable description of who or what will use the credential to authenticate. Optional, max 255 bytes.
       # @param [string] metadata arbitrary user-defined machine-readable data of this credential. Optional, max 4096 bytes.
-      # @param [List<string>] acl optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the ``bind`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. A rule of ``'*'`` is equivalent to no acl at all and will explicitly permit all actions.
+      # @param [List<string>] acl optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the ``bind`` rule and the ``traffic_policy:deny`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. The ``traffic_policy:deny`` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when ``bind`` rules restrict the endpoints it can create. A rule of ``'*'`` permits all binds. It does not override ``traffic_policy:deny``.
       # @param [string] owner_id If supplied at credential creation, ownership will be assigned to the specified User or Service User. Only admins may specify an owner other than themselves. Defaults to the authenticated User or Service User. Accepts one of: User ID, User email, or SCIM User ID.
       # @return [NgrokAPI::Models::Credential] result from the API request
       #
-      # https://ngrok.com/docs/api#api-credentials-create
+      # https://ngrok.com/docs/api-reference/credentials/create
       def create!(description: "", metadata: "", acl: [], owner_id: nil, owner_email: "", precomputed_token: nil, scim_user_id: "")
         path = '/credentials'
         replacements = {
@@ -82,7 +82,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-credentials-delete
+      # https://ngrok.com/docs/api-reference/credentials/delete
       def delete(id: "")
         path = '/credentials/%{id}'
         replacements = {
@@ -98,7 +98,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-credentials-delete
+      # https://ngrok.com/docs/api-reference/credentials/delete
       def delete!(id: "")
         path = '/credentials/%{id}'
         replacements = {
@@ -113,7 +113,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Credential] result from the API request
       #
-      # https://ngrok.com/docs/api#api-credentials-get
+      # https://ngrok.com/docs/api-reference/credentials/get
       def get(id: "")
         path = '/credentials/%{id}'
         replacements = {
@@ -131,7 +131,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Credential] result from the API request
       #
-      # https://ngrok.com/docs/api#api-credentials-get
+      # https://ngrok.com/docs/api-reference/credentials/get
       def get!(id: "")
         path = '/credentials/%{id}'
         replacements = {
@@ -151,7 +151,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-credentials-list
+      # https://ngrok.com/docs/api-reference/credentials/list
       def list(
         before_id: nil,
         limit: nil,
@@ -184,7 +184,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-credentials-list
+      # https://ngrok.com/docs/api-reference/credentials/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -215,10 +215,10 @@ module NgrokAPI
       # @param [string] id
       # @param [string] description human-readable description of who or what will use the credential to authenticate. Optional, max 255 bytes.
       # @param [string] metadata arbitrary user-defined machine-readable data of this credential. Optional, max 4096 bytes.
-      # @param [List<string>] acl optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the ``bind`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. A rule of ``'*'`` is equivalent to no acl at all and will explicitly permit all actions.
+      # @param [List<string>] acl optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the ``bind`` rule and the ``traffic_policy:deny`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. The ``traffic_policy:deny`` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when ``bind`` rules restrict the endpoints it can create. A rule of ``'*'`` permits all binds. It does not override ``traffic_policy:deny``.
       # @return [NgrokAPI::Models::Credential] result from the API request
       #
-      # https://ngrok.com/docs/api#api-credentials-update
+      # https://ngrok.com/docs/api-reference/credentials/update
       def update(id: "", description: nil, metadata: nil, acl: nil)
         path = '/credentials/%{id}'
         replacements = {
@@ -239,10 +239,10 @@ module NgrokAPI
       # @param [string] id
       # @param [string] description human-readable description of who or what will use the credential to authenticate. Optional, max 255 bytes.
       # @param [string] metadata arbitrary user-defined machine-readable data of this credential. Optional, max 4096 bytes.
-      # @param [List<string>] acl optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the ``bind`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. A rule of ``'*'`` is equivalent to no acl at all and will explicitly permit all actions.
+      # @param [List<string>] acl optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the ``bind`` rule and the ``traffic_policy:deny`` rule. The ``bind`` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule ``bind:example.ngrok.io``. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of ``bind:*.example.com`` which will allow ``x.example.com``, ``y.example.com``, ``*.example.com``, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of ``bind:*=example`` which will allow ``x=example``, ``y=example``, etc. The ``traffic_policy:deny`` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when ``bind`` rules restrict the endpoints it can create. A rule of ``'*'`` permits all binds. It does not override ``traffic_policy:deny``.
       # @return [NgrokAPI::Models::Credential] result from the API request
       #
-      # https://ngrok.com/docs/api#api-credentials-update
+      # https://ngrok.com/docs/api-reference/credentials/update
       def update!(id: "", description: nil, metadata: nil, acl: nil)
         path = '/credentials/%{id}'
         replacements = {

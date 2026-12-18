@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-event-subscriptions
+    # https://ngrok.com/docs/api-reference/eventsubscriptions
     class EventSubscriptionsClient
       # The API path for the requests
       PATH = '/event_subscriptions'
@@ -27,7 +27,7 @@ module NgrokAPI
       # @param [List<string>] destination_ids A list of Event Destination IDs which should be used for this Event Subscription.
       # @return [NgrokAPI::Models::EventSubscription] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-subscriptions-create
+      # https://ngrok.com/docs/api-reference/eventsubscriptions/create
       def create(metadata: "", description: "", sources: [], destination_ids: [])
         path = '/event_subscriptions'
         replacements = {
@@ -51,7 +51,7 @@ module NgrokAPI
       # @param [List<string>] destination_ids A list of Event Destination IDs which should be used for this Event Subscription.
       # @return [NgrokAPI::Models::EventSubscription] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-subscriptions-create
+      # https://ngrok.com/docs/api-reference/eventsubscriptions/create
       def create!(metadata: "", description: "", sources: [], destination_ids: [])
         path = '/event_subscriptions'
         replacements = {
@@ -71,7 +71,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-subscriptions-delete
+      # https://ngrok.com/docs/api-reference/eventsubscriptions/delete
       def delete(id: "")
         path = '/event_subscriptions/%{id}'
         replacements = {
@@ -87,7 +87,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-subscriptions-delete
+      # https://ngrok.com/docs/api-reference/eventsubscriptions/delete
       def delete!(id: "")
         path = '/event_subscriptions/%{id}'
         replacements = {
@@ -102,7 +102,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EventSubscription] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-subscriptions-get
+      # https://ngrok.com/docs/api-reference/eventsubscriptions/get
       def get(id: "")
         path = '/event_subscriptions/%{id}'
         replacements = {
@@ -120,7 +120,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EventSubscription] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-subscriptions-get
+      # https://ngrok.com/docs/api-reference/eventsubscriptions/get
       def get!(id: "")
         path = '/event_subscriptions/%{id}'
         replacements = {
@@ -140,7 +140,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-subscriptions-list
+      # https://ngrok.com/docs/api-reference/eventsubscriptions/list
       def list(
         before_id: nil,
         limit: nil,
@@ -173,7 +173,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-subscriptions-list
+      # https://ngrok.com/docs/api-reference/eventsubscriptions/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -208,7 +208,7 @@ module NgrokAPI
       # @param [List<string>] destination_ids A list of Event Destination IDs which should be used for this Event Subscription.
       # @return [NgrokAPI::Models::EventSubscription] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-subscriptions-update
+      # https://ngrok.com/docs/api-reference/eventsubscriptions/update
       def update(id: "", metadata: nil, description: nil, sources: nil, destination_ids: nil)
         path = '/event_subscriptions/%{id}'
         replacements = {
@@ -234,7 +234,7 @@ module NgrokAPI
       # @param [List<string>] destination_ids A list of Event Destination IDs which should be used for this Event Subscription.
       # @return [NgrokAPI::Models::EventSubscription] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-subscriptions-update
+      # https://ngrok.com/docs/api-reference/eventsubscriptions/update
       def update!(id: "", metadata: nil, description: nil, sources: nil, destination_ids: nil)
         path = '/event_subscriptions/%{id}'
         replacements = {

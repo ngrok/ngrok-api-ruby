@@ -48,7 +48,7 @@ module NgrokAPI
       ##
       # Delete an IP restriction
       #
-      # https://ngrok.com/docs/api#api-ip-restrictions-delete
+      # https://ngrok.com/docs/api-reference/iprestrictions/delete
       def delete
         @client.delete(
           id: @id

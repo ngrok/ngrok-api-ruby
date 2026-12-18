@@ -48,7 +48,7 @@ module NgrokAPI
       ##
       # Delete a tunnel authtoken credential by ID
       #
-      # https://ngrok.com/docs/api#api-credentials-delete
+      # https://ngrok.com/docs/api-reference/credentials/delete
       def delete
         @client.delete(
           id: @id
@@ -58,7 +58,7 @@ module NgrokAPI
       ##
       # Update attributes of an tunnel authtoken credential by ID
       #
-      # https://ngrok.com/docs/api#api-credentials-update
+      # https://ngrok.com/docs/api-reference/credentials/update
       def update(
         description: nil,
         metadata: nil,

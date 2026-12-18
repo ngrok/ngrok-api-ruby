@@ -22,6 +22,18 @@ module NgrokAPI
       @_abuse_reports ||= NgrokAPI::Services::AbuseReportsClient.new(client: @client)
     end
 
+    ##
+    # Access tokens are scoped bearer credentials for the ngrok agent, the ngrok
+    #  API, and the ngrok MCP server. A token acts as its owner, a user or a
+    #  service user, and can use only its scopes, and only while the owner's
+    #  current role still grants them. The token value is returned only when it
+    #  is created; store it securely.
+    #
+    # @return [NgrokAPI::Services::PersonalAccessTokensClient]
+    def personal_access_tokens
+      @_personal_access_tokens ||= NgrokAPI::Services::PersonalAccessTokensClient.new(client: @client)
+    end
+
     def agent_ingresses
       @_agent_ingresses ||= NgrokAPI::Services::AgentIngressesClient.new(client: @client)
     end
@@ -30,7 +42,7 @@ module NgrokAPI
     # API Keys are used to authenticate to the [ngrok
     #  API](https://ngrok.com/docs/api#authentication). You may use the API itself
     #  to provision and manage API Keys but you'll need to provision your first API
-    #  key from the [API Keys page](https://dashboard.ngrok.com/api/keys) on your
+    #  key from the [API Keys page](https://dashboard.ngrok.com/api-keys) on your
     #  ngrok.com dashboard.
     #
     # @return [NgrokAPI::Services::APIKeysClient]
@@ -150,7 +162,7 @@ module NgrokAPI
 
     ##
     # Reserved Domains are hostnames that you can listen for traffic on. Domains
-    #  can be used to listen for http, https or tls traffic. You may use a domain
+    #  can be used to listen for http, https, or tls traffic. You may use a domain
     #  that you own by creating a CNAME record specified in the returned resource.
     #  This CNAME record points traffic for that domain to ngrok's edge servers.
     #

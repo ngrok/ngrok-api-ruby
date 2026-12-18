@@ -52,7 +52,7 @@ module NgrokAPI
       ##
       # Delete an Agent Ingress by ID
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-delete
+      # https://ngrok.com/docs/api-reference/agentingresses/delete
       def delete
         @client.delete(
           id: @id
@@ -62,7 +62,7 @@ module NgrokAPI
       ##
       # Update attributes of an Agent Ingress by ID.
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-update
+      # https://ngrok.com/docs/api-reference/agentingresses/update
       def update(
         description: nil,
         metadata: nil,
