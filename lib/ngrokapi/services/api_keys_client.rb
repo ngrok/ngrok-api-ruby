@@ -8,10 +8,10 @@ module NgrokAPI
     # API Keys are used to authenticate to the [ngrok
     #  API](https://ngrok.com/docs/api#authentication). You may use the API itself
     #  to provision and manage API Keys but you'll need to provision your first API
-    #  key from the [API Keys page](https://dashboard.ngrok.com/api/keys) on your
+    #  key from the [API Keys page](https://dashboard.ngrok.com/api-keys) on your
     #  ngrok.com dashboard.
     #
-    # https://ngrok.com/docs/api#api-api-keys
+    # https://ngrok.com/docs/api-reference/apikeys
     class APIKeysClient
       # The API path for the requests
       PATH = '/api_keys'
@@ -33,7 +33,7 @@ module NgrokAPI
       # @param [string] owner_id If supplied at credential creation, ownership will be assigned to the specified User or Bot. Only admins may specify an owner other than themselves. Defaults to the authenticated User or Bot.
       # @return [NgrokAPI::Models::APIKey] result from the API request
       #
-      # https://ngrok.com/docs/api#api-api-keys-create
+      # https://ngrok.com/docs/api-reference/apikeys/create
       def create(description: "", metadata: "", owner_id: nil, owner_email: "")
         path = '/api_keys'
         replacements = {
@@ -56,7 +56,7 @@ module NgrokAPI
       # @param [string] owner_id If supplied at credential creation, ownership will be assigned to the specified User or Bot. Only admins may specify an owner other than themselves. Defaults to the authenticated User or Bot.
       # @return [NgrokAPI::Models::APIKey] result from the API request
       #
-      # https://ngrok.com/docs/api#api-api-keys-create
+      # https://ngrok.com/docs/api-reference/apikeys/create
       def create!(description: "", metadata: "", owner_id: nil, owner_email: "")
         path = '/api_keys'
         replacements = {
@@ -75,7 +75,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-api-keys-delete
+      # https://ngrok.com/docs/api-reference/apikeys/delete
       def delete(id: "")
         path = '/api_keys/%{id}'
         replacements = {
@@ -91,7 +91,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-api-keys-delete
+      # https://ngrok.com/docs/api-reference/apikeys/delete
       def delete!(id: "")
         path = '/api_keys/%{id}'
         replacements = {
@@ -106,7 +106,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::APIKey] result from the API request
       #
-      # https://ngrok.com/docs/api#api-api-keys-get
+      # https://ngrok.com/docs/api-reference/apikeys/get
       def get(id: "")
         path = '/api_keys/%{id}'
         replacements = {
@@ -124,7 +124,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::APIKey] result from the API request
       #
-      # https://ngrok.com/docs/api#api-api-keys-get
+      # https://ngrok.com/docs/api-reference/apikeys/get
       def get!(id: "")
         path = '/api_keys/%{id}'
         replacements = {
@@ -144,7 +144,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-api-keys-list
+      # https://ngrok.com/docs/api-reference/apikeys/list
       def list(
         before_id: nil,
         limit: nil,
@@ -177,7 +177,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-api-keys-list
+      # https://ngrok.com/docs/api-reference/apikeys/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -210,7 +210,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined data of this API key. optional, max 4096 bytes
       # @return [NgrokAPI::Models::APIKey] result from the API request
       #
-      # https://ngrok.com/docs/api#api-api-keys-update
+      # https://ngrok.com/docs/api-reference/apikeys/update
       def update(id: "", description: nil, metadata: nil)
         path = '/api_keys/%{id}'
         replacements = {
@@ -232,7 +232,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined data of this API key. optional, max 4096 bytes
       # @return [NgrokAPI::Models::APIKey] result from the API request
       #
-      # https://ngrok.com/docs/api#api-api-keys-update
+      # https://ngrok.com/docs/api-reference/apikeys/update
       def update!(id: "", description: nil, metadata: nil)
         path = '/api_keys/%{id}'
         replacements = {

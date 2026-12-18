@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-event-destinations
+    # https://ngrok.com/docs/api-reference/eventdestinations
     class EventDestinationsClient
       # The API path for the requests
       PATH = '/event_destinations'
@@ -28,7 +28,7 @@ module NgrokAPI
       # @param [EventTarget] target An object that encapsulates where and how to send your events. An event destination must contain exactly one of the following objects, leaving the rest null: ``kinesis``, ``firehose``, ``cloudwatch_logs``, or ``s3``.
       # @return [NgrokAPI::Models::EventDestination] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-destinations-create
+      # https://ngrok.com/docs/api-reference/eventdestinations/create
       def create(metadata: "", description: "", format: "", target: nil, verify_with_test_event: nil)
         path = '/event_destinations'
         replacements = {
@@ -53,7 +53,7 @@ module NgrokAPI
       # @param [EventTarget] target An object that encapsulates where and how to send your events. An event destination must contain exactly one of the following objects, leaving the rest null: ``kinesis``, ``firehose``, ``cloudwatch_logs``, or ``s3``.
       # @return [NgrokAPI::Models::EventDestination] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-destinations-create
+      # https://ngrok.com/docs/api-reference/eventdestinations/create
       def create!(metadata: "", description: "", format: "", target: nil, verify_with_test_event: nil)
         path = '/event_destinations'
         replacements = {
@@ -74,7 +74,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-destinations-delete
+      # https://ngrok.com/docs/api-reference/eventdestinations/delete
       def delete(id: "")
         path = '/event_destinations/%{id}'
         replacements = {
@@ -91,7 +91,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-destinations-delete
+      # https://ngrok.com/docs/api-reference/eventdestinations/delete
       def delete!(id: "")
         path = '/event_destinations/%{id}'
         replacements = {
@@ -106,7 +106,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EventDestination] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-destinations-get
+      # https://ngrok.com/docs/api-reference/eventdestinations/get
       def get(id: "")
         path = '/event_destinations/%{id}'
         replacements = {
@@ -124,7 +124,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EventDestination] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-destinations-get
+      # https://ngrok.com/docs/api-reference/eventdestinations/get
       def get!(id: "")
         path = '/event_destinations/%{id}'
         replacements = {
@@ -144,7 +144,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-destinations-list
+      # https://ngrok.com/docs/api-reference/eventdestinations/list
       def list(
         before_id: nil,
         limit: nil,
@@ -177,7 +177,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-destinations-list
+      # https://ngrok.com/docs/api-reference/eventdestinations/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -212,7 +212,7 @@ module NgrokAPI
       # @param [EventTarget] target An object that encapsulates where and how to send your events. An event destination must contain exactly one of the following objects, leaving the rest null: ``kinesis``, ``firehose``, ``cloudwatch_logs``, or ``s3``.
       # @return [NgrokAPI::Models::EventDestination] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-destinations-update
+      # https://ngrok.com/docs/api-reference/eventdestinations/update
       def update(id: "", metadata: nil, description: nil, format: nil, target: nil, verify_with_test_event: nil)
         path = '/event_destinations/%{id}'
         replacements = {
@@ -238,7 +238,7 @@ module NgrokAPI
       # @param [EventTarget] target An object that encapsulates where and how to send your events. An event destination must contain exactly one of the following objects, leaving the rest null: ``kinesis``, ``firehose``, ``cloudwatch_logs``, or ``s3``.
       # @return [NgrokAPI::Models::EventDestination] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-destinations-update
+      # https://ngrok.com/docs/api-reference/eventdestinations/update
       def update!(id: "", metadata: nil, description: nil, format: nil, target: nil, verify_with_test_event: nil)
         path = '/event_destinations/%{id}'
         replacements = {

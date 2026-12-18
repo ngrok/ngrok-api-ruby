@@ -48,7 +48,7 @@ module NgrokAPI
       ##
       # Delete an ssh_credential by ID
       #
-      # https://ngrok.com/docs/api#api-ssh-credentials-delete
+      # https://ngrok.com/docs/api-reference/sshcredentials/delete
       def delete
         @client.delete(
           id: @id
@@ -58,7 +58,7 @@ module NgrokAPI
       ##
       # Update attributes of an ssh_credential by ID
       #
-      # https://ngrok.com/docs/api#api-ssh-credentials-update
+      # https://ngrok.com/docs/api-reference/sshcredentials/update
       def update(
         description: nil,
         metadata: nil,

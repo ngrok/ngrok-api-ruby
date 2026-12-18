@@ -46,7 +46,7 @@ module NgrokAPI
       end
 
       ##
-      # https://ngrok.com/docs/api#api-http-response-backends-delete
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/delete
       def delete
         @client.delete(
           id: @id
@@ -54,7 +54,7 @@ module NgrokAPI
       end
 
       ##
-      # https://ngrok.com/docs/api#api-http-response-backends-update
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/update
       def update(
         description: nil,
         metadata: nil,

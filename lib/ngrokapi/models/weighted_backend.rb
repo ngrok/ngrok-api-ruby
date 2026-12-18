@@ -44,7 +44,7 @@ module NgrokAPI
       ##
       # Delete a Weighted backend by ID.
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-delete
+      # https://ngrok.com/docs/api-reference/weightedbackends/delete
       def delete
         @client.delete(
           id: @id
@@ -54,7 +54,7 @@ module NgrokAPI
       ##
       # Update Weighted backend by ID
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-update
+      # https://ngrok.com/docs/api-reference/weightedbackends/update
       def update(
         description: nil,
         metadata: nil,

@@ -58,7 +58,7 @@ module NgrokAPI
       ##
       # Delete a reserved domain.
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-delete
+      # https://ngrok.com/docs/api-reference/reserveddomains/delete
       def delete
         @client.delete(
           id: @id

@@ -9,7 +9,7 @@ module NgrokAPI
     #  server to assert its authenticity to connecting SSH clients who trust the
     #  SSH Certificate Authority that was used to sign the certificate.
     #
-    # https://ngrok.com/docs/api#api-ssh-host-certificates
+    # https://ngrok.com/docs/api-reference/sshhostcertificates
     class SSHHostCertificatesClient
       # The API path for the requests
       PATH = '/ssh_host_certificates'
@@ -34,7 +34,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this SSH Host Certificate. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::SSHHostCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-host-certificates-create
+      # https://ngrok.com/docs/api-reference/sshhostcertificates/create
       def create(ssh_certificate_authority_id:, public_key:, principals: [], valid_after: "", valid_until: "", description: "", metadata: "")
         path = '/ssh_host_certificates'
         replacements = {
@@ -64,7 +64,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this SSH Host Certificate. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::SSHHostCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-host-certificates-create
+      # https://ngrok.com/docs/api-reference/sshhostcertificates/create
       def create!(ssh_certificate_authority_id:, public_key:, principals: [], valid_after: "", valid_until: "", description: "", metadata: "")
         path = '/ssh_host_certificates'
         replacements = {
@@ -87,7 +87,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-host-certificates-delete
+      # https://ngrok.com/docs/api-reference/sshhostcertificates/delete
       def delete(id: "")
         path = '/ssh_host_certificates/%{id}'
         replacements = {
@@ -103,7 +103,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-host-certificates-delete
+      # https://ngrok.com/docs/api-reference/sshhostcertificates/delete
       def delete!(id: "")
         path = '/ssh_host_certificates/%{id}'
         replacements = {
@@ -118,7 +118,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::SSHHostCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-host-certificates-get
+      # https://ngrok.com/docs/api-reference/sshhostcertificates/get
       def get(id: "")
         path = '/ssh_host_certificates/%{id}'
         replacements = {
@@ -136,7 +136,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::SSHHostCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-host-certificates-get
+      # https://ngrok.com/docs/api-reference/sshhostcertificates/get
       def get!(id: "")
         path = '/ssh_host_certificates/%{id}'
         replacements = {
@@ -155,7 +155,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-host-certificates-list
+      # https://ngrok.com/docs/api-reference/sshhostcertificates/list
       def list(
         before_id: nil,
         limit: nil,
@@ -185,7 +185,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-host-certificates-list
+      # https://ngrok.com/docs/api-reference/sshhostcertificates/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -216,7 +216,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this SSH Host Certificate. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::SSHHostCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-host-certificates-update
+      # https://ngrok.com/docs/api-reference/sshhostcertificates/update
       def update(id: "", description: nil, metadata: nil)
         path = '/ssh_host_certificates/%{id}'
         replacements = {
@@ -238,7 +238,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this SSH Host Certificate. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::SSHHostCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-host-certificates-update
+      # https://ngrok.com/docs/api-reference/sshhostcertificates/update
       def update!(id: "", description: nil, metadata: nil)
         path = '/ssh_host_certificates/%{id}'
         replacements = {

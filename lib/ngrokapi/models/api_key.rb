@@ -46,7 +46,7 @@ module NgrokAPI
       ##
       # Delete an API key by ID
       #
-      # https://ngrok.com/docs/api#api-api-keys-delete
+      # https://ngrok.com/docs/api-reference/apikeys/delete
       def delete
         @client.delete(
           id: @id
@@ -56,7 +56,7 @@ module NgrokAPI
       ##
       # Update attributes of an API key by ID.
       #
-      # https://ngrok.com/docs/api#api-api-keys-update
+      # https://ngrok.com/docs/api-reference/apikeys/update
       def update(
         description: nil,
         metadata: nil

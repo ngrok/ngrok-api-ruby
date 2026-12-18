@@ -53,7 +53,7 @@ module NgrokAPI
       # completely replace the existing value. There is no way to delete an existing
       # module via this API, instead use the delete module API.
       #
-      # https://ngrok.com/docs/api#api-edges-https-update
+      # https://ngrok.com/docs/api-reference/edgeshttps/update
       def update(
         description: nil,
         metadata: nil,
@@ -79,7 +79,7 @@ module NgrokAPI
       ##
       # Delete an HTTPS Edge by ID
       #
-      # https://ngrok.com/docs/api#api-edges-https-delete
+      # https://ngrok.com/docs/api-reference/edgeshttps/delete
       def delete
         @client.delete(
           id: @id
