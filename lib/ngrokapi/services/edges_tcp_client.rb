@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-edges-tcp
+    # https://ngrok.com/docs/api-reference/edgestcp
     class EdgesTCPClient
       # The API path for the requests
       PATH = '/edges/tcp'
@@ -26,10 +26,10 @@ module NgrokAPI
       # @param [List<string>] hostports hostports served by this edge
       # @param [EndpointBackendMutate] backend edge modules
       # @param [EndpointIPPolicyMutate] ip_restriction
-      # @param [EndpointTrafficPolicy] traffic_policy the traffic policy associated with this edge or null
+      # @param [EndpointTrafficPolicy] traffic_policy the Traffic Policy associated with this edge or null
       # @return [NgrokAPI::Models::TCPEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tcp-create
+      # https://ngrok.com/docs/api-reference/edgestcp/create
       def create(description: "", metadata: "", hostports: nil, backend: nil, ip_restriction: nil, policy: nil, traffic_policy: nil)
         path = '/edges/tcp'
         replacements = {
@@ -54,10 +54,10 @@ module NgrokAPI
       # @param [List<string>] hostports hostports served by this edge
       # @param [EndpointBackendMutate] backend edge modules
       # @param [EndpointIPPolicyMutate] ip_restriction
-      # @param [EndpointTrafficPolicy] traffic_policy the traffic policy associated with this edge or null
+      # @param [EndpointTrafficPolicy] traffic_policy the Traffic Policy associated with this edge or null
       # @return [NgrokAPI::Models::TCPEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tcp-create
+      # https://ngrok.com/docs/api-reference/edgestcp/create
       def create!(description: "", metadata: "", hostports: nil, backend: nil, ip_restriction: nil, policy: nil, traffic_policy: nil)
         path = '/edges/tcp'
         replacements = {
@@ -79,7 +79,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::TCPEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tcp-get
+      # https://ngrok.com/docs/api-reference/edgestcp/get
       def get(id: "")
         path = '/edges/tcp/%{id}'
         replacements = {
@@ -97,7 +97,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::TCPEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tcp-get
+      # https://ngrok.com/docs/api-reference/edgestcp/get
       def get!(id: "")
         path = '/edges/tcp/%{id}'
         replacements = {
@@ -116,7 +116,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tcp-list
+      # https://ngrok.com/docs/api-reference/edgestcp/list
       def list(
         before_id: nil,
         limit: nil,
@@ -146,7 +146,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tcp-list
+      # https://ngrok.com/docs/api-reference/edgestcp/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -181,10 +181,10 @@ module NgrokAPI
       # @param [List<string>] hostports hostports served by this edge
       # @param [EndpointBackendMutate] backend edge modules
       # @param [EndpointIPPolicyMutate] ip_restriction
-      # @param [EndpointTrafficPolicy] traffic_policy the traffic policy associated with this edge or null
+      # @param [EndpointTrafficPolicy] traffic_policy the Traffic Policy associated with this edge or null
       # @return [NgrokAPI::Models::TCPEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tcp-update
+      # https://ngrok.com/docs/api-reference/edgestcp/update
       def update(id: "", description: nil, metadata: nil, hostports: nil, backend: nil, ip_restriction: nil, policy: nil, traffic_policy: nil)
         path = '/edges/tcp/%{id}'
         replacements = {
@@ -214,10 +214,10 @@ module NgrokAPI
       # @param [List<string>] hostports hostports served by this edge
       # @param [EndpointBackendMutate] backend edge modules
       # @param [EndpointIPPolicyMutate] ip_restriction
-      # @param [EndpointTrafficPolicy] traffic_policy the traffic policy associated with this edge or null
+      # @param [EndpointTrafficPolicy] traffic_policy the Traffic Policy associated with this edge or null
       # @return [NgrokAPI::Models::TCPEdge] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tcp-update
+      # https://ngrok.com/docs/api-reference/edgestcp/update
       def update!(id: "", description: nil, metadata: nil, hostports: nil, backend: nil, ip_restriction: nil, policy: nil, traffic_policy: nil)
         path = '/edges/tcp/%{id}'
         replacements = {
@@ -240,7 +240,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tcp-delete
+      # https://ngrok.com/docs/api-reference/edgestcp/delete
       def delete(id: "")
         path = '/edges/tcp/%{id}'
         replacements = {
@@ -256,7 +256,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-tcp-delete
+      # https://ngrok.com/docs/api-reference/edgestcp/delete
       def delete!(id: "")
         path = '/edges/tcp/%{id}'
         replacements = {

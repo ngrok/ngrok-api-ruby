@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-application-users
+    # https://ngrok.com/docs/api-reference/applicationusers
     class ApplicationUsersClient
       # The API path for the requests
       PATH = '/app/users/%{id}'
@@ -24,7 +24,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::ApplicationUser] result from the API request
       #
-      # https://ngrok.com/docs/api#api-application-users-get
+      # https://ngrok.com/docs/api-reference/applicationusers/get
       def get(id: "")
         path = '/app/users/%{id}'
         replacements = {
@@ -42,7 +42,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::ApplicationUser] result from the API request
       #
-      # https://ngrok.com/docs/api#api-application-users-get
+      # https://ngrok.com/docs/api-reference/applicationusers/get
       def get!(id: "")
         path = '/app/users/%{id}'
         replacements = {
@@ -59,7 +59,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-application-users-delete
+      # https://ngrok.com/docs/api-reference/applicationusers/delete
       def delete(id: "")
         path = '/app/users/%{id}'
         replacements = {
@@ -75,7 +75,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-application-users-delete
+      # https://ngrok.com/docs/api-reference/applicationusers/delete
       def delete!(id: "")
         path = '/app/users/%{id}'
         replacements = {
@@ -92,7 +92,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-application-users-list
+      # https://ngrok.com/docs/api-reference/applicationusers/list
       def list(
         before_id: nil,
         limit: nil,
@@ -122,7 +122,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-application-users-list
+      # https://ngrok.com/docs/api-reference/applicationusers/list
       def list!(
         before_id: nil,
         limit: nil,

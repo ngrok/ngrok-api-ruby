@@ -48,7 +48,7 @@ module NgrokAPI
       ##
       # Delete an IP policy rule.
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-delete
+      # https://ngrok.com/docs/api-reference/ippolicyrules/delete
       def delete
         @client.delete(
           id: @id
@@ -58,7 +58,7 @@ module NgrokAPI
       ##
       # Update attributes of an IP policy rule by ID
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-update
+      # https://ngrok.com/docs/api-reference/ippolicyrules/update
       def update(
         description: nil,
         metadata: nil,

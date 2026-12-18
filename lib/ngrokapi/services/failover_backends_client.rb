@@ -10,7 +10,7 @@ module NgrokAPI
     #  is offline or no connection can be established, ngrok attempts to connect to
     #  the next backend in the list until one is successful.
     #
-    # https://ngrok.com/docs/api#api-failover-backends
+    # https://ngrok.com/docs/api-reference/failoverbackends
     class FailoverBackendsClient
       # The API path for the requests
       PATH = '/backends/failover'
@@ -31,7 +31,7 @@ module NgrokAPI
       # @param [List<string>] backends the ids of the child backends in order
       # @return [NgrokAPI::Models::FailoverBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-failover-backends-create
+      # https://ngrok.com/docs/api-reference/failoverbackends/create
       def create(description: "", metadata: "", backends: [])
         path = '/backends/failover'
         replacements = {
@@ -53,7 +53,7 @@ module NgrokAPI
       # @param [List<string>] backends the ids of the child backends in order
       # @return [NgrokAPI::Models::FailoverBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-failover-backends-create
+      # https://ngrok.com/docs/api-reference/failoverbackends/create
       def create!(description: "", metadata: "", backends: [])
         path = '/backends/failover'
         replacements = {
@@ -72,7 +72,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-failover-backends-delete
+      # https://ngrok.com/docs/api-reference/failoverbackends/delete
       def delete(id: "")
         path = '/backends/failover/%{id}'
         replacements = {
@@ -88,7 +88,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-failover-backends-delete
+      # https://ngrok.com/docs/api-reference/failoverbackends/delete
       def delete!(id: "")
         path = '/backends/failover/%{id}'
         replacements = {
@@ -103,7 +103,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::FailoverBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-failover-backends-get
+      # https://ngrok.com/docs/api-reference/failoverbackends/get
       def get(id: "")
         path = '/backends/failover/%{id}'
         replacements = {
@@ -121,7 +121,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::FailoverBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-failover-backends-get
+      # https://ngrok.com/docs/api-reference/failoverbackends/get
       def get!(id: "")
         path = '/backends/failover/%{id}'
         replacements = {
@@ -140,7 +140,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-failover-backends-list
+      # https://ngrok.com/docs/api-reference/failoverbackends/list
       def list(
         before_id: nil,
         limit: nil,
@@ -170,7 +170,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-failover-backends-list
+      # https://ngrok.com/docs/api-reference/failoverbackends/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -202,7 +202,7 @@ module NgrokAPI
       # @param [List<string>] backends the ids of the child backends in order
       # @return [NgrokAPI::Models::FailoverBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-failover-backends-update
+      # https://ngrok.com/docs/api-reference/failoverbackends/update
       def update(id: "", description: nil, metadata: nil, backends: [])
         path = '/backends/failover/%{id}'
         replacements = {
@@ -226,7 +226,7 @@ module NgrokAPI
       # @param [List<string>] backends the ids of the child backends in order
       # @return [NgrokAPI::Models::FailoverBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-failover-backends-update
+      # https://ngrok.com/docs/api-reference/failoverbackends/update
       def update!(id: "", description: nil, metadata: nil, backends: [])
         path = '/backends/failover/%{id}'
         replacements = {

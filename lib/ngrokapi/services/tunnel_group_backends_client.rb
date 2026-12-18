@@ -8,7 +8,7 @@ module NgrokAPI
     # A Tunnel Group Backend balances traffic among all online tunnels that match
     #  a label selector.
     #
-    # https://ngrok.com/docs/api#api-tunnel-group-backends
+    # https://ngrok.com/docs/api-reference/tunnelgroupbackends
     class TunnelGroupBackendsClient
       # The API path for the requests
       PATH = '/backends/tunnel_group'
@@ -26,10 +26,10 @@ module NgrokAPI
       #
       # @param [string] description human-readable description of this backend. Optional
       # @param [string] metadata arbitrary user-defined machine-readable data of this backend. Optional
-      # @param [Map<string, string>] labels labels to watch for tunnels on, e.g. app->foo, dc->bar
+      # @param [Map<string, string>] labels labels to watch for tunnels on, for example app->foo, dc->bar
       # @return [NgrokAPI::Models::TunnelGroupBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-create
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/create
       def create(description: "", metadata: "", labels: {})
         path = '/backends/tunnel_group'
         replacements = {
@@ -48,10 +48,10 @@ module NgrokAPI
       #
       # @param [string] description human-readable description of this backend. Optional
       # @param [string] metadata arbitrary user-defined machine-readable data of this backend. Optional
-      # @param [Map<string, string>] labels labels to watch for tunnels on, e.g. app->foo, dc->bar
+      # @param [Map<string, string>] labels labels to watch for tunnels on, for example app->foo, dc->bar
       # @return [NgrokAPI::Models::TunnelGroupBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-create
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/create
       def create!(description: "", metadata: "", labels: {})
         path = '/backends/tunnel_group'
         replacements = {
@@ -70,7 +70,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-delete
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/delete
       def delete(id: "")
         path = '/backends/tunnel_group/%{id}'
         replacements = {
@@ -86,7 +86,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-delete
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/delete
       def delete!(id: "")
         path = '/backends/tunnel_group/%{id}'
         replacements = {
@@ -101,7 +101,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::TunnelGroupBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-get
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/get
       def get(id: "")
         path = '/backends/tunnel_group/%{id}'
         replacements = {
@@ -119,7 +119,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::TunnelGroupBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-get
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/get
       def get!(id: "")
         path = '/backends/tunnel_group/%{id}'
         replacements = {
@@ -138,7 +138,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-list
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/list
       def list(
         before_id: nil,
         limit: nil,
@@ -168,7 +168,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-list
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -197,10 +197,10 @@ module NgrokAPI
       # @param [string] id
       # @param [string] description human-readable description of this backend. Optional
       # @param [string] metadata arbitrary user-defined machine-readable data of this backend. Optional
-      # @param [Map<string, string>] labels labels to watch for tunnels on, e.g. app->foo, dc->bar
+      # @param [Map<string, string>] labels labels to watch for tunnels on, for example app->foo, dc->bar
       # @return [NgrokAPI::Models::TunnelGroupBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-update
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/update
       def update(id: "", description: nil, metadata: nil, labels: {})
         path = '/backends/tunnel_group/%{id}'
         replacements = {
@@ -221,10 +221,10 @@ module NgrokAPI
       # @param [string] id
       # @param [string] description human-readable description of this backend. Optional
       # @param [string] metadata arbitrary user-defined machine-readable data of this backend. Optional
-      # @param [Map<string, string>] labels labels to watch for tunnels on, e.g. app->foo, dc->bar
+      # @param [Map<string, string>] labels labels to watch for tunnels on, for example app->foo, dc->bar
       # @return [NgrokAPI::Models::TunnelGroupBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-update
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/update
       def update!(id: "", description: nil, metadata: nil, labels: {})
         path = '/backends/tunnel_group/%{id}'
         replacements = {

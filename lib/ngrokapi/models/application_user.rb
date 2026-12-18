@@ -52,7 +52,7 @@ module NgrokAPI
       ##
       # Delete an application user by ID.
       #
-      # https://ngrok.com/docs/api#api-application-users-delete
+      # https://ngrok.com/docs/api-reference/applicationusers/delete
       def delete
         @client.delete(
           id: @id

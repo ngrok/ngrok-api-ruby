@@ -56,7 +56,7 @@ module NgrokAPI
       ##
       # Delete an application session by ID.
       #
-      # https://ngrok.com/docs/api#api-application-sessions-delete
+      # https://ngrok.com/docs/api-reference/applicationsessions/delete
       def delete
         @client.delete(
           id: @id

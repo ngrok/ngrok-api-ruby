@@ -44,7 +44,7 @@ module NgrokAPI
       ##
       # Delete a Failover backend by ID.
       #
-      # https://ngrok.com/docs/api#api-failover-backends-delete
+      # https://ngrok.com/docs/api-reference/failoverbackends/delete
       def delete
         @client.delete(
           id: @id
@@ -54,7 +54,7 @@ module NgrokAPI
       ##
       # Update Failover backend by ID
       #
-      # https://ngrok.com/docs/api#api-failover-backends-update
+      # https://ngrok.com/docs/api-reference/failoverbackends/update
       def update(
         description: nil,
         metadata: nil,

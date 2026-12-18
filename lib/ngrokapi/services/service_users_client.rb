@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-service-users
+    # https://ngrok.com/docs/api-reference/serviceusers
     class ServiceUsersClient
       # The API path for the requests
       PATH = '/service_users'
@@ -23,16 +23,18 @@ module NgrokAPI
       #
       # @param [string] name human-readable name used to identify the service
       # @param [boolean] active whether or not the service is active
+      # @param [List<string>] roles roles the service user holds. Defaults to developer. Any other choice needs a plan with role-based access control.
       # @return [NgrokAPI::Models::ServiceUser] result from the API request
       #
-      # https://ngrok.com/docs/api#api-service-users-create
-      def create(name: "", active: nil)
+      # https://ngrok.com/docs/api-reference/serviceusers/create
+      def create(name: "", active: nil, roles: nil)
         path = '/service_users'
         replacements = {
         }
         data = {}
         data[:name] = name if name
         data[:active] = active if active
+        data[:roles] = roles if roles
         result = @client.post(path % replacements, data: data)
         NgrokAPI::Models::ServiceUser.new(client: self, attrs: result)
       end
@@ -43,16 +45,18 @@ module NgrokAPI
       #
       # @param [string] name human-readable name used to identify the service
       # @param [boolean] active whether or not the service is active
+      # @param [List<string>] roles roles the service user holds. Defaults to developer. Any other choice needs a plan with role-based access control.
       # @return [NgrokAPI::Models::ServiceUser] result from the API request
       #
-      # https://ngrok.com/docs/api#api-service-users-create
-      def create!(name: "", active: nil)
+      # https://ngrok.com/docs/api-reference/serviceusers/create
+      def create!(name: "", active: nil, roles: nil)
         path = '/service_users'
         replacements = {
         }
         data = {}
         data[:name] = name if name
         data[:active] = active if active
+        data[:roles] = roles if roles
         result = @client.post(path % replacements, data: data, danger: true)
         NgrokAPI::Models::ServiceUser.new(client: self, attrs: result)
       end
@@ -63,7 +67,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-service-users-delete
+      # https://ngrok.com/docs/api-reference/serviceusers/delete
       def delete(id: "")
         path = '/service_users/%{id}'
         replacements = {
@@ -79,7 +83,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-service-users-delete
+      # https://ngrok.com/docs/api-reference/serviceusers/delete
       def delete!(id: "")
         path = '/service_users/%{id}'
         replacements = {
@@ -94,7 +98,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::ServiceUser] result from the API request
       #
-      # https://ngrok.com/docs/api#api-service-users-get
+      # https://ngrok.com/docs/api-reference/serviceusers/get
       def get(id: "")
         path = '/service_users/%{id}'
         replacements = {
@@ -112,7 +116,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::ServiceUser] result from the API request
       #
-      # https://ngrok.com/docs/api#api-service-users-get
+      # https://ngrok.com/docs/api-reference/serviceusers/get
       def get!(id: "")
         path = '/service_users/%{id}'
         replacements = {
@@ -132,7 +136,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-service-users-list
+      # https://ngrok.com/docs/api-reference/serviceusers/list
       def list(
         before_id: nil,
         limit: nil,
@@ -165,7 +169,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-service-users-list
+      # https://ngrok.com/docs/api-reference/serviceusers/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -196,10 +200,11 @@ module NgrokAPI
       # @param [string] id
       # @param [string] name human-readable name used to identify the service
       # @param [boolean] active whether or not the service is active
+      # @param [List<string>] roles roles that replace the service user's current roles. Any choice other than developer needs a plan with role-based access control.
       # @return [NgrokAPI::Models::ServiceUser] result from the API request
       #
-      # https://ngrok.com/docs/api#api-service-users-update
-      def update(id: "", name: nil, active: nil)
+      # https://ngrok.com/docs/api-reference/serviceusers/update
+      def update(id: "", name: nil, active: nil, roles: nil)
         path = '/service_users/%{id}'
         replacements = {
           id: id,
@@ -207,6 +212,7 @@ module NgrokAPI
         data = {}
         data[:name] = name if name
         data[:active] = active if active
+        data[:roles] = roles if roles
         result = @client.patch(path % replacements, data: data)
         NgrokAPI::Models::ServiceUser.new(client: self, attrs: result)
       end
@@ -218,10 +224,11 @@ module NgrokAPI
       # @param [string] id
       # @param [string] name human-readable name used to identify the service
       # @param [boolean] active whether or not the service is active
+      # @param [List<string>] roles roles that replace the service user's current roles. Any choice other than developer needs a plan with role-based access control.
       # @return [NgrokAPI::Models::ServiceUser] result from the API request
       #
-      # https://ngrok.com/docs/api#api-service-users-update
-      def update!(id: "", name: nil, active: nil)
+      # https://ngrok.com/docs/api-reference/serviceusers/update
+      def update!(id: "", name: nil, active: nil, roles: nil)
         path = '/service_users/%{id}'
         replacements = {
           id: id,
@@ -229,6 +236,7 @@ module NgrokAPI
         data = {}
         data[:name] = name if name
         data[:active] = active if active
+        data[:roles] = roles if roles
         result = @client.patch(path % replacements, data: data, danger: true)
         NgrokAPI::Models::ServiceUser.new(client: self, attrs: result)
       end

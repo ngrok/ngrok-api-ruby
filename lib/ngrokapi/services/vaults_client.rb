@@ -8,7 +8,7 @@ module NgrokAPI
     # Vaults is an api service for securely storing and managing sensitive data such
     # as secrets, credentials, and tokens.
     #
-    # https://ngrok.com/docs/api#api-vaults
+    # https://ngrok.com/docs/api-reference/vaults
     class VaultsClient
       # The API path for the requests
       PATH = '/vaults'
@@ -29,7 +29,7 @@ module NgrokAPI
       # @param [string] description description of Vault
       # @return [NgrokAPI::Models::Vault] result from the API request
       #
-      # https://ngrok.com/docs/api#api-vaults-create
+      # https://ngrok.com/docs/api-reference/vaults/create
       def create(name: "", metadata: "", description: "")
         path = '/vaults'
         replacements = {
@@ -51,7 +51,7 @@ module NgrokAPI
       # @param [string] description description of Vault
       # @return [NgrokAPI::Models::Vault] result from the API request
       #
-      # https://ngrok.com/docs/api#api-vaults-create
+      # https://ngrok.com/docs/api-reference/vaults/create
       def create!(name: "", metadata: "", description: "")
         path = '/vaults'
         replacements = {
@@ -73,7 +73,7 @@ module NgrokAPI
       # @param [string] description description of Vault
       # @return [NgrokAPI::Models::Vault] result from the API request
       #
-      # https://ngrok.com/docs/api#api-vaults-update
+      # https://ngrok.com/docs/api-reference/vaults/update
       def update(id: "", name: nil, metadata: nil, description: nil)
         path = '/vaults/%{id}'
         replacements = {
@@ -97,7 +97,7 @@ module NgrokAPI
       # @param [string] description description of Vault
       # @return [NgrokAPI::Models::Vault] result from the API request
       #
-      # https://ngrok.com/docs/api#api-vaults-update
+      # https://ngrok.com/docs/api-reference/vaults/update
       def update!(id: "", name: nil, metadata: nil, description: nil)
         path = '/vaults/%{id}'
         replacements = {
@@ -117,7 +117,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-vaults-delete
+      # https://ngrok.com/docs/api-reference/vaults/delete
       def delete(id: "")
         path = '/vaults/%{id}'
         replacements = {
@@ -133,7 +133,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-vaults-delete
+      # https://ngrok.com/docs/api-reference/vaults/delete
       def delete!(id: "")
         path = '/vaults/%{id}'
         replacements = {
@@ -148,7 +148,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Vault] result from the API request
       #
-      # https://ngrok.com/docs/api#api-vaults-get
+      # https://ngrok.com/docs/api-reference/vaults/get
       def get(id: "")
         path = '/vaults/%{id}'
         replacements = {
@@ -166,7 +166,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Vault] result from the API request
       #
-      # https://ngrok.com/docs/api#api-vaults-get
+      # https://ngrok.com/docs/api-reference/vaults/get
       def get!(id: "")
         path = '/vaults/%{id}'
         replacements = {
@@ -186,7 +186,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-vaults-get-secrets-by-vault
+      # https://ngrok.com/docs/api-reference/vaults/get-secrets-by-vault
       def get_secrets_by_vault(
         id: "",
         before_id: nil,
@@ -223,7 +223,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-vaults-get-secrets-by-vault
+      # https://ngrok.com/docs/api-reference/vaults/get-secrets-by-vault
       def get_secrets_by_vault!(
         id: "",
         before_id: nil,
@@ -261,7 +261,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-vaults-list
+      # https://ngrok.com/docs/api-reference/vaults/list
       def list(
         before_id: nil,
         limit: nil,
@@ -294,7 +294,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-vaults-list
+      # https://ngrok.com/docs/api-reference/vaults/list
       def list!(
         before_id: nil,
         limit: nil,
