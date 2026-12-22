@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::TLSCertificate do
       expect(@tls_certificate == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@tls_certificate.to_s).to eq tls_certificate_result.to_s

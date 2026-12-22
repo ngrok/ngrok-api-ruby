@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::AbuseReportsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @abuse_reports_client = NgrokAPI::Services::AbuseReportsClient.new(client: @client)
   end
 
@@ -40,9 +40,9 @@ RSpec.describe NgrokAPI::Services::AbuseReportsClient do
       data = {}
       data[:urls] = "New urls"
       data[:metadata] = "New metadata"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(abuse_report_result)
-      result = @abuse_reports_client.create(
+      result = @abuse_reports_client.create!(
         urls: "New urls",
         metadata: "New metadata"
       )
@@ -74,9 +74,9 @@ RSpec.describe NgrokAPI::Services::AbuseReportsClient do
         id: abuse_report_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(abuse_report_result)
-      result = @abuse_reports_client.get(
+      result = @abuse_reports_client.get!(
         id: abuse_report_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::AbuseReport)

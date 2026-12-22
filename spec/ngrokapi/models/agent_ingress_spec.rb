@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::AgentIngress do
       expect(@agent_ingress == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@agent_ingress.to_s).to eq agent_ingress_result.to_s

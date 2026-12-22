@@ -44,6 +44,14 @@ RSpec.describe NgrokAPI::HttpClient do
   end
 
   describe "#list" do
+    it "sends a filter through the generated client" do
+      filter = 'id == "ak_123"'
+      stub_request(:get, "#{base_url}#{path}").with(query: { "filter" => filter }).
+        to_return(body: api_key_results.to_json)
+      keys = NgrokAPI::Services::APIKeysClient.new(client: @client)
+      expect(keys.list(filter: filter).items.first.id).to eq(api_key_results["keys"].first["id"])
+    end
+
     it "with a url will return based on the absolute URL" do
       url = "#{base_url}#{path}?before_id=#{api_key_result["id"]}&limit=1"
       stub_request(:get, url).to_return(body: api_key_results.to_json)

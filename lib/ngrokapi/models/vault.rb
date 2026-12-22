@@ -50,7 +50,7 @@ module NgrokAPI
       ##
       # Update an existing Vault by ID
       #
-      # https://ngrok.com/docs/api#api-vaults-update
+      # https://ngrok.com/docs/api-reference/vaults/update
       def update(
         name: nil,
         metadata: nil,
@@ -70,7 +70,7 @@ module NgrokAPI
       ##
       # Delete a Vault
       #
-      # https://ngrok.com/docs/api#api-vaults-delete
+      # https://ngrok.com/docs/api-reference/vaults/delete
       def delete
         @client.delete(
           id: @id

@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::EndpointRequestHeaders do
       expect(@endpoint_request_headers == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@endpoint_request_headers.to_s).to eq endpoint_request_headers_result.to_s

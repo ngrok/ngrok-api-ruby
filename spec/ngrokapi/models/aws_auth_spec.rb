@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::AWSAuth do
       expect(@aws_auth == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@aws_auth.to_s).to eq aws_auth_result.to_s

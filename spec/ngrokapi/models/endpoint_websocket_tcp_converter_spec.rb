@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::EndpointWebsocketTCPConverter do
       expect(@endpoint_websocket_tcp_converter == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@endpoint_websocket_tcp_converter.to_s).to eq endpoint_websocket_tcp_converter_result.to_s

@@ -36,8 +36,9 @@ module NgrokAPI
       end
 
       def to_s
-        @attrs.to_s
+        @attrs.reject { |key, _| %w(token).include?(key.to_s) }.to_s
       end
+      alias inspect to_s
 
       def to_h
         @attrs.to_h
@@ -46,7 +47,7 @@ module NgrokAPI
       ##
       # Delete an API key by ID
       #
-      # https://ngrok.com/docs/api#api-api-keys-delete
+      # https://ngrok.com/docs/api-reference/apikeys/delete
       def delete
         @client.delete(
           id: @id
@@ -56,7 +57,7 @@ module NgrokAPI
       ##
       # Update attributes of an API key by ID.
       #
-      # https://ngrok.com/docs/api#api-api-keys-update
+      # https://ngrok.com/docs/api-reference/apikeys/update
       def update(
         description: nil,
         metadata: nil

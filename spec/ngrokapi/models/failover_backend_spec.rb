@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::FailoverBackend do
       expect(@failover_backend == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@failover_backend.to_s).to eq failover_backend_result.to_s

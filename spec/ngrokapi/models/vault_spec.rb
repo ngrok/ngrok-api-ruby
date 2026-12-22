@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::Vault do
       expect(@vault == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@vault.to_s).to eq vault_result.to_s

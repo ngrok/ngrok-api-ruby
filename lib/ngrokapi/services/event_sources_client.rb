@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-event-sources
+    # https://ngrok.com/docs/api-reference/eventsources
     class EventSourcesClient
       # The API path for the requests
       PATH = '/event_subscriptions/%{subscription_id}/sources'
@@ -23,7 +23,7 @@ module NgrokAPI
       # @param [string] type Type of event for which an event subscription will trigger
       # @return [NgrokAPI::Models::EventSource] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-sources-create
+      # https://ngrok.com/docs/api-reference/eventsources/create
       def create(subscription_id: "", type: "", filter: "", fields: [])
         path = '/event_subscriptions/%{subscription_id}/sources'
         replacements = {
@@ -43,7 +43,7 @@ module NgrokAPI
       # @param [string] type Type of event for which an event subscription will trigger
       # @return [NgrokAPI::Models::EventSource] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-sources-create
+      # https://ngrok.com/docs/api-reference/eventsources/create
       def create!(subscription_id: "", type: "", filter: "", fields: [])
         path = '/event_subscriptions/%{subscription_id}/sources'
         replacements = {
@@ -62,7 +62,7 @@ module NgrokAPI
       # @param [string] type Type of event for which an event subscription will trigger
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-sources-delete
+      # https://ngrok.com/docs/api-reference/eventsources/delete
       def delete(subscription_id: "", type: "")
         path = '/event_subscriptions/%{subscription_id}/sources/%{type}'
         replacements = {
@@ -80,7 +80,7 @@ module NgrokAPI
       # @param [string] type Type of event for which an event subscription will trigger
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-sources-delete
+      # https://ngrok.com/docs/api-reference/eventsources/delete
       def delete!(subscription_id: "", type: "")
         path = '/event_subscriptions/%{subscription_id}/sources/%{type}'
         replacements = {
@@ -97,7 +97,7 @@ module NgrokAPI
       # @param [string] type Type of event for which an event subscription will trigger
       # @return [NgrokAPI::Models::EventSource] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-sources-get
+      # https://ngrok.com/docs/api-reference/eventsources/get
       def get(subscription_id: "", type: "")
         path = '/event_subscriptions/%{subscription_id}/sources/%{type}'
         replacements = {
@@ -117,7 +117,7 @@ module NgrokAPI
       # @param [string] type Type of event for which an event subscription will trigger
       # @return [NgrokAPI::Models::EventSource] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-sources-get
+      # https://ngrok.com/docs/api-reference/eventsources/get
       def get!(subscription_id: "", type: "")
         path = '/event_subscriptions/%{subscription_id}/sources/%{type}'
         replacements = {
@@ -135,7 +135,7 @@ module NgrokAPI
       # @param [string] subscription_id The unique identifier for the Event Subscription that this Event Source is attached to.
       # @return [NgrokAPI::Models::EventSourceList] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-sources-list
+      # https://ngrok.com/docs/api-reference/eventsources/list
       def list(subscription_id: "")
         path = '/event_subscriptions/%{subscription_id}/sources'
         replacements = {
@@ -153,7 +153,7 @@ module NgrokAPI
       # @param [string] subscription_id The unique identifier for the Event Subscription that this Event Source is attached to.
       # @return [NgrokAPI::Models::EventSourceList] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-sources-list
+      # https://ngrok.com/docs/api-reference/eventsources/list
       def list!(subscription_id: "")
         path = '/event_subscriptions/%{subscription_id}/sources'
         replacements = {
@@ -171,7 +171,7 @@ module NgrokAPI
       # @param [string] type Type of event for which an event subscription will trigger
       # @return [NgrokAPI::Models::EventSource] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-sources-update
+      # https://ngrok.com/docs/api-reference/eventsources/update
       def update(subscription_id: "", type: "", filter: nil, fields: nil)
         path = '/event_subscriptions/%{subscription_id}/sources/%{type}'
         replacements = {
@@ -191,7 +191,7 @@ module NgrokAPI
       # @param [string] type Type of event for which an event subscription will trigger
       # @return [NgrokAPI::Models::EventSource] result from the API request
       #
-      # https://ngrok.com/docs/api#api-event-sources-update
+      # https://ngrok.com/docs/api-reference/eventsources/update
       def update!(subscription_id: "", type: "", filter: nil, fields: nil)
         path = '/event_subscriptions/%{subscription_id}/sources/%{type}'
         replacements = {

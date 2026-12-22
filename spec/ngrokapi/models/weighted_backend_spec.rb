@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::WeightedBackend do
       expect(@weighted_backend == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@weighted_backend.to_s).to eq weighted_backend_result.to_s

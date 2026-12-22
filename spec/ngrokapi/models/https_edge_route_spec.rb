@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::HTTPSEdgeRoute do
       expect(@https_edge_route == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@https_edge_route.to_s).to eq https_edge_route_result.to_s

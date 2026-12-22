@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::CertificateAuthority do
       expect(@certificate_authority == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@certificate_authority.to_s).to eq certificate_authority_result.to_s

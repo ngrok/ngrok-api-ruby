@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::AWSCredentials do
       expect(@aws_credentials == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@aws_credentials.to_s).to eq aws_credentials_result.to_s

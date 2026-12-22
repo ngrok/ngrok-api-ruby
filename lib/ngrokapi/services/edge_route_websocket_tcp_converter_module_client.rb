@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-edge-route-websocket-tcp-converter-module
+    # https://ngrok.com/docs/api-reference/edgeroutewebsockettcpconvertermodule
     class EdgeRouteWebsocketTCPConverterModuleClient
       # The API path for the requests
       PATH = '/edges/https/%{edge_id}/routes/%{id}/websocket_tcp_converter'
@@ -22,7 +22,7 @@ module NgrokAPI
       # @param [EndpointWebsocketTCPConverter] a_module
       # @return [NgrokAPI::Models::EndpointWebsocketTCPConverter] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-websocket-tcp-converter-module-replace
+      # https://ngrok.com/docs/api-reference/edgeroutewebsockettcpconvertermodule/replace
       def replace(edge_id: "", id: "", a_module: nil)
         path = '/edges/https/%{edge_id}/routes/%{id}/websocket_tcp_converter'
         replacements = {
@@ -40,7 +40,7 @@ module NgrokAPI
       # @param [EndpointWebsocketTCPConverter] a_module
       # @return [NgrokAPI::Models::EndpointWebsocketTCPConverter] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-websocket-tcp-converter-module-replace
+      # https://ngrok.com/docs/api-reference/edgeroutewebsockettcpconvertermodule/replace
       def replace!(edge_id: "", id: "", a_module: nil)
         path = '/edges/https/%{edge_id}/routes/%{id}/websocket_tcp_converter'
         replacements = {
@@ -57,7 +57,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::EndpointWebsocketTCPConverter] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-websocket-tcp-converter-module-get
+      # https://ngrok.com/docs/api-reference/edgeroutewebsockettcpconvertermodule/get
       def get(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/websocket_tcp_converter'
         replacements = {
@@ -74,7 +74,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::EndpointWebsocketTCPConverter] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-websocket-tcp-converter-module-get
+      # https://ngrok.com/docs/api-reference/edgeroutewebsockettcpconvertermodule/get
       def get!(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/websocket_tcp_converter'
         replacements = {
@@ -91,7 +91,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-websocket-tcp-converter-module-delete
+      # https://ngrok.com/docs/api-reference/edgeroutewebsockettcpconvertermodule/delete
       def delete(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/websocket_tcp_converter'
         replacements = {
@@ -106,7 +106,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-websocket-tcp-converter-module-delete
+      # https://ngrok.com/docs/api-reference/edgeroutewebsockettcpconvertermodule/delete
       def delete!(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/websocket_tcp_converter'
         replacements = {

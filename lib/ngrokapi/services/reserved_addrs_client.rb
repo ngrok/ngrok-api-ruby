@@ -9,7 +9,7 @@ module NgrokAPI
     #  TCP address hostnames and ports are assigned by ngrok, they cannot be
     #  chosen.
     #
-    # https://ngrok.com/docs/api#api-reserved-addrs
+    # https://ngrok.com/docs/api-reference/reservedaddrs
     class ReservedAddrsClient
       # The API path for the requests
       PATH = '/reserved_addrs'
@@ -27,10 +27,10 @@ module NgrokAPI
       #
       # @param [string] description human-readable description of what this reserved address will be used for
       # @param [string] metadata arbitrary user-defined machine-readable data of this reserved address. Optional, max 4096 bytes.
-      # @param [string] region reserve the address in this geographic ngrok datacenter. Optional, default is us. (au, eu, ap, us, jp, in, sa)
+      # @param [string] region reserve the address in this geographic ngrok datacenter. Optional, default is ``us``. (``au``, ``eu``, ``ap``, ``us``, ``jp``, ``in``, ``sa``)
       # @return [NgrokAPI::Models::ReservedAddr] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-addrs-create
+      # https://ngrok.com/docs/api-reference/reservedaddrs/create
       def create(description: "", metadata: "", region: "", endpoint_configuration_id: nil)
         path = '/reserved_addrs'
         replacements = {
@@ -49,10 +49,10 @@ module NgrokAPI
       #
       # @param [string] description human-readable description of what this reserved address will be used for
       # @param [string] metadata arbitrary user-defined machine-readable data of this reserved address. Optional, max 4096 bytes.
-      # @param [string] region reserve the address in this geographic ngrok datacenter. Optional, default is us. (au, eu, ap, us, jp, in, sa)
+      # @param [string] region reserve the address in this geographic ngrok datacenter. Optional, default is ``us``. (``au``, ``eu``, ``ap``, ``us``, ``jp``, ``in``, ``sa``)
       # @return [NgrokAPI::Models::ReservedAddr] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-addrs-create
+      # https://ngrok.com/docs/api-reference/reservedaddrs/create
       def create!(description: "", metadata: "", region: "", endpoint_configuration_id: nil)
         path = '/reserved_addrs'
         replacements = {
@@ -71,7 +71,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-addrs-delete
+      # https://ngrok.com/docs/api-reference/reservedaddrs/delete
       def delete(id: "")
         path = '/reserved_addrs/%{id}'
         replacements = {
@@ -87,7 +87,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-addrs-delete
+      # https://ngrok.com/docs/api-reference/reservedaddrs/delete
       def delete!(id: "")
         path = '/reserved_addrs/%{id}'
         replacements = {
@@ -102,7 +102,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::ReservedAddr] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-addrs-get
+      # https://ngrok.com/docs/api-reference/reservedaddrs/get
       def get(id: "")
         path = '/reserved_addrs/%{id}'
         replacements = {
@@ -120,7 +120,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::ReservedAddr] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-addrs-get
+      # https://ngrok.com/docs/api-reference/reservedaddrs/get
       def get!(id: "")
         path = '/reserved_addrs/%{id}'
         replacements = {
@@ -140,7 +140,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-addrs-list
+      # https://ngrok.com/docs/api-reference/reservedaddrs/list
       def list(
         before_id: nil,
         limit: nil,
@@ -173,7 +173,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-addrs-list
+      # https://ngrok.com/docs/api-reference/reservedaddrs/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -206,7 +206,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this reserved address. Optional, max 4096 bytes.
       # @return [NgrokAPI::Models::ReservedAddr] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-addrs-update
+      # https://ngrok.com/docs/api-reference/reservedaddrs/update
       def update(id: "", description: nil, metadata: nil, endpoint_configuration_id: nil)
         path = '/reserved_addrs/%{id}'
         replacements = {
@@ -228,7 +228,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this reserved address. Optional, max 4096 bytes.
       # @return [NgrokAPI::Models::ReservedAddr] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-addrs-update
+      # https://ngrok.com/docs/api-reference/reservedaddrs/update
       def update!(id: "", description: nil, metadata: nil, endpoint_configuration_id: nil)
         path = '/reserved_addrs/%{id}'
         replacements = {

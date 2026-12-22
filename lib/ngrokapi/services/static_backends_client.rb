@@ -8,7 +8,7 @@ module NgrokAPI
     # A static backend sends traffic to a TCP address (hostname and port) that
     #  is reachable on the public internet.
     #
-    # https://ngrok.com/docs/api#api-static-backends
+    # https://ngrok.com/docs/api-reference/staticbackends
     class StaticBackendsClient
       # The API path for the requests
       PATH = '/backends/static'
@@ -30,7 +30,7 @@ module NgrokAPI
       # @param [StaticBackendTLS] tls tls configuration to use
       # @return [NgrokAPI::Models::StaticBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-static-backends-create
+      # https://ngrok.com/docs/api-reference/staticbackends/create
       def create(description: "", metadata: "", address: "", tls: nil)
         path = '/backends/static'
         replacements = {
@@ -54,7 +54,7 @@ module NgrokAPI
       # @param [StaticBackendTLS] tls tls configuration to use
       # @return [NgrokAPI::Models::StaticBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-static-backends-create
+      # https://ngrok.com/docs/api-reference/staticbackends/create
       def create!(description: "", metadata: "", address: "", tls: nil)
         path = '/backends/static'
         replacements = {
@@ -74,7 +74,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-static-backends-delete
+      # https://ngrok.com/docs/api-reference/staticbackends/delete
       def delete(id: "")
         path = '/backends/static/%{id}'
         replacements = {
@@ -90,7 +90,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-static-backends-delete
+      # https://ngrok.com/docs/api-reference/staticbackends/delete
       def delete!(id: "")
         path = '/backends/static/%{id}'
         replacements = {
@@ -105,7 +105,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::StaticBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-static-backends-get
+      # https://ngrok.com/docs/api-reference/staticbackends/get
       def get(id: "")
         path = '/backends/static/%{id}'
         replacements = {
@@ -123,7 +123,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::StaticBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-static-backends-get
+      # https://ngrok.com/docs/api-reference/staticbackends/get
       def get!(id: "")
         path = '/backends/static/%{id}'
         replacements = {
@@ -142,7 +142,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-static-backends-list
+      # https://ngrok.com/docs/api-reference/staticbackends/list
       def list(
         before_id: nil,
         limit: nil,
@@ -172,7 +172,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-static-backends-list
+      # https://ngrok.com/docs/api-reference/staticbackends/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -205,7 +205,7 @@ module NgrokAPI
       # @param [StaticBackendTLS] tls tls configuration to use
       # @return [NgrokAPI::Models::StaticBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-static-backends-update
+      # https://ngrok.com/docs/api-reference/staticbackends/update
       def update(id: "", description: nil, metadata: nil, address: "", tls: nil)
         path = '/backends/static/%{id}'
         replacements = {
@@ -231,7 +231,7 @@ module NgrokAPI
       # @param [StaticBackendTLS] tls tls configuration to use
       # @return [NgrokAPI::Models::StaticBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-static-backends-update
+      # https://ngrok.com/docs/api-reference/staticbackends/update
       def update!(id: "", description: nil, metadata: nil, address: "", tls: nil)
         path = '/backends/static/%{id}'
         replacements = {

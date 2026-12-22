@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::TunnelGroupBackendsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @tunnel_group_backends_client = NgrokAPI::Services::TunnelGroupBackendsClient.new(client: @client)
   end
 
@@ -43,9 +43,9 @@ RSpec.describe NgrokAPI::Services::TunnelGroupBackendsClient do
       data[:description] = "New description"
       data[:metadata] = "New metadata"
       data[:labels] = "New labels"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(tunnel_group_backend_result)
-      result = @tunnel_group_backends_client.create(
+      result = @tunnel_group_backends_client.create!(
         description: "New description",
         metadata: "New metadata",
         labels: "New labels"
@@ -119,9 +119,9 @@ RSpec.describe NgrokAPI::Services::TunnelGroupBackendsClient do
         id: tunnel_group_backend_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(tunnel_group_backend_result)
-      result = @tunnel_group_backends_client.get(
+      result = @tunnel_group_backends_client.get!(
         id: tunnel_group_backend_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::TunnelGroupBackend)
@@ -171,9 +171,9 @@ RSpec.describe NgrokAPI::Services::TunnelGroupBackendsClient do
       data[:description] = "New description"
       data[:metadata] = "New metadata"
       data[:labels] = "New labels"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(tunnel_group_backend_result)
-      result = @tunnel_group_backends_client.update(
+      result = @tunnel_group_backends_client.update!(
         id: tunnel_group_backend_result["id"],
         description: "New description",
         metadata: "New metadata",

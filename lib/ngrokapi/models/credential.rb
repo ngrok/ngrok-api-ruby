@@ -38,8 +38,9 @@ module NgrokAPI
       end
 
       def to_s
-        @attrs.to_s
+        @attrs.reject { |key, _| %w(token).include?(key.to_s) }.to_s
       end
+      alias inspect to_s
 
       def to_h
         @attrs.to_h
@@ -48,7 +49,7 @@ module NgrokAPI
       ##
       # Delete a tunnel authtoken credential by ID
       #
-      # https://ngrok.com/docs/api#api-credentials-delete
+      # https://ngrok.com/docs/api-reference/credentials/delete
       def delete
         @client.delete(
           id: @id
@@ -58,7 +59,7 @@ module NgrokAPI
       ##
       # Update attributes of an tunnel authtoken credential by ID
       #
-      # https://ngrok.com/docs/api#api-credentials-update
+      # https://ngrok.com/docs/api-reference/credentials/update
       def update(
         description: nil,
         metadata: nil,

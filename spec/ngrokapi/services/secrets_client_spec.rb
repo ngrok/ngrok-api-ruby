@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::SecretsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @secrets_client = NgrokAPI::Services::SecretsClient.new(client: @client)
   end
 
@@ -52,9 +52,9 @@ RSpec.describe NgrokAPI::Services::SecretsClient do
       data[:description] = "New description"
       data[:vault_id] = "New vault_id"
       data[:vault_name] = "New vault_name"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(secret_result)
-      result = @secrets_client.create(
+      result = @secrets_client.create!(
         name: "New name",
         value: "New value",
         metadata: "New metadata",
@@ -102,9 +102,9 @@ RSpec.describe NgrokAPI::Services::SecretsClient do
       data[:value] = "New value"
       data[:metadata] = "New metadata"
       data[:description] = "New description"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(secret_result)
-      result = @secrets_client.update(
+      result = @secrets_client.update!(
         id: secret_result["id"],
         name: "New name",
         value: "New value",
@@ -180,9 +180,9 @@ RSpec.describe NgrokAPI::Services::SecretsClient do
         id: secret_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(secret_result)
-      result = @secrets_client.get(
+      result = @secrets_client.get!(
         id: secret_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::Secret)

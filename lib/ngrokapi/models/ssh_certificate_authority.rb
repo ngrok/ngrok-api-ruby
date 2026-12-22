@@ -46,7 +46,7 @@ module NgrokAPI
       ##
       # Delete an SSH Certificate Authority
       #
-      # https://ngrok.com/docs/api#api-ssh-certificate-authorities-delete
+      # https://ngrok.com/docs/api-reference/sshcertificateauthorities/delete
       def delete
         @client.delete(
           id: @id
@@ -56,7 +56,7 @@ module NgrokAPI
       ##
       # Update an SSH Certificate Authority
       #
-      # https://ngrok.com/docs/api#api-ssh-certificate-authorities-update
+      # https://ngrok.com/docs/api-reference/sshcertificateauthorities/update
       def update(
         description: nil,
         metadata: nil

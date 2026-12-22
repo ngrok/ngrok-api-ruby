@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::BotUsersClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @bot_users_client = NgrokAPI::Services::BotUsersClient.new(client: @client)
   end
 
@@ -40,9 +40,9 @@ RSpec.describe NgrokAPI::Services::BotUsersClient do
       data = {}
       data[:name] = "New name"
       data[:active] = "New active"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(bot_user_result)
-      result = @bot_users_client.create(
+      result = @bot_users_client.create!(
         name: "New name",
         active: "New active"
       )
@@ -115,9 +115,9 @@ RSpec.describe NgrokAPI::Services::BotUsersClient do
         id: bot_user_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(bot_user_result)
-      result = @bot_users_client.get(
+      result = @bot_users_client.get!(
         id: bot_user_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::BotUser)
@@ -164,9 +164,9 @@ RSpec.describe NgrokAPI::Services::BotUsersClient do
       data = {}
       data[:name] = "New name"
       data[:active] = "New active"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(bot_user_result)
-      result = @bot_users_client.update(
+      result = @bot_users_client.update!(
         id: bot_user_result["id"],
         name: "New name",
         active: "New active"

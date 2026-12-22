@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::Endpoint do
       expect(@endpoint == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@endpoint.to_s).to eq endpoint_result.to_s

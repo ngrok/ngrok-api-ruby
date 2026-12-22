@@ -48,15 +48,16 @@ module NgrokAPI
     # @param [integer] limit URL resource path
     # @param [string] path resource path, mutually exclusive with url
     # @param [string] url Full URL of the resource, mutually exclusive with path
-    # @param [string] url Full URL of the resource, mutually exclusive with path
+    # @param [string] filter CEL expression for the list query
     # @return [json] response body
-    def list(danger: false, before_id: nil, limit: nil, path: nil, url: nil)
+    def list(danger: false, before_id: nil, limit: nil, filter: nil, path: nil, url: nil)
       if url
         get(url)
       else
         data = {}
         data[:before_id] = before_id if before_id
         data[:limit] = limit if limit
+        data[:filter] = filter if filter
         get(path, danger: danger, data: data)
       end
     end

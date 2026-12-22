@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::BotUser do
       expect(@bot_user == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@bot_user.to_s).to eq bot_user_result.to_s

@@ -6,11 +6,11 @@ module NgrokAPI
   module Services
     ##
     # Reserved Domains are hostnames that you can listen for traffic on. Domains
-    #  can be used to listen for http, https or tls traffic. You may use a domain
+    #  can be used to listen for http, https, or tls traffic. You may use a domain
     #  that you own by creating a CNAME record specified in the returned resource.
     #  This CNAME record points traffic for that domain to ngrok's edge servers.
     #
-    # https://ngrok.com/docs/api#api-reserved-domains
+    # https://ngrok.com/docs/api-reference/reserveddomains
     class ReservedDomainsClient
       # The API path for the requests
       PATH = '/reserved_domains'
@@ -27,15 +27,15 @@ module NgrokAPI
       # Create a new reserved domain.
       #
       # @param [string] domain hostname of the reserved domain
-      # @param [string] region deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (au, eu, ap, us, jp, in, sa)
+      # @param [string] region deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (``au``, ``eu``, ``ap``, ``us``, ``jp``, ``in``, ``sa``)
       # @param [string] description human-readable description of what this reserved domain will be used for
       # @param [string] metadata arbitrary user-defined machine-readable data of this reserved domain. Optional, max 4096 bytes.
       # @param [string] certificate_id ID of a user-uploaded TLS certificate to use for connections to targeting this domain. Optional, mutually exclusive with ``certificate_management_policy``.
       # @param [ReservedDomainCertPolicy] certificate_management_policy configuration for automatic management of TLS certificates for this domain, or null if automatic management is disabled. Optional, mutually exclusive with ``certificate_id``.
-      # @param [List<ReservedDomainResolvesToEntry>] resolves_to DNS resolver targets configured for the reserved domain, or empty for "global" resolution.
+      # @param [List<ReservedDomainResolvesToEntry>] resolves_to Region and IP resolution targets configured for the Domain.
       # @return [NgrokAPI::Models::ReservedDomain] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-create
+      # https://ngrok.com/docs/api-reference/reserveddomains/create
       def create(name: "", domain: "", region: "", description: "", metadata: "", http_endpoint_configuration_id: nil, https_endpoint_configuration_id: nil, certificate_id: nil, certificate_management_policy: nil, error_redirect_url: nil, resolves_to: nil)
         path = '/reserved_domains'
         replacements = {
@@ -57,15 +57,15 @@ module NgrokAPI
       # Throws an exception if API error.
       #
       # @param [string] domain hostname of the reserved domain
-      # @param [string] region deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (au, eu, ap, us, jp, in, sa)
+      # @param [string] region deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (``au``, ``eu``, ``ap``, ``us``, ``jp``, ``in``, ``sa``)
       # @param [string] description human-readable description of what this reserved domain will be used for
       # @param [string] metadata arbitrary user-defined machine-readable data of this reserved domain. Optional, max 4096 bytes.
       # @param [string] certificate_id ID of a user-uploaded TLS certificate to use for connections to targeting this domain. Optional, mutually exclusive with ``certificate_management_policy``.
       # @param [ReservedDomainCertPolicy] certificate_management_policy configuration for automatic management of TLS certificates for this domain, or null if automatic management is disabled. Optional, mutually exclusive with ``certificate_id``.
-      # @param [List<ReservedDomainResolvesToEntry>] resolves_to DNS resolver targets configured for the reserved domain, or empty for "global" resolution.
+      # @param [List<ReservedDomainResolvesToEntry>] resolves_to Region and IP resolution targets configured for the Domain.
       # @return [NgrokAPI::Models::ReservedDomain] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-create
+      # https://ngrok.com/docs/api-reference/reserveddomains/create
       def create!(name: "", domain: "", region: "", description: "", metadata: "", http_endpoint_configuration_id: nil, https_endpoint_configuration_id: nil, certificate_id: nil, certificate_management_policy: nil, error_redirect_url: nil, resolves_to: nil)
         path = '/reserved_domains'
         replacements = {
@@ -88,7 +88,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-delete
+      # https://ngrok.com/docs/api-reference/reserveddomains/delete
       def delete(id: "")
         path = '/reserved_domains/%{id}'
         replacements = {
@@ -104,7 +104,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-delete
+      # https://ngrok.com/docs/api-reference/reserveddomains/delete
       def delete!(id: "")
         path = '/reserved_domains/%{id}'
         replacements = {
@@ -119,7 +119,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::ReservedDomain] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-get
+      # https://ngrok.com/docs/api-reference/reserveddomains/get
       def get(id: "")
         path = '/reserved_domains/%{id}'
         replacements = {
@@ -137,7 +137,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::ReservedDomain] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-get
+      # https://ngrok.com/docs/api-reference/reserveddomains/get
       def get!(id: "")
         path = '/reserved_domains/%{id}'
         replacements = {
@@ -157,7 +157,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-list
+      # https://ngrok.com/docs/api-reference/reserveddomains/list
       def list(
         before_id: nil,
         limit: nil,
@@ -190,7 +190,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-list
+      # https://ngrok.com/docs/api-reference/reserveddomains/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -223,10 +223,10 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this reserved domain. Optional, max 4096 bytes.
       # @param [string] certificate_id ID of a user-uploaded TLS certificate to use for connections to targeting this domain. Optional, mutually exclusive with ``certificate_management_policy``.
       # @param [ReservedDomainCertPolicy] certificate_management_policy configuration for automatic management of TLS certificates for this domain, or null if automatic management is disabled. Optional, mutually exclusive with ``certificate_id``.
-      # @param [List<ReservedDomainResolvesToEntry>] resolves_to DNS resolver targets configured for the reserved domain, or empty for "global" resolution.
+      # @param [List<ReservedDomainResolvesToEntry>] resolves_to Region and IP resolution targets configured for the Domain.
       # @return [NgrokAPI::Models::ReservedDomain] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-update
+      # https://ngrok.com/docs/api-reference/reserveddomains/update
       def update(id: "", description: nil, metadata: nil, http_endpoint_configuration_id: nil, https_endpoint_configuration_id: nil, certificate_id: nil, certificate_management_policy: nil, region: nil, error_redirect_url: nil, resolves_to: nil)
         path = '/reserved_domains/%{id}'
         replacements = {
@@ -251,10 +251,10 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this reserved domain. Optional, max 4096 bytes.
       # @param [string] certificate_id ID of a user-uploaded TLS certificate to use for connections to targeting this domain. Optional, mutually exclusive with ``certificate_management_policy``.
       # @param [ReservedDomainCertPolicy] certificate_management_policy configuration for automatic management of TLS certificates for this domain, or null if automatic management is disabled. Optional, mutually exclusive with ``certificate_id``.
-      # @param [List<ReservedDomainResolvesToEntry>] resolves_to DNS resolver targets configured for the reserved domain, or empty for "global" resolution.
+      # @param [List<ReservedDomainResolvesToEntry>] resolves_to Region and IP resolution targets configured for the Domain.
       # @return [NgrokAPI::Models::ReservedDomain] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-update
+      # https://ngrok.com/docs/api-reference/reserveddomains/update
       def update!(id: "", description: nil, metadata: nil, http_endpoint_configuration_id: nil, https_endpoint_configuration_id: nil, certificate_id: nil, certificate_management_policy: nil, region: nil, error_redirect_url: nil, resolves_to: nil)
         path = '/reserved_domains/%{id}'
         replacements = {
@@ -276,7 +276,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-delete-certificate-management-policy
+      # https://ngrok.com/docs/api-reference/reserveddomains/delete-certificate-management-policy
       def delete_certificate_management_policy(id: "")
         path = '/reserved_domains/%{id}/certificate_management_policy'
         replacements = {
@@ -292,7 +292,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-delete-certificate-management-policy
+      # https://ngrok.com/docs/api-reference/reserveddomains/delete-certificate-management-policy
       def delete_certificate_management_policy!(id: "")
         path = '/reserved_domains/%{id}/certificate_management_policy'
         replacements = {
@@ -307,7 +307,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-delete-certificate
+      # https://ngrok.com/docs/api-reference/reserveddomains/delete-certificate
       def delete_certificate(id: "")
         path = '/reserved_domains/%{id}/certificate'
         replacements = {
@@ -323,7 +323,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-reserved-domains-delete-certificate
+      # https://ngrok.com/docs/api-reference/reserveddomains/delete-certificate
       def delete_certificate!(id: "")
         path = '/reserved_domains/%{id}/certificate'
         replacements = {
