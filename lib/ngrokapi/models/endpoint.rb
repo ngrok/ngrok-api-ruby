@@ -86,9 +86,9 @@ module NgrokAPI
       end
 
       ##
-      # Update an Endpoint by ID, currently available only for cloud endpoints
+      # Update an Endpoint by ID, currently available only for Cloud Endpoints
       #
-      # https://ngrok.com/docs/api#api-endpoints-update
+      # https://ngrok.com/docs/api-reference/endpoints/update
       def update(
         url: nil,
         traffic_policy: nil,
@@ -115,9 +115,9 @@ module NgrokAPI
       end
 
       ##
-      # Delete an Endpoint by ID, currently available only for cloud endpoints
+      # Delete an Endpoint by ID, currently available only for Cloud Endpoints
       #
-      # https://ngrok.com/docs/api#api-endpoints-delete
+      # https://ngrok.com/docs/api-reference/endpoints/delete
       def delete
         @client.delete(
           id: @id

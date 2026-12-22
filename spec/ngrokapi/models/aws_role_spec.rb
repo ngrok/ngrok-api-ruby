@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::AWSRole do
       expect(@aws_role == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@aws_role.to_s).to eq aws_role_result.to_s

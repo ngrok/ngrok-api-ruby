@@ -14,11 +14,12 @@ RSpec.describe NgrokAPI::Models::Credential do
       expect(@credential == other).to eq true
     end
   end
-
-  describe "#to_s" do
-    it "stringifies as result.to_s" do
-      expect(@credential.to_s).to eq credential_result.to_s
-    end
+  it "omits token from log output" do
+    model = described_class.new(attrs: { "token" => "private-value" })
+    expect(model.to_s).not_to include("private-value")
+    expect(model.inspect).not_to include("private-value")
+    expect(model.token).to eq("private-value")
+    expect(model.to_h["token"]).to eq("private-value")
   end
 
   describe "#delete" do

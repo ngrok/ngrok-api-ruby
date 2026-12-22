@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::IPPolicyRulesClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @ip_policy_rules_client = NgrokAPI::Services::IPPolicyRulesClient.new(client: @client)
   end
 
@@ -49,9 +49,9 @@ RSpec.describe NgrokAPI::Services::IPPolicyRulesClient do
       data[:cidr] = "New cidr"
       data[:ip_policy_id] = "New ip_policy_id"
       data[:action] = "New action"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(ip_policy_rule_result)
-      result = @ip_policy_rules_client.create(
+      result = @ip_policy_rules_client.create!(
         description: "New description",
         metadata: "New metadata",
         cidr: "New cidr",
@@ -127,9 +127,9 @@ RSpec.describe NgrokAPI::Services::IPPolicyRulesClient do
         id: ip_policy_rule_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(ip_policy_rule_result)
-      result = @ip_policy_rules_client.get(
+      result = @ip_policy_rules_client.get!(
         id: ip_policy_rule_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::IPPolicyRule)
@@ -179,9 +179,9 @@ RSpec.describe NgrokAPI::Services::IPPolicyRulesClient do
       data[:description] = "New description"
       data[:metadata] = "New metadata"
       data[:cidr] = "New cidr"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(ip_policy_rule_result)
-      result = @ip_policy_rules_client.update(
+      result = @ip_policy_rules_client.update!(
         id: ip_policy_rule_result["id"],
         description: "New description",
         metadata: "New metadata",

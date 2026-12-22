@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::EventSubscription do
       expect(@event_subscription == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@event_subscription.to_s).to eq event_subscription_result.to_s

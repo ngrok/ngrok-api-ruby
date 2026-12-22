@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-agent-ingresses
+    # https://ngrok.com/docs/api-reference/agentingresses
     class AgentIngressesClient
       # The API path for the requests
       PATH = '/agent_ingresses'
@@ -28,7 +28,7 @@ module NgrokAPI
       # @param [AgentIngressCertPolicy] certificate_management_policy configuration for automatic management of TLS certificates for this domain, or null if automatic management is disabled. Optional.
       # @return [NgrokAPI::Models::AgentIngress] result from the API request
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-create
+      # https://ngrok.com/docs/api-reference/agentingresses/create
       def create(description: "", metadata: "", domain:, certificate_management_policy: nil)
         path = '/agent_ingresses'
         replacements = {
@@ -53,7 +53,7 @@ module NgrokAPI
       # @param [AgentIngressCertPolicy] certificate_management_policy configuration for automatic management of TLS certificates for this domain, or null if automatic management is disabled. Optional.
       # @return [NgrokAPI::Models::AgentIngress] result from the API request
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-create
+      # https://ngrok.com/docs/api-reference/agentingresses/create
       def create!(description: "", metadata: "", domain:, certificate_management_policy: nil)
         path = '/agent_ingresses'
         replacements = {
@@ -73,7 +73,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-delete
+      # https://ngrok.com/docs/api-reference/agentingresses/delete
       def delete(id: "")
         path = '/agent_ingresses/%{id}'
         replacements = {
@@ -89,7 +89,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-delete
+      # https://ngrok.com/docs/api-reference/agentingresses/delete
       def delete!(id: "")
         path = '/agent_ingresses/%{id}'
         replacements = {
@@ -104,7 +104,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::AgentIngress] result from the API request
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-get
+      # https://ngrok.com/docs/api-reference/agentingresses/get
       def get(id: "")
         path = '/agent_ingresses/%{id}'
         replacements = {
@@ -122,7 +122,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::AgentIngress] result from the API request
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-get
+      # https://ngrok.com/docs/api-reference/agentingresses/get
       def get!(id: "")
         path = '/agent_ingresses/%{id}'
         replacements = {
@@ -142,7 +142,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-list
+      # https://ngrok.com/docs/api-reference/agentingresses/list
       def list(
         before_id: nil,
         limit: nil,
@@ -175,7 +175,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-list
+      # https://ngrok.com/docs/api-reference/agentingresses/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -209,7 +209,7 @@ module NgrokAPI
       # @param [AgentIngressCertPolicy] certificate_management_policy configuration for automatic management of TLS certificates for this domain, or null if automatic management is disabled. Optional.
       # @return [NgrokAPI::Models::AgentIngress] result from the API request
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-update
+      # https://ngrok.com/docs/api-reference/agentingresses/update
       def update(id: "", description: nil, metadata: nil, certificate_management_policy: nil)
         path = '/agent_ingresses/%{id}'
         replacements = {
@@ -233,7 +233,7 @@ module NgrokAPI
       # @param [AgentIngressCertPolicy] certificate_management_policy configuration for automatic management of TLS certificates for this domain, or null if automatic management is disabled. Optional.
       # @return [NgrokAPI::Models::AgentIngress] result from the API request
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-update
+      # https://ngrok.com/docs/api-reference/agentingresses/update
       def update!(id: "", description: nil, metadata: nil, certificate_management_policy: nil)
         path = '/agent_ingresses/%{id}'
         replacements = {

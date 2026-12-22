@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::CertificateAuthoritiesClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @certificate_authorities_client = NgrokAPI::Services::CertificateAuthoritiesClient.new(client: @client)
   end
 
@@ -43,9 +43,9 @@ RSpec.describe NgrokAPI::Services::CertificateAuthoritiesClient do
       data[:description] = "New description"
       data[:metadata] = "New metadata"
       data[:ca_pem] = "New ca_pem"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(certificate_authority_result)
-      result = @certificate_authorities_client.create(
+      result = @certificate_authorities_client.create!(
         description: "New description",
         metadata: "New metadata",
         ca_pem: "New ca_pem"
@@ -119,9 +119,9 @@ RSpec.describe NgrokAPI::Services::CertificateAuthoritiesClient do
         id: certificate_authority_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(certificate_authority_result)
-      result = @certificate_authorities_client.get(
+      result = @certificate_authorities_client.get!(
         id: certificate_authority_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::CertificateAuthority)
@@ -168,9 +168,9 @@ RSpec.describe NgrokAPI::Services::CertificateAuthoritiesClient do
       data = {}
       data[:description] = "New description"
       data[:metadata] = "New metadata"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(certificate_authority_result)
-      result = @certificate_authorities_client.update(
+      result = @certificate_authorities_client.update!(
         id: certificate_authority_result["id"],
         description: "New description",
         metadata: "New metadata"

@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::EventSourcesClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @event_sources_client = NgrokAPI::Services::EventSourcesClient.new(client: @client)
   end
 
@@ -42,9 +42,9 @@ RSpec.describe NgrokAPI::Services::EventSourcesClient do
       }
       data = {}
       data[:type] = "New type"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(event_source_result)
-      result = @event_sources_client.create(
+      result = @event_sources_client.create!(
         subscription_id: event_source_result["subscription_id"],
         type: "New type",
         filter: "New filter",
@@ -128,9 +128,9 @@ RSpec.describe NgrokAPI::Services::EventSourcesClient do
         type: event_source_result["type"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(event_source_result)
-      result = @event_sources_client.get(
+      result = @event_sources_client.get!(
         subscription_id: event_source_result["subscription_id"],
         type: event_source_result["type"]
       )
@@ -162,9 +162,9 @@ RSpec.describe NgrokAPI::Services::EventSourcesClient do
         subscription_id: event_source_list_result["subscription_id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(event_source_list_result)
-      result = @event_sources_client.list(
+      result = @event_sources_client.list!(
         subscription_id: event_source_list_result["subscription_id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::EventSourceList)
@@ -200,9 +200,9 @@ RSpec.describe NgrokAPI::Services::EventSourcesClient do
         type: event_source_result["type"],
       }
       data = {}
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(event_source_result)
-      result = @event_sources_client.update(
+      result = @event_sources_client.update!(
         subscription_id: event_source_result["subscription_id"],
         type: event_source_result["type"],
         filter: "New filter",

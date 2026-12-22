@@ -47,7 +47,7 @@ module NgrokAPI
       # Delete an Event Destination. If the Event Destination is still referenced by an
       # Event Subscription.
       #
-      # https://ngrok.com/docs/api#api-event-destinations-delete
+      # https://ngrok.com/docs/api-reference/eventdestinations/delete
       def delete
         @client.delete(
           id: @id

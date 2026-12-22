@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::EdgesHTTPSRoutesClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @edges_https_routes_client = NgrokAPI::Services::EdgesHTTPSRoutesClient.new(client: @client)
   end
 
@@ -89,9 +89,9 @@ RSpec.describe NgrokAPI::Services::EdgesHTTPSRoutesClient do
       data[:websocket_tcp_converter] = "New websocket_tcp_converter"
       data[:user_agent_filter] = "New user_agent_filter"
       data[:traffic_policy] = "New traffic_policy"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(https_edge_route_result)
-      result = @edges_https_routes_client.create(
+      result = @edges_https_routes_client.create!(
         edge_id: https_edge_route_result["edge_id"],
         match_type: "New match_type",
         match: "New match",
@@ -143,9 +143,9 @@ RSpec.describe NgrokAPI::Services::EdgesHTTPSRoutesClient do
         id: https_edge_route_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(https_edge_route_result)
-      result = @edges_https_routes_client.get(
+      result = @edges_https_routes_client.get!(
         edge_id: https_edge_route_result["edge_id"],
         id: https_edge_route_result["id"]
       )
@@ -232,9 +232,9 @@ RSpec.describe NgrokAPI::Services::EdgesHTTPSRoutesClient do
       data[:websocket_tcp_converter] = "New websocket_tcp_converter"
       data[:user_agent_filter] = "New user_agent_filter"
       data[:traffic_policy] = "New traffic_policy"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(https_edge_route_result)
-      result = @edges_https_routes_client.update(
+      result = @edges_https_routes_client.update!(
         edge_id: https_edge_route_result["edge_id"],
         id: https_edge_route_result["id"],
         match_type: "New match_type",

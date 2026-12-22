@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::FailoverBackendsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @failover_backends_client = NgrokAPI::Services::FailoverBackendsClient.new(client: @client)
   end
 
@@ -43,9 +43,9 @@ RSpec.describe NgrokAPI::Services::FailoverBackendsClient do
       data[:description] = "New description"
       data[:metadata] = "New metadata"
       data[:backends] = "New backends"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(failover_backend_result)
-      result = @failover_backends_client.create(
+      result = @failover_backends_client.create!(
         description: "New description",
         metadata: "New metadata",
         backends: "New backends"
@@ -119,9 +119,9 @@ RSpec.describe NgrokAPI::Services::FailoverBackendsClient do
         id: failover_backend_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(failover_backend_result)
-      result = @failover_backends_client.get(
+      result = @failover_backends_client.get!(
         id: failover_backend_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::FailoverBackend)
@@ -171,9 +171,9 @@ RSpec.describe NgrokAPI::Services::FailoverBackendsClient do
       data[:description] = "New description"
       data[:metadata] = "New metadata"
       data[:backends] = "New backends"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(failover_backend_result)
-      result = @failover_backends_client.update(
+      result = @failover_backends_client.update!(
         id: failover_backend_result["id"],
         description: "New description",
         metadata: "New metadata",

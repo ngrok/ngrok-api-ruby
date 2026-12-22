@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::SSHCertificateAuthoritiesClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @ssh_certificate_authorities_client = NgrokAPI::Services::SSHCertificateAuthoritiesClient.new(client: @client)
   end
 
@@ -49,9 +49,9 @@ RSpec.describe NgrokAPI::Services::SSHCertificateAuthoritiesClient do
       data[:private_key_type] = "New private_key_type"
       data[:elliptic_curve] = "New elliptic_curve"
       data[:key_size] = "New key_size"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(ssh_certificate_authority_result)
-      result = @ssh_certificate_authorities_client.create(
+      result = @ssh_certificate_authorities_client.create!(
         description: "New description",
         metadata: "New metadata",
         private_key_type: "New private_key_type",
@@ -127,9 +127,9 @@ RSpec.describe NgrokAPI::Services::SSHCertificateAuthoritiesClient do
         id: ssh_certificate_authority_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(ssh_certificate_authority_result)
-      result = @ssh_certificate_authorities_client.get(
+      result = @ssh_certificate_authorities_client.get!(
         id: ssh_certificate_authority_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::SSHCertificateAuthority)
@@ -176,9 +176,9 @@ RSpec.describe NgrokAPI::Services::SSHCertificateAuthoritiesClient do
       data = {}
       data[:description] = "New description"
       data[:metadata] = "New metadata"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(ssh_certificate_authority_result)
-      result = @ssh_certificate_authorities_client.update(
+      result = @ssh_certificate_authorities_client.update!(
         id: ssh_certificate_authority_result["id"],
         description: "New description",
         metadata: "New metadata"

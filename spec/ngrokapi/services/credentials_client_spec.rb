@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::CredentialsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @credentials_client = NgrokAPI::Services::CredentialsClient.new(client: @client)
   end
 
@@ -49,9 +49,9 @@ RSpec.describe NgrokAPI::Services::CredentialsClient do
       data[:metadata] = "New metadata"
       data[:acl] = "New acl"
       data[:owner_id] = "New owner_id"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(credential_result)
-      result = @credentials_client.create(
+      result = @credentials_client.create!(
         description: "New description",
         metadata: "New metadata",
         acl: "New acl",
@@ -129,9 +129,9 @@ RSpec.describe NgrokAPI::Services::CredentialsClient do
         id: credential_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(credential_result)
-      result = @credentials_client.get(
+      result = @credentials_client.get!(
         id: credential_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::Credential)
@@ -181,9 +181,9 @@ RSpec.describe NgrokAPI::Services::CredentialsClient do
       data[:description] = "New description"
       data[:metadata] = "New metadata"
       data[:acl] = "New acl"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(credential_result)
-      result = @credentials_client.update(
+      result = @credentials_client.update!(
         id: credential_result["id"],
         description: "New description",
         metadata: "New metadata",

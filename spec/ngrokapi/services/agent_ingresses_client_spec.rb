@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::AgentIngressesClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @agent_ingresses_client = NgrokAPI::Services::AgentIngressesClient.new(client: @client)
   end
 
@@ -46,9 +46,9 @@ RSpec.describe NgrokAPI::Services::AgentIngressesClient do
       data[:metadata] = "New metadata"
       data[:domain] = "New domain"
       data[:certificate_management_policy] = "New certificate_management_policy"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(agent_ingress_result)
-      result = @agent_ingresses_client.create(
+      result = @agent_ingresses_client.create!(
         description: "New description",
         metadata: "New metadata",
         domain: "New domain",
@@ -123,9 +123,9 @@ RSpec.describe NgrokAPI::Services::AgentIngressesClient do
         id: agent_ingress_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(agent_ingress_result)
-      result = @agent_ingresses_client.get(
+      result = @agent_ingresses_client.get!(
         id: agent_ingress_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::AgentIngress)
@@ -175,9 +175,9 @@ RSpec.describe NgrokAPI::Services::AgentIngressesClient do
       data[:description] = "New description"
       data[:metadata] = "New metadata"
       data[:certificate_management_policy] = "New certificate_management_policy"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(agent_ingress_result)
-      result = @agent_ingresses_client.update(
+      result = @agent_ingresses_client.update!(
         id: agent_ingress_result["id"],
         description: "New description",
         metadata: "New metadata",

@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::HTTPResponseBackend do
       expect(@http_response_backend == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@http_response_backend.to_s).to eq http_response_backend_result.to_s

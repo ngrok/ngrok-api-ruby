@@ -1,5 +1,6 @@
 <!-- Code generated for API Clients. DO NOT EDIT. -->
 ## 0.29.0
+* Docs: recommend [access tokens](https://ngrok.com/docs/iam/access-tokens) over legacy API keys. `NGROK_API_KEY` accepts either.
 * Add support for `resolves_to` on Reserved Domains.
 * Deprecate API filtering via `id` and `url` query parameters. Please migrate to the filtering syntax described in [API Filtering](https://ngrok.com/docs/api/api-filtering).
 

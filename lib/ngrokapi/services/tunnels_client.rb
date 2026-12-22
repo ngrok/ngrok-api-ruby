@@ -8,7 +8,7 @@ module NgrokAPI
     # Tunnels provide endpoints to access services exposed by a running ngrok
     #  agent tunnel session or an SSH reverse tunnel session.
     #
-    # https://ngrok.com/docs/api#api-tunnels
+    # https://ngrok.com/docs/api-reference/tunnels
     class TunnelsClient
       # The List Property from the resulting API for list calls
       LIST_PROPERTY = 'tunnels'
@@ -29,7 +29,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnels-list
+      # https://ngrok.com/docs/api-reference/tunnels/list
       def list(
         before_id: nil,
         limit: nil,
@@ -59,7 +59,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnels-list
+      # https://ngrok.com/docs/api-reference/tunnels/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -88,7 +88,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Tunnel] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnels-get
+      # https://ngrok.com/docs/api-reference/tunnels/get
       def get(id: "")
         path = '/tunnels/%{id}'
         replacements = {
@@ -106,7 +106,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Tunnel] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnels-get
+      # https://ngrok.com/docs/api-reference/tunnels/get
       def get!(id: "")
         path = '/tunnels/%{id}'
         replacements = {

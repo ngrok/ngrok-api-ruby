@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::TLSEdgeTrafficPolicyModuleClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @tls_edge_traffic_policy_module_client = NgrokAPI::Services::TLSEdgeTrafficPolicyModuleClient.new(client: @client)
   end
 
@@ -38,9 +38,9 @@ RSpec.describe NgrokAPI::Services::TLSEdgeTrafficPolicyModuleClient do
         id: endpoint_traffic_policy_result["id"],
       }
       data = "New a_module"
-      expect(@client).to receive(:put).with(path % replacements, data: data).
+      expect(@client).to receive(:put).with(path % replacements, data: data, danger: true).
         and_return(endpoint_traffic_policy_result)
-      result = @tls_edge_traffic_policy_module_client.replace(
+      result = @tls_edge_traffic_policy_module_client.replace!(
         id: endpoint_traffic_policy_result["id"],
         a_module: "New a_module"
       )
@@ -72,9 +72,9 @@ RSpec.describe NgrokAPI::Services::TLSEdgeTrafficPolicyModuleClient do
         id: endpoint_traffic_policy_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(endpoint_traffic_policy_result)
-      result = @tls_edge_traffic_policy_module_client.get(
+      result = @tls_edge_traffic_policy_module_client.get!(
         id: endpoint_traffic_policy_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::EndpointTrafficPolicy)

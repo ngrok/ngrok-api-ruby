@@ -46,7 +46,7 @@ module NgrokAPI
       ##
       # Delete a reserved address.
       #
-      # https://ngrok.com/docs/api#api-reserved-addrs-delete
+      # https://ngrok.com/docs/api-reference/reservedaddrs/delete
       def delete
         @client.delete(
           id: @id

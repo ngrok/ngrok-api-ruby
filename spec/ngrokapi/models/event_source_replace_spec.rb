@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::EventSourceReplace do
       expect(@event_source_replace == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@event_source_replace.to_s).to eq event_source_replace_result.to_s

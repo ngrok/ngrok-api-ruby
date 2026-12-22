@@ -9,7 +9,7 @@ module NgrokAPI
     #  sessions that are running and connected to the ngrok service. Each tunnel
     #  session can include one or more Tunnels.
     #
-    # https://ngrok.com/docs/api#api-tunnel-sessions
+    # https://ngrok.com/docs/api-reference/tunnelsessions
     class TunnelSessionsClient
       # The List Property from the resulting API for list calls
       LIST_PROPERTY = 'tunnel_sessions'
@@ -31,7 +31,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-sessions-list
+      # https://ngrok.com/docs/api-reference/tunnelsessions/list
       def list(
         before_id: nil,
         limit: nil,
@@ -64,7 +64,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-sessions-list
+      # https://ngrok.com/docs/api-reference/tunnelsessions/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -95,7 +95,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::TunnelSession] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-sessions-get
+      # https://ngrok.com/docs/api-reference/tunnelsessions/get
       def get(id: "")
         path = '/tunnel_sessions/%{id}'
         replacements = {
@@ -113,7 +113,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::TunnelSession] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-sessions-get
+      # https://ngrok.com/docs/api-reference/tunnelsessions/get
       def get!(id: "")
         path = '/tunnel_sessions/%{id}'
         replacements = {
@@ -133,7 +133,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-sessions-restart
+      # https://ngrok.com/docs/api-reference/tunnelsessions/restart
       def restart(id: "")
         path = '/tunnel_sessions/%{id}/restart'
         replacements = {
@@ -152,7 +152,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-sessions-restart
+      # https://ngrok.com/docs/api-reference/tunnelsessions/restart
       def restart!(id: "")
         path = '/tunnel_sessions/%{id}/restart'
         replacements = {
@@ -168,7 +168,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-sessions-stop
+      # https://ngrok.com/docs/api-reference/tunnelsessions/stop
       def stop(id: "")
         path = '/tunnel_sessions/%{id}/stop'
         replacements = {
@@ -185,7 +185,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-sessions-stop
+      # https://ngrok.com/docs/api-reference/tunnelsessions/stop
       def stop!(id: "")
         path = '/tunnel_sessions/%{id}/stop'
         replacements = {
@@ -211,7 +211,7 @@ module NgrokAPI
       # @param [string] id
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-sessions-update
+      # https://ngrok.com/docs/api-reference/tunnelsessions/update
       def update(id: "", version: "")
         path = '/tunnel_sessions/%{id}/update'
         replacements = {
@@ -238,7 +238,7 @@ module NgrokAPI
       # @param [string] id
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tunnel-sessions-update
+      # https://ngrok.com/docs/api-reference/tunnelsessions/update
       def update!(id: "", version: "")
         path = '/tunnel_sessions/%{id}/update'
         replacements = {

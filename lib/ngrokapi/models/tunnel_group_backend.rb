@@ -46,7 +46,7 @@ module NgrokAPI
       ##
       # Delete a TunnelGroup backend by ID.
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-delete
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/delete
       def delete
         @client.delete(
           id: @id
@@ -56,7 +56,7 @@ module NgrokAPI
       ##
       # Update TunnelGroup backend by ID
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-update
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/update
       def update(
         description: nil,
         metadata: nil,

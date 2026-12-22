@@ -74,7 +74,7 @@ module NgrokAPI
       ##
       # Delete a TLS certificate
       #
-      # https://ngrok.com/docs/api#api-tls-certificates-delete
+      # https://ngrok.com/docs/api-reference/tlscertificates/delete
       def delete
         @client.delete(
           id: @id
@@ -84,7 +84,7 @@ module NgrokAPI
       ##
       # Update attributes of a TLS Certificate by ID
       #
-      # https://ngrok.com/docs/api#api-tls-certificates-update
+      # https://ngrok.com/docs/api-reference/tlscertificates/update
       def update(
         description: nil,
         metadata: nil

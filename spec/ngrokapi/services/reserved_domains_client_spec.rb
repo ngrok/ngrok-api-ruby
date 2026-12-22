@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::ReservedDomainsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @reserved_domains_client = NgrokAPI::Services::ReservedDomainsClient.new(client: @client)
   end
 
@@ -59,9 +59,9 @@ RSpec.describe NgrokAPI::Services::ReservedDomainsClient do
       data[:certificate_id] = "New certificate_id"
       data[:certificate_management_policy] = "New certificate_management_policy"
       data[:resolves_to] = "New resolves_to"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(reserved_domain_result)
-      result = @reserved_domains_client.create(
+      result = @reserved_domains_client.create!(
         name: "New name",
         domain: "New domain",
         region: "New region",
@@ -143,9 +143,9 @@ RSpec.describe NgrokAPI::Services::ReservedDomainsClient do
         id: reserved_domain_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(reserved_domain_result)
-      result = @reserved_domains_client.get(
+      result = @reserved_domains_client.get!(
         id: reserved_domain_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::ReservedDomain)
@@ -205,9 +205,9 @@ RSpec.describe NgrokAPI::Services::ReservedDomainsClient do
       data[:certificate_id] = "New certificate_id"
       data[:certificate_management_policy] = "New certificate_management_policy"
       data[:resolves_to] = "New resolves_to"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(reserved_domain_result)
-      result = @reserved_domains_client.update(
+      result = @reserved_domains_client.update!(
         id: reserved_domain_result["id"],
         description: "New description",
         metadata: "New metadata",

@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::EdgesTCPClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @edges_tcp_client = NgrokAPI::Services::EdgesTCPClient.new(client: @client)
   end
 
@@ -53,9 +53,9 @@ RSpec.describe NgrokAPI::Services::EdgesTCPClient do
       data[:backend] = "New backend"
       data[:ip_restriction] = "New ip_restriction"
       data[:traffic_policy] = "New traffic_policy"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(tcp_edge_result)
-      result = @edges_tcp_client.create(
+      result = @edges_tcp_client.create!(
         description: "New description",
         metadata: "New metadata",
         hostports: "New hostports",
@@ -92,9 +92,9 @@ RSpec.describe NgrokAPI::Services::EdgesTCPClient do
         id: tcp_edge_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(tcp_edge_result)
-      result = @edges_tcp_client.get(
+      result = @edges_tcp_client.get!(
         id: tcp_edge_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::TCPEdge)
@@ -154,9 +154,9 @@ RSpec.describe NgrokAPI::Services::EdgesTCPClient do
       data[:backend] = "New backend"
       data[:ip_restriction] = "New ip_restriction"
       data[:traffic_policy] = "New traffic_policy"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(tcp_edge_result)
-      result = @edges_tcp_client.update(
+      result = @edges_tcp_client.update!(
         id: tcp_edge_result["id"],
         description: "New description",
         metadata: "New metadata",

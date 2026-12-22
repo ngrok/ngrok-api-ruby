@@ -9,7 +9,7 @@ module NgrokAPI
     #  which define what tunnel or edge is used to serve a hostport.
     #  Only active endpoints associated with a tunnel or backend are returned.
     #
-    # https://ngrok.com/docs/api#api-endpoints
+    # https://ngrok.com/docs/api-reference/endpoints
     class EndpointsClient
       # The API path for the requests
       PATH = '/endpoints'
@@ -23,18 +23,18 @@ module NgrokAPI
       end
 
       ##
-      # Create an endpoint, currently available only for cloud endpoints
+      # Create an endpoint, currently available only for Cloud Endpoints
       #
       # @param [string] url the url of the endpoint
-      # @param [string] type Type of endpoint. Only 'cloud' is currently supported (represents a cloud endpoint). Defaults to 'cloud' if not specified.
-      # @param [string] traffic_policy The traffic policy attached to this endpoint
+      # @param [string] type Type of endpoint. Only 'cloud' is currently supported (represents a Cloud Endpoint). Defaults to 'cloud' if not specified.
+      # @param [string] traffic_policy The Traffic Policy attached to this endpoint
       # @param [string] description user-supplied description of the associated tunnel
       # @param [string] metadata user-supplied metadata of the associated tunnel or edge object
       # @param [List<string>] bindings the bindings associated with this endpoint
       # @param [boolean] pooling_enabled
       # @return [NgrokAPI::Models::Endpoint] result from the API request
       #
-      # https://ngrok.com/docs/api#api-endpoints-create
+      # https://ngrok.com/docs/api-reference/endpoints/create
       def create(url:, type:, traffic_policy:, description: nil, metadata: nil, bindings: nil, pooling_enabled: nil)
         path = '/endpoints'
         replacements = {
@@ -52,19 +52,19 @@ module NgrokAPI
       end
 
       ##
-      # Create an endpoint, currently available only for cloud endpoints
+      # Create an endpoint, currently available only for Cloud Endpoints
       # Throws an exception if API error.
       #
       # @param [string] url the url of the endpoint
-      # @param [string] type Type of endpoint. Only 'cloud' is currently supported (represents a cloud endpoint). Defaults to 'cloud' if not specified.
-      # @param [string] traffic_policy The traffic policy attached to this endpoint
+      # @param [string] type Type of endpoint. Only 'cloud' is currently supported (represents a Cloud Endpoint). Defaults to 'cloud' if not specified.
+      # @param [string] traffic_policy The Traffic Policy attached to this endpoint
       # @param [string] description user-supplied description of the associated tunnel
       # @param [string] metadata user-supplied metadata of the associated tunnel or edge object
       # @param [List<string>] bindings the bindings associated with this endpoint
       # @param [boolean] pooling_enabled
       # @return [NgrokAPI::Models::Endpoint] result from the API request
       #
-      # https://ngrok.com/docs/api#api-endpoints-create
+      # https://ngrok.com/docs/api-reference/endpoints/create
       def create!(url:, type:, traffic_policy:, description: nil, metadata: nil, bindings: nil, pooling_enabled: nil)
         path = '/endpoints'
         replacements = {
@@ -86,24 +86,20 @@ module NgrokAPI
       #
       # @param [string] before_id Expects a resource ID as its input. Returns earlier entries in the result set, sorted by ID.
       # @param [string] limit Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
-      # @param [List<string>] id Filter results by endpoint IDs. Deprecated: use ``filter`` instead.
-      # @param [List<string>] url Filter results by endpoint URLs. Deprecated: use ``filter`` instead.
       # @param [string] filter A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-endpoints-list
+      # https://ngrok.com/docs/api-reference/endpoints/list
       def list(
         before_id: nil,
         limit: nil,
-        id: [],
         filter: nil,
         url: nil
       )
         result = @client.list(
           before_id: before_id,
           limit: limit,
-          id: id,
           filter: filter,
           url: url,
           path: PATH
@@ -123,24 +119,20 @@ module NgrokAPI
       #
       # @param [string] before_id Expects a resource ID as its input. Returns earlier entries in the result set, sorted by ID.
       # @param [string] limit Constrains the number of results in the dataset. See the `API Overview <https://ngrok.com/docs/api/index#pagination>`_ for details.
-      # @param [List<string>] id Filter results by endpoint IDs. Deprecated: use ``filter`` instead.
-      # @param [List<string>] url Filter results by endpoint URLs. Deprecated: use ``filter`` instead.
       # @param [string] filter A CEL expression to filter the list results. Supports logical and comparison operators to match on fields such as ``id``, ``metadata``, ``created_at``, and more. See ngrok API Filtering for syntax and field details: `https://ngrok.com/docs/api/api-filtering <https://ngrok.com/docs/api/api-filtering>`_.
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-endpoints-list
+      # https://ngrok.com/docs/api-reference/endpoints/list
       def list!(
         before_id: nil,
         limit: nil,
-        id: [],
         filter: nil,
         url: nil
       )
         result = @client.list(
           before_id: before_id,
           limit: limit,
-          id: id,
           filter: filter,
           danger: true,
           url: url,
@@ -162,7 +154,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Endpoint] result from the API request
       #
-      # https://ngrok.com/docs/api#api-endpoints-get
+      # https://ngrok.com/docs/api-reference/endpoints/get
       def get(id: "")
         path = '/endpoints/%{id}'
         replacements = {
@@ -180,7 +172,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Endpoint] result from the API request
       #
-      # https://ngrok.com/docs/api#api-endpoints-get
+      # https://ngrok.com/docs/api-reference/endpoints/get
       def get!(id: "")
         path = '/endpoints/%{id}'
         replacements = {
@@ -192,18 +184,18 @@ module NgrokAPI
       end
 
       ##
-      # Update an Endpoint by ID, currently available only for cloud endpoints
+      # Update an Endpoint by ID, currently available only for Cloud Endpoints
       #
       # @param [string] id unique endpoint resource identifier
       # @param [string] url the url of the endpoint
-      # @param [string] traffic_policy The traffic policy attached to this endpoint
+      # @param [string] traffic_policy The Traffic Policy attached to this endpoint
       # @param [string] description user-supplied description of the associated tunnel
       # @param [string] metadata user-supplied metadata of the associated tunnel or edge object
       # @param [List<string>] bindings the bindings associated with this endpoint
       # @param [boolean] pooling_enabled
       # @return [NgrokAPI::Models::Endpoint] result from the API request
       #
-      # https://ngrok.com/docs/api#api-endpoints-update
+      # https://ngrok.com/docs/api-reference/endpoints/update
       def update(id: "", url: nil, traffic_policy: nil, description: nil, metadata: nil, bindings: nil, pooling_enabled: nil)
         path = '/endpoints/%{id}'
         replacements = {
@@ -221,19 +213,19 @@ module NgrokAPI
       end
 
       ##
-      # Update an Endpoint by ID, currently available only for cloud endpoints
+      # Update an Endpoint by ID, currently available only for Cloud Endpoints
       # Throws an exception if API error.
       #
       # @param [string] id unique endpoint resource identifier
       # @param [string] url the url of the endpoint
-      # @param [string] traffic_policy The traffic policy attached to this endpoint
+      # @param [string] traffic_policy The Traffic Policy attached to this endpoint
       # @param [string] description user-supplied description of the associated tunnel
       # @param [string] metadata user-supplied metadata of the associated tunnel or edge object
       # @param [List<string>] bindings the bindings associated with this endpoint
       # @param [boolean] pooling_enabled
       # @return [NgrokAPI::Models::Endpoint] result from the API request
       #
-      # https://ngrok.com/docs/api#api-endpoints-update
+      # https://ngrok.com/docs/api-reference/endpoints/update
       def update!(id: "", url: nil, traffic_policy: nil, description: nil, metadata: nil, bindings: nil, pooling_enabled: nil)
         path = '/endpoints/%{id}'
         replacements = {
@@ -251,12 +243,12 @@ module NgrokAPI
       end
 
       ##
-      # Delete an Endpoint by ID, currently available only for cloud endpoints
+      # Delete an Endpoint by ID, currently available only for Cloud Endpoints
       #
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-endpoints-delete
+      # https://ngrok.com/docs/api-reference/endpoints/delete
       def delete(id: "")
         path = '/endpoints/%{id}'
         replacements = {
@@ -266,13 +258,13 @@ module NgrokAPI
       end
 
       ##
-      # Delete an Endpoint by ID, currently available only for cloud endpoints
+      # Delete an Endpoint by ID, currently available only for Cloud Endpoints
       # Throws an exception if API error.
       #
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-endpoints-delete
+      # https://ngrok.com/docs/api-reference/endpoints/delete
       def delete!(id: "")
         path = '/endpoints/%{id}'
         replacements = {

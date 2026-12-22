@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::EndpointCircuitBreaker do
       expect(@endpoint_circuit_breaker == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@endpoint_circuit_breaker.to_s).to eq endpoint_circuit_breaker_result.to_s

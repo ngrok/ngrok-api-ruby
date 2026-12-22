@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::TunnelSessionsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @tunnel_sessions_client = NgrokAPI::Services::TunnelSessionsClient.new(client: @client)
   end
 
@@ -47,9 +47,9 @@ RSpec.describe NgrokAPI::Services::TunnelSessionsClient do
         id: tunnel_session_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(tunnel_session_result)
-      result = @tunnel_sessions_client.get(
+      result = @tunnel_sessions_client.get!(
         id: tunnel_session_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::TunnelSession)

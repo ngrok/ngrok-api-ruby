@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::EndpointTLSTerminationAtEdge do
       expect(@endpoint_tls_termination_at_edge == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@endpoint_tls_termination_at_edge.to_s).to eq endpoint_tls_termination_at_edge_result.to_s

@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::IdentityProvider do
       expect(@identity_provider == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@identity_provider.to_s).to eq identity_provider_result.to_s

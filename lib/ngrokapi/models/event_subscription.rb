@@ -46,7 +46,7 @@ module NgrokAPI
       ##
       # Delete an Event Subscription.
       #
-      # https://ngrok.com/docs/api#api-event-subscriptions-delete
+      # https://ngrok.com/docs/api-reference/eventsubscriptions/delete
       def delete
         @client.delete(
           id: @id

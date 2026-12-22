@@ -54,7 +54,7 @@ module NgrokAPI
       ##
       # Delete a Certificate Authority
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-delete
+      # https://ngrok.com/docs/api-reference/certificateauthorities/delete
       def delete
         @client.delete(
           id: @id
@@ -64,7 +64,7 @@ module NgrokAPI
       ##
       # Update attributes of a Certificate Authority by ID
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-update
+      # https://ngrok.com/docs/api-reference/certificateauthorities/update
       def update(
         description: nil,
         metadata: nil

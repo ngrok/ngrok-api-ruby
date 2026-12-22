@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::SSHCredentialsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @ssh_credentials_client = NgrokAPI::Services::SSHCredentialsClient.new(client: @client)
   end
 
@@ -51,9 +51,9 @@ RSpec.describe NgrokAPI::Services::SSHCredentialsClient do
       data[:acl] = "New acl"
       data[:public_key] = "New public_key"
       data[:owner_id] = "New owner_id"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(ssh_credential_result)
-      result = @ssh_credentials_client.create(
+      result = @ssh_credentials_client.create!(
         description: "New description",
         metadata: "New metadata",
         acl: "New acl",
@@ -131,9 +131,9 @@ RSpec.describe NgrokAPI::Services::SSHCredentialsClient do
         id: ssh_credential_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(ssh_credential_result)
-      result = @ssh_credentials_client.get(
+      result = @ssh_credentials_client.get!(
         id: ssh_credential_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::SSHCredential)
@@ -183,9 +183,9 @@ RSpec.describe NgrokAPI::Services::SSHCredentialsClient do
       data[:description] = "New description"
       data[:metadata] = "New metadata"
       data[:acl] = "New acl"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(ssh_credential_result)
-      result = @ssh_credentials_client.update(
+      result = @ssh_credentials_client.update!(
         id: ssh_credential_result["id"],
         description: "New description",
         metadata: "New metadata",

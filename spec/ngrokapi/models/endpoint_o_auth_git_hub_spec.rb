@@ -14,10 +14,11 @@ RSpec.describe NgrokAPI::Models::EndpointOAuthGitHub do
       expect(@endpoint_o_auth_git_hub == other).to eq true
     end
   end
-
-  describe "#to_s" do
-    it "stringifies as result.to_s" do
-      expect(@endpoint_o_auth_git_hub.to_s).to eq endpoint_o_auth_git_hub_result.to_s
-    end
+  it "omits client_secret from log output" do
+    model = described_class.new(attrs: { "client_secret" => "private-value" })
+    expect(model.to_s).not_to include("private-value")
+    expect(model.inspect).not_to include("private-value")
+    expect(model.client_secret).to eq("private-value")
+    expect(model.to_h["client_secret"]).to eq("private-value")
   end
 end

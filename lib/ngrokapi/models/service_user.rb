@@ -13,7 +13,8 @@ module NgrokAPI
         :uri,
         :name,
         :active,
-        :created_at
+        :created_at,
+        :roles
 
       def initialize(client: nil, attrs: {})
         @client = client
@@ -25,6 +26,7 @@ module NgrokAPI
         @name = @attrs['name']
         @active = @attrs['active']
         @created_at = @attrs['created_at']
+        @roles = @attrs['roles']
       end
 
       def ==(other)
@@ -42,7 +44,7 @@ module NgrokAPI
       ##
       # Delete a service user by ID
       #
-      # https://ngrok.com/docs/api#api-service-users-delete
+      # https://ngrok.com/docs/api-reference/serviceusers/delete
       def delete
         @client.delete(
           id: @id
@@ -52,17 +54,20 @@ module NgrokAPI
       ##
       # Update attributes of a service user by ID.
       #
-      # https://ngrok.com/docs/api#api-service-users-update
+      # https://ngrok.com/docs/api-reference/serviceusers/update
       def update(
         name: nil,
-        active: nil
+        active: nil,
+        roles: nil
       )
         @name = name if name
         @active = active if active
+        @roles = roles if roles
         @client.update(
           id: @id,
           name: name,
-          active: active
+          active: active,
+          roles: roles
         )
       end
     end

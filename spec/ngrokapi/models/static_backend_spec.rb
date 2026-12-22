@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::StaticBackend do
       expect(@static_backend == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@static_backend.to_s).to eq static_backend_result.to_s
