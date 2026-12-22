@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-edge-route-response-headers-module
+    # https://ngrok.com/docs/api-reference/edgerouteresponseheadersmodule
     class EdgeRouteResponseHeadersModuleClient
       # The API path for the requests
       PATH = '/edges/https/%{edge_id}/routes/%{id}/response_headers'
@@ -22,7 +22,7 @@ module NgrokAPI
       # @param [EndpointResponseHeaders] a_module
       # @return [NgrokAPI::Models::EndpointResponseHeaders] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-response-headers-module-replace
+      # https://ngrok.com/docs/api-reference/edgerouteresponseheadersmodule/replace
       def replace(edge_id: "", id: "", a_module: nil)
         path = '/edges/https/%{edge_id}/routes/%{id}/response_headers'
         replacements = {
@@ -40,7 +40,7 @@ module NgrokAPI
       # @param [EndpointResponseHeaders] a_module
       # @return [NgrokAPI::Models::EndpointResponseHeaders] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-response-headers-module-replace
+      # https://ngrok.com/docs/api-reference/edgerouteresponseheadersmodule/replace
       def replace!(edge_id: "", id: "", a_module: nil)
         path = '/edges/https/%{edge_id}/routes/%{id}/response_headers'
         replacements = {
@@ -57,7 +57,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::EndpointResponseHeaders] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-response-headers-module-get
+      # https://ngrok.com/docs/api-reference/edgerouteresponseheadersmodule/get
       def get(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/response_headers'
         replacements = {
@@ -74,7 +74,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::EndpointResponseHeaders] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-response-headers-module-get
+      # https://ngrok.com/docs/api-reference/edgerouteresponseheadersmodule/get
       def get!(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/response_headers'
         replacements = {
@@ -91,7 +91,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-response-headers-module-delete
+      # https://ngrok.com/docs/api-reference/edgerouteresponseheadersmodule/delete
       def delete(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/response_headers'
         replacements = {
@@ -106,7 +106,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-response-headers-module-delete
+      # https://ngrok.com/docs/api-reference/edgerouteresponseheadersmodule/delete
       def delete!(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/response_headers'
         replacements = {

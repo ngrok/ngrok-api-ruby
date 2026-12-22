@@ -1000,7 +1000,7 @@
 
   
     <span class="summary_desc"><div class='inline'>
-<p>Delete an Endpoint by ID, currently available only for cloud endpoints.</p>
+<p>Delete an Endpoint by ID, currently available only for Cloud Endpoints.</p>
 </div></span>
   
 </li>
@@ -1094,7 +1094,7 @@
 
   
     <span class="summary_desc"><div class='inline'>
-<p>Update an Endpoint by ID, currently available only for cloud endpoints.</p>
+<p>Update an Endpoint by ID, currently available only for Cloud Endpoints.</p>
 </div></span>
   
 </li>
@@ -2512,9 +2512,9 @@
 </h3><div class="docstring">
   <div class="discussion">
     
-<p>Delete an Endpoint by ID, currently available only for cloud endpoints</p>
+<p>Delete an Endpoint by ID, currently available only for Cloud Endpoints</p>
 
-<p><a href="https://ngrok.com/docs/api#api-endpoints-delete">ngrok.com/docs/api#api-endpoints-delete</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/endpoints/delete">ngrok.com/docs/api-reference/endpoints/delete</a></p>
 
 
   </div>
@@ -2528,14 +2528,14 @@
       <pre class="lines">
 
 
+120
 121
 122
 123
-124
-125</pre>
+124</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/ngrokapi/models/endpoint.rb', line 121</span>
+      <pre class="code"><span class="info file"># File 'lib/ngrokapi/models/endpoint.rb', line 120</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_delete'>delete</span>
   <span class='ivar'>@client</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span>
@@ -2619,9 +2619,9 @@
 </h3><div class="docstring">
   <div class="discussion">
     
-<p>Update an Endpoint by ID, currently available only for cloud endpoints</p>
+<p>Update an Endpoint by ID, currently available only for Cloud Endpoints</p>
 
-<p><a href="https://ngrok.com/docs/api#api-endpoints-update">ngrok.com/docs/api#api-endpoints-update</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/endpoints/update">ngrok.com/docs/api-reference/endpoints/update</a></p>
 
 
   </div>
@@ -2657,8 +2657,7 @@
 111
 112
 113
-114
-115</pre>
+114</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/ngrokapi/models/endpoint.rb', line 92</span>
@@ -2671,13 +2670,7 @@
   <span class='label'>bindings:</span> <span class='kw'>nil</span><span class='comma'>,</span>
   <span class='label'>pooling_enabled:</span> <span class='kw'>nil</span>
 <span class='rparen'>)</span>
-  <span class='ivar'>@url</span> <span class='op'>=</span> <span class='id identifier rubyid_url'>url</span> <span class='kw'>if</span> <span class='id identifier rubyid_url'>url</span>
-  <span class='ivar'>@traffic_policy</span> <span class='op'>=</span> <span class='id identifier rubyid_traffic_policy'>traffic_policy</span> <span class='kw'>if</span> <span class='id identifier rubyid_traffic_policy'>traffic_policy</span>
-  <span class='ivar'>@description</span> <span class='op'>=</span> <span class='id identifier rubyid_description'>description</span> <span class='kw'>if</span> <span class='id identifier rubyid_description'>description</span>
-  <span class='ivar'>@metadata</span> <span class='op'>=</span> <span class='id identifier rubyid_metadata'>metadata</span> <span class='kw'>if</span> <span class='id identifier rubyid_metadata'>metadata</span>
-  <span class='ivar'>@bindings</span> <span class='op'>=</span> <span class='id identifier rubyid_bindings'>bindings</span> <span class='kw'>if</span> <span class='id identifier rubyid_bindings'>bindings</span>
-  <span class='ivar'>@pooling_enabled</span> <span class='op'>=</span> <span class='id identifier rubyid_pooling_enabled'>pooling_enabled</span> <span class='kw'>if</span> <span class='id identifier rubyid_pooling_enabled'>pooling_enabled</span>
-  <span class='ivar'>@client</span><span class='period'>.</span><span class='id identifier rubyid_update'>update</span><span class='lparen'>(</span>
+  <span class='id identifier rubyid_result'>result</span> <span class='op'>=</span> <span class='ivar'>@client</span><span class='period'>.</span><span class='id identifier rubyid_update'>update</span><span class='lparen'>(</span>
     <span class='label'>id:</span> <span class='ivar'>@id</span><span class='comma'>,</span>
     <span class='label'>url:</span> <span class='id identifier rubyid_url'>url</span><span class='comma'>,</span>
     <span class='label'>traffic_policy:</span> <span class='id identifier rubyid_traffic_policy'>traffic_policy</span><span class='comma'>,</span>
@@ -2686,6 +2679,11 @@
     <span class='label'>bindings:</span> <span class='id identifier rubyid_bindings'>bindings</span><span class='comma'>,</span>
     <span class='label'>pooling_enabled:</span> <span class='id identifier rubyid_pooling_enabled'>pooling_enabled</span>
   <span class='rparen'>)</span>
+  <span class='comment'># Non-bang methods return error bodies without a resource ID.
+</span>  <span class='kw'>if</span> <span class='id identifier rubyid_result'>result</span><span class='period'>.</span><span class='id identifier rubyid_id'>id</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_result'>result</span><span class='period'>.</span><span class='id identifier rubyid_id'>id</span> <span class='op'>==</span> <span class='ivar'>@id</span>
+    <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='label'>client:</span> <span class='ivar'>@client</span><span class='comma'>,</span> <span class='label'>attrs:</span> <span class='id identifier rubyid_result'>result</span><span class='period'>.</span><span class='id identifier rubyid_attrs'>attrs</span><span class='rparen'>)</span>
+  <span class='kw'>end</span>
+  <span class='id identifier rubyid_result'>result</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -2697,9 +2695,9 @@
 </div>
 
       <div id="footer">
-  Generated on Fri Jan 23 21:38:01 2026 by
+  Generated on Tue Dec 22 16:01:51 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.36 (ruby-3.3.10).
+  0.9.36 (ruby-3.3.14).
 </div>
 
     </div>

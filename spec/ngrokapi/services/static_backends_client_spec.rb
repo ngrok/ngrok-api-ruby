@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::StaticBackendsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @static_backends_client = NgrokAPI::Services::StaticBackendsClient.new(client: @client)
   end
 
@@ -46,9 +46,9 @@ RSpec.describe NgrokAPI::Services::StaticBackendsClient do
       data[:metadata] = "New metadata"
       data[:address] = "New address"
       data[:tls] = "New tls"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(static_backend_result)
-      result = @static_backends_client.create(
+      result = @static_backends_client.create!(
         description: "New description",
         metadata: "New metadata",
         address: "New address",
@@ -123,9 +123,9 @@ RSpec.describe NgrokAPI::Services::StaticBackendsClient do
         id: static_backend_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(static_backend_result)
-      result = @static_backends_client.get(
+      result = @static_backends_client.get!(
         id: static_backend_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::StaticBackend)
@@ -178,9 +178,9 @@ RSpec.describe NgrokAPI::Services::StaticBackendsClient do
       data[:metadata] = "New metadata"
       data[:address] = "New address"
       data[:tls] = "New tls"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(static_backend_result)
-      result = @static_backends_client.update(
+      result = @static_backends_client.update!(
         id: static_backend_result["id"],
         description: "New description",
         metadata: "New metadata",

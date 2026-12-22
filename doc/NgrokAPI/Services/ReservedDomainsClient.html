@@ -102,9 +102,9 @@
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
     
-<p>Reserved Domains are hostnames that you can listen for traffic on. Domains can be used to listen for http, https or tls traffic. You may use a domain that you own by creating a CNAME record specified in the returned resource. This CNAME record points traffic for that domain to ngrok’s edge servers.</p>
+<p>Reserved Domains are hostnames that you can listen for traffic on. Domains can be used to listen for http, https, or tls traffic. You may use a domain that you own by creating a CNAME record specified in the returned resource. This CNAME record points traffic for that domain to ngrok’s edge servers.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains">ngrok.com/docs/api#api-reserved-domains</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains">ngrok.com/docs/api-reference/reserveddomains</a></p>
 
 
   </div>
@@ -682,7 +682,7 @@
     
 <p>Create a new reserved domain.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-create">ngrok.com/docs/api#api-reserved-domains-create</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/create">ngrok.com/docs/api-reference/reserveddomains/create</a></p>
 
 
   </div>
@@ -722,7 +722,7 @@
       
         &mdash;
         <div class='inline'>
-<p>deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (au, eu, ap, us, jp, in, sa)</p>
+<p>deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (<code>au</code>, <code>eu</code>, <code>ap</code>, <code>us</code>, <code>jp</code>, <code>in</code>, <code>sa</code>)</p>
 </div>
       
     </li>
@@ -812,7 +812,7 @@
       
         &mdash;
         <div class='inline'>
-<p>DNS resolver targets configured for the reserved domain, or empty for “global” resolution.</p>
+<p>Region and IP resolution targets configured for the Domain.</p>
 </div>
       
     </li>
@@ -897,7 +897,7 @@
     
 <p>Create a new reserved domain. Throws an exception if API error.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-create">ngrok.com/docs/api#api-reserved-domains-create</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/create">ngrok.com/docs/api-reference/reserveddomains/create</a></p>
 
 
   </div>
@@ -937,7 +937,7 @@
       
         &mdash;
         <div class='inline'>
-<p>deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (au, eu, ap, us, jp, in, sa)</p>
+<p>deprecated: With the launch of the ngrok Global Network domains traffic is now handled globally. This field applied only to endpoints. Note that agents may still connect to specific regions. Optional, null by default. (<code>au</code>, <code>eu</code>, <code>ap</code>, <code>us</code>, <code>jp</code>, <code>in</code>, <code>sa</code>)</p>
 </div>
       
     </li>
@@ -1027,7 +1027,7 @@
       
         &mdash;
         <div class='inline'>
-<p>DNS resolver targets configured for the reserved domain, or empty for “global” resolution.</p>
+<p>Region and IP resolution targets configured for the Domain.</p>
 </div>
       
     </li>
@@ -1112,7 +1112,7 @@
     
 <p>Delete a reserved domain.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-delete">ngrok.com/docs/api#api-reserved-domains-delete</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/delete">ngrok.com/docs/api-reference/reserveddomains/delete</a></p>
 
 
   </div>
@@ -1203,7 +1203,7 @@
     
 <p>Delete a reserved domain. Throws an exception if API error.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-delete">ngrok.com/docs/api#api-reserved-domains-delete</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/delete">ngrok.com/docs/api-reference/reserveddomains/delete</a></p>
 
 
   </div>
@@ -1294,7 +1294,7 @@
     
 <p>Detach the certificate attached to a reserved domain.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-delete-certificate">ngrok.com/docs/api#api-reserved-domains-delete-certificate</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/delete-certificate">ngrok.com/docs/api-reference/reserveddomains/delete-certificate</a></p>
 
 
   </div>
@@ -1385,7 +1385,7 @@
     
 <p>Detach the certificate attached to a reserved domain. Throws an exception if API error.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-delete-certificate">ngrok.com/docs/api#api-reserved-domains-delete-certificate</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/delete-certificate">ngrok.com/docs/api-reference/reserveddomains/delete-certificate</a></p>
 
 
   </div>
@@ -1476,7 +1476,7 @@
     
 <p>Detach the certificate management policy attached to a reserved domain.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-delete-certificate-management-policy">ngrok.com/docs/api#api-reserved-domains-delete-certificate-management-policy</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/delete-certificate-management-policy">ngrok.com/docs/api-reference/reserveddomains/delete-certificate-management-policy</a></p>
 
 
   </div>
@@ -1567,7 +1567,7 @@
     
 <p>Detach the certificate management policy attached to a reserved domain. Throws an exception if API error.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-delete-certificate-management-policy">ngrok.com/docs/api#api-reserved-domains-delete-certificate-management-policy</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/delete-certificate-management-policy">ngrok.com/docs/api-reference/reserveddomains/delete-certificate-management-policy</a></p>
 
 
   </div>
@@ -1658,7 +1658,7 @@
     
 <p>Get the details of a reserved domain.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-get">ngrok.com/docs/api#api-reserved-domains-get</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/get">ngrok.com/docs/api-reference/reserveddomains/get</a></p>
 
 
   </div>
@@ -1753,7 +1753,7 @@
     
 <p>Get the details of a reserved domain. Throws an exception if API error.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-get">ngrok.com/docs/api#api-reserved-domains-get</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/get">ngrok.com/docs/api-reference/reserveddomains/get</a></p>
 
 
   </div>
@@ -1848,7 +1848,7 @@
     
 <p>List all reserved domains on this account.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-list">ngrok.com/docs/api#api-reserved-domains-list</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/list">ngrok.com/docs/api-reference/reserveddomains/list</a></p>
 
 
   </div>
@@ -2021,7 +2021,7 @@
     
 <p>List all reserved domains on this account. Throws an exception if API error.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-list">ngrok.com/docs/api#api-reserved-domains-list</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/list">ngrok.com/docs/api-reference/reserveddomains/list</a></p>
 
 
   </div>
@@ -2198,7 +2198,7 @@
     
 <p>Update the attributes of a reserved domain.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-update">ngrok.com/docs/api#api-reserved-domains-update</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/update">ngrok.com/docs/api-reference/reserveddomains/update</a></p>
 
 
   </div>
@@ -2305,7 +2305,7 @@
       
         &mdash;
         <div class='inline'>
-<p>DNS resolver targets configured for the reserved domain, or empty for “global” resolution.</p>
+<p>Region and IP resolution targets configured for the Domain.</p>
 </div>
       
     </li>
@@ -2388,7 +2388,7 @@
     
 <p>Update the attributes of a reserved domain. Throws an exception if API error.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-reserved-domains-update">ngrok.com/docs/api#api-reserved-domains-update</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/reserveddomains/update">ngrok.com/docs/api-reference/reserveddomains/update</a></p>
 
 
   </div>
@@ -2495,7 +2495,7 @@
       
         &mdash;
         <div class='inline'>
-<p>DNS resolver targets configured for the reserved domain, or empty for “global” resolution.</p>
+<p>Region and IP resolution targets configured for the Domain.</p>
 </div>
       
     </li>
@@ -2569,9 +2569,9 @@
 </div>
 
       <div id="footer">
-  Generated on Fri Jan 23 21:38:07 2026 by
+  Generated on Tue Dec 22 16:01:57 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.36 (ruby-3.3.10).
+  0.9.36 (ruby-3.3.14).
 </div>
 
     </div>

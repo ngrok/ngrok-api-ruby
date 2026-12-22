@@ -1326,7 +1326,7 @@
     
 <p>Delete a TLS Edge by ID</p>
 
-<p><a href="https://ngrok.com/docs/api#api-edges-tls-delete">ngrok.com/docs/api#api-edges-tls-delete</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/edgestls/delete">ngrok.com/docs/api-reference/edgestls/delete</a></p>
 
 
   </div>
@@ -1340,14 +1340,14 @@
       <pre class="lines">
 
 
+93
+94
+95
 96
-97
-98
-99
-100</pre>
+97</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/ngrokapi/models/tls_edge.rb', line 96</span>
+      <pre class="code"><span class="info file"># File 'lib/ngrokapi/models/tls_edge.rb', line 93</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_delete'>delete</span>
   <span class='ivar'>@client</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span>
@@ -1433,7 +1433,7 @@
     
 <p>Updates a TLS Edge by ID. If a module is not specified in the update, it will not be modified. However, each module configuration that is specified will completely replace the existing value. There is no way to delete an existing module via this API, instead use the delete module API.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-edges-tls-update">ngrok.com/docs/api#api-edges-tls-update</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/edgestls/update">ngrok.com/docs/api-reference/edgestls/update</a></p>
 
 
   </div>
@@ -1473,10 +1473,7 @@
 84
 85
 86
-87
-88
-89
-90</pre>
+87</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/ngrokapi/models/tls_edge.rb', line 61</span>
@@ -1491,15 +1488,7 @@
   <span class='label'>tls_termination:</span> <span class='kw'>nil</span><span class='comma'>,</span>
   <span class='label'>traffic_policy:</span> <span class='kw'>nil</span>
 <span class='rparen'>)</span>
-  <span class='ivar'>@description</span> <span class='op'>=</span> <span class='id identifier rubyid_description'>description</span> <span class='kw'>if</span> <span class='id identifier rubyid_description'>description</span>
-  <span class='ivar'>@metadata</span> <span class='op'>=</span> <span class='id identifier rubyid_metadata'>metadata</span> <span class='kw'>if</span> <span class='id identifier rubyid_metadata'>metadata</span>
-  <span class='ivar'>@hostports</span> <span class='op'>=</span> <span class='id identifier rubyid_hostports'>hostports</span> <span class='kw'>if</span> <span class='id identifier rubyid_hostports'>hostports</span>
-  <span class='ivar'>@backend</span> <span class='op'>=</span> <span class='id identifier rubyid_backend'>backend</span> <span class='kw'>if</span> <span class='id identifier rubyid_backend'>backend</span>
-  <span class='ivar'>@ip_restriction</span> <span class='op'>=</span> <span class='id identifier rubyid_ip_restriction'>ip_restriction</span> <span class='kw'>if</span> <span class='id identifier rubyid_ip_restriction'>ip_restriction</span>
-  <span class='ivar'>@mutual_tls</span> <span class='op'>=</span> <span class='id identifier rubyid_mutual_tls'>mutual_tls</span> <span class='kw'>if</span> <span class='id identifier rubyid_mutual_tls'>mutual_tls</span>
-  <span class='ivar'>@tls_termination</span> <span class='op'>=</span> <span class='id identifier rubyid_tls_termination'>tls_termination</span> <span class='kw'>if</span> <span class='id identifier rubyid_tls_termination'>tls_termination</span>
-  <span class='ivar'>@traffic_policy</span> <span class='op'>=</span> <span class='id identifier rubyid_traffic_policy'>traffic_policy</span> <span class='kw'>if</span> <span class='id identifier rubyid_traffic_policy'>traffic_policy</span>
-  <span class='ivar'>@client</span><span class='period'>.</span><span class='id identifier rubyid_update'>update</span><span class='lparen'>(</span>
+  <span class='id identifier rubyid_result'>result</span> <span class='op'>=</span> <span class='ivar'>@client</span><span class='period'>.</span><span class='id identifier rubyid_update'>update</span><span class='lparen'>(</span>
     <span class='label'>id:</span> <span class='ivar'>@id</span><span class='comma'>,</span>
     <span class='label'>description:</span> <span class='id identifier rubyid_description'>description</span><span class='comma'>,</span>
     <span class='label'>metadata:</span> <span class='id identifier rubyid_metadata'>metadata</span><span class='comma'>,</span>
@@ -1510,6 +1499,11 @@
     <span class='label'>tls_termination:</span> <span class='id identifier rubyid_tls_termination'>tls_termination</span><span class='comma'>,</span>
     <span class='label'>traffic_policy:</span> <span class='id identifier rubyid_traffic_policy'>traffic_policy</span>
   <span class='rparen'>)</span>
+  <span class='comment'># Non-bang methods return error bodies without a resource ID.
+</span>  <span class='kw'>if</span> <span class='id identifier rubyid_result'>result</span><span class='period'>.</span><span class='id identifier rubyid_id'>id</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_result'>result</span><span class='period'>.</span><span class='id identifier rubyid_id'>id</span> <span class='op'>==</span> <span class='ivar'>@id</span>
+    <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='label'>client:</span> <span class='ivar'>@client</span><span class='comma'>,</span> <span class='label'>attrs:</span> <span class='id identifier rubyid_result'>result</span><span class='period'>.</span><span class='id identifier rubyid_attrs'>attrs</span><span class='rparen'>)</span>
+  <span class='kw'>end</span>
+  <span class='id identifier rubyid_result'>result</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -1521,9 +1515,9 @@
 </div>
 
       <div id="footer">
-  Generated on Fri Jan 23 21:38:01 2026 by
+  Generated on Tue Dec 22 16:01:51 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.36 (ruby-3.3.10).
+  0.9.36 (ruby-3.3.14).
 </div>
 
     </div>

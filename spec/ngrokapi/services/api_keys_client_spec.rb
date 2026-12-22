@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::APIKeysClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @api_keys_client = NgrokAPI::Services::APIKeysClient.new(client: @client)
   end
 
@@ -44,9 +44,9 @@ RSpec.describe NgrokAPI::Services::APIKeysClient do
       data[:description] = "New description"
       data[:metadata] = "New metadata"
       data[:owner_id] = "New owner_id"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(api_key_result)
-      result = @api_keys_client.create(
+      result = @api_keys_client.create!(
         description: "New description",
         metadata: "New metadata",
         owner_id: "New owner_id",
@@ -121,9 +121,9 @@ RSpec.describe NgrokAPI::Services::APIKeysClient do
         id: api_key_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(api_key_result)
-      result = @api_keys_client.get(
+      result = @api_keys_client.get!(
         id: api_key_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::APIKey)
@@ -170,9 +170,9 @@ RSpec.describe NgrokAPI::Services::APIKeysClient do
       data = {}
       data[:description] = "New description"
       data[:metadata] = "New metadata"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(api_key_result)
-      result = @api_keys_client.update(
+      result = @api_keys_client.update!(
         id: api_key_result["id"],
         description: "New description",
         metadata: "New metadata"

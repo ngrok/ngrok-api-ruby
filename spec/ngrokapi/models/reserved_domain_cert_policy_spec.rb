@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::ReservedDomainCertPolicy do
       expect(@reserved_domain_cert_policy == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@reserved_domain_cert_policy.to_s).to eq reserved_domain_cert_policy_result.to_s

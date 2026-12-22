@@ -48,7 +48,7 @@ module NgrokAPI
       ##
       # Delete an IP policy rule.
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-delete
+      # https://ngrok.com/docs/api-reference/ippolicyrules/delete
       def delete
         @client.delete(
           id: @id
@@ -58,21 +58,23 @@ module NgrokAPI
       ##
       # Update attributes of an IP policy rule by ID
       #
-      # https://ngrok.com/docs/api#api-ip-policy-rules-update
+      # https://ngrok.com/docs/api-reference/ippolicyrules/update
       def update(
         description: nil,
         metadata: nil,
         cidr: nil
       )
-        @description = description if description
-        @metadata = metadata if metadata
-        @cidr = cidr if cidr
-        @client.update(
+        result = @client.update(
           id: @id,
           description: description,
           metadata: metadata,
           cidr: cidr
         )
+        # Non-bang methods return error bodies without a resource ID.
+        if result.id && result.id == @id
+          initialize(client: @client, attrs: result.attrs)
+        end
+        result
       end
     end
   end

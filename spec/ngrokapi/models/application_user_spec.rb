@@ -14,13 +14,11 @@ RSpec.describe NgrokAPI::Models::ApplicationUser do
       expect(@application_user == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@application_user.to_s).to eq application_user_result.to_s
     end
   end
-
   describe "#delete" do
     it "calls delete on the client" do
       expect(@application_user.client).to receive(:delete)

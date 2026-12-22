@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::UserAgent do
       expect(@user_agent == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@user_agent.to_s).to eq user_agent_result.to_s

@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::TLSEdgeBackendModuleClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @tls_edge_backend_module_client = NgrokAPI::Services::TLSEdgeBackendModuleClient.new(client: @client)
   end
 
@@ -38,9 +38,9 @@ RSpec.describe NgrokAPI::Services::TLSEdgeBackendModuleClient do
         id: endpoint_backend_result["id"],
       }
       data = "New a_module"
-      expect(@client).to receive(:put).with(path % replacements, data: data).
+      expect(@client).to receive(:put).with(path % replacements, data: data, danger: true).
         and_return(endpoint_backend_result)
-      result = @tls_edge_backend_module_client.replace(
+      result = @tls_edge_backend_module_client.replace!(
         id: endpoint_backend_result["id"],
         a_module: "New a_module"
       )
@@ -72,9 +72,9 @@ RSpec.describe NgrokAPI::Services::TLSEdgeBackendModuleClient do
         id: endpoint_backend_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(endpoint_backend_result)
-      result = @tls_edge_backend_module_client.get(
+      result = @tls_edge_backend_module_client.get!(
         id: endpoint_backend_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::EndpointBackend)

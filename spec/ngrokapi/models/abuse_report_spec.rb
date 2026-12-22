@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::AbuseReport do
       expect(@abuse_report == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@abuse_report.to_s).to eq abuse_report_result.to_s

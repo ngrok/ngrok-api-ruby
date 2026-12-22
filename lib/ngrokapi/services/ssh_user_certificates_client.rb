@@ -9,7 +9,7 @@ module NgrokAPI
     #  server to authenticate their connection. The SSH server must trust the SSH
     #  Certificate Authority used to sign the certificate.
     #
-    # https://ngrok.com/docs/api#api-ssh-user-certificates
+    # https://ngrok.com/docs/api-reference/sshusercertificates
     class SSHUserCertificatesClient
       # The API path for the requests
       PATH = '/ssh_user_certificates'
@@ -36,7 +36,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this SSH User Certificate. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::SSHUserCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-user-certificates-create
+      # https://ngrok.com/docs/api-reference/sshusercertificates/create
       def create(ssh_certificate_authority_id:, public_key:, principals: [], critical_options: {}, extensions: {}, valid_after: "", valid_until: "", description: "", metadata: "")
         path = '/ssh_user_certificates'
         replacements = {
@@ -70,7 +70,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this SSH User Certificate. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::SSHUserCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-user-certificates-create
+      # https://ngrok.com/docs/api-reference/sshusercertificates/create
       def create!(ssh_certificate_authority_id:, public_key:, principals: [], critical_options: {}, extensions: {}, valid_after: "", valid_until: "", description: "", metadata: "")
         path = '/ssh_user_certificates'
         replacements = {
@@ -95,7 +95,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-user-certificates-delete
+      # https://ngrok.com/docs/api-reference/sshusercertificates/delete
       def delete(id: "")
         path = '/ssh_user_certificates/%{id}'
         replacements = {
@@ -111,7 +111,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-user-certificates-delete
+      # https://ngrok.com/docs/api-reference/sshusercertificates/delete
       def delete!(id: "")
         path = '/ssh_user_certificates/%{id}'
         replacements = {
@@ -126,7 +126,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::SSHUserCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-user-certificates-get
+      # https://ngrok.com/docs/api-reference/sshusercertificates/get
       def get(id: "")
         path = '/ssh_user_certificates/%{id}'
         replacements = {
@@ -144,7 +144,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::SSHUserCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-user-certificates-get
+      # https://ngrok.com/docs/api-reference/sshusercertificates/get
       def get!(id: "")
         path = '/ssh_user_certificates/%{id}'
         replacements = {
@@ -163,7 +163,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-user-certificates-list
+      # https://ngrok.com/docs/api-reference/sshusercertificates/list
       def list(
         before_id: nil,
         limit: nil,
@@ -193,7 +193,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-user-certificates-list
+      # https://ngrok.com/docs/api-reference/sshusercertificates/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -224,7 +224,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this SSH User Certificate. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::SSHUserCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-user-certificates-update
+      # https://ngrok.com/docs/api-reference/sshusercertificates/update
       def update(id: "", description: nil, metadata: nil)
         path = '/ssh_user_certificates/%{id}'
         replacements = {
@@ -246,7 +246,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this SSH User Certificate. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::SSHUserCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ssh-user-certificates-update
+      # https://ngrok.com/docs/api-reference/sshusercertificates/update
       def update!(id: "", description: nil, metadata: nil)
         path = '/ssh_user_certificates/%{id}'
         replacements = {

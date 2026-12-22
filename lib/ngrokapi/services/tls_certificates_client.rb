@@ -11,7 +11,7 @@ module NgrokAPI
     #  provisioned by ngrok automatically for domains on which you have enabled
     #  automated certificate provisioning.
     #
-    # https://ngrok.com/docs/api#api-tls-certificates
+    # https://ngrok.com/docs/api-reference/tlscertificates
     class TLSCertificatesClient
       # The API path for the requests
       PATH = '/tls_certificates'
@@ -33,7 +33,7 @@ module NgrokAPI
       # @param [string] private_key_pem private key for the TLS certificate, PEM-encoded. See `Private Keys <https://ngrok.com/docs/cloud-edge/endpoints#private-keys>`_.
       # @return [NgrokAPI::Models::TLSCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-certificates-create
+      # https://ngrok.com/docs/api-reference/tlscertificates/create
       def create(description: "", metadata: "", certificate_pem:, private_key_pem:)
         path = '/tls_certificates'
         replacements = {
@@ -57,7 +57,7 @@ module NgrokAPI
       # @param [string] private_key_pem private key for the TLS certificate, PEM-encoded. See `Private Keys <https://ngrok.com/docs/cloud-edge/endpoints#private-keys>`_.
       # @return [NgrokAPI::Models::TLSCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-certificates-create
+      # https://ngrok.com/docs/api-reference/tlscertificates/create
       def create!(description: "", metadata: "", certificate_pem:, private_key_pem:)
         path = '/tls_certificates'
         replacements = {
@@ -77,7 +77,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-certificates-delete
+      # https://ngrok.com/docs/api-reference/tlscertificates/delete
       def delete(id: "")
         path = '/tls_certificates/%{id}'
         replacements = {
@@ -93,7 +93,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-certificates-delete
+      # https://ngrok.com/docs/api-reference/tlscertificates/delete
       def delete!(id: "")
         path = '/tls_certificates/%{id}'
         replacements = {
@@ -108,7 +108,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::TLSCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-certificates-get
+      # https://ngrok.com/docs/api-reference/tlscertificates/get
       def get(id: "")
         path = '/tls_certificates/%{id}'
         replacements = {
@@ -126,7 +126,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::TLSCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-certificates-get
+      # https://ngrok.com/docs/api-reference/tlscertificates/get
       def get!(id: "")
         path = '/tls_certificates/%{id}'
         replacements = {
@@ -146,7 +146,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-certificates-list
+      # https://ngrok.com/docs/api-reference/tlscertificates/list
       def list(
         before_id: nil,
         limit: nil,
@@ -179,7 +179,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-certificates-list
+      # https://ngrok.com/docs/api-reference/tlscertificates/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -212,7 +212,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this TLS certificate. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::TLSCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-certificates-update
+      # https://ngrok.com/docs/api-reference/tlscertificates/update
       def update(id: "", description: nil, metadata: nil)
         path = '/tls_certificates/%{id}'
         replacements = {
@@ -234,7 +234,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this TLS certificate. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::TLSCertificate] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-certificates-update
+      # https://ngrok.com/docs/api-reference/tlscertificates/update
       def update!(id: "", description: nil, metadata: nil)
         path = '/tls_certificates/%{id}'
         replacements = {

@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::ReservedDomainResolvesToEntry do
       expect(@reserved_domain_resolves_to_entry == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@reserved_domain_resolves_to_entry.to_s).to eq reserved_domain_resolves_to_entry_result.to_s

@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::EndpointIPPolicyMutate do
       expect(@endpoint_ip_policy_mutate == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@endpoint_ip_policy_mutate.to_s).to eq endpoint_ip_policy_mutate_result.to_s

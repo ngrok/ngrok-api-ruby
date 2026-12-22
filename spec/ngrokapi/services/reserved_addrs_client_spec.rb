@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::ReservedAddrsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @reserved_addrs_client = NgrokAPI::Services::ReservedAddrsClient.new(client: @client)
   end
 
@@ -44,9 +44,9 @@ RSpec.describe NgrokAPI::Services::ReservedAddrsClient do
       data[:description] = "New description"
       data[:metadata] = "New metadata"
       data[:region] = "New region"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(reserved_addr_result)
-      result = @reserved_addrs_client.create(
+      result = @reserved_addrs_client.create!(
         description: "New description",
         metadata: "New metadata",
         region: "New region",
@@ -121,9 +121,9 @@ RSpec.describe NgrokAPI::Services::ReservedAddrsClient do
         id: reserved_addr_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(reserved_addr_result)
-      result = @reserved_addrs_client.get(
+      result = @reserved_addrs_client.get!(
         id: reserved_addr_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::ReservedAddr)
@@ -171,9 +171,9 @@ RSpec.describe NgrokAPI::Services::ReservedAddrsClient do
       data = {}
       data[:description] = "New description"
       data[:metadata] = "New metadata"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(reserved_addr_result)
-      result = @reserved_addrs_client.update(
+      result = @reserved_addrs_client.update!(
         id: reserved_addr_result["id"],
         description: "New description",
         metadata: "New metadata",

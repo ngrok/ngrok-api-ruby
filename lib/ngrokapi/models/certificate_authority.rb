@@ -54,7 +54,7 @@ module NgrokAPI
       ##
       # Delete a Certificate Authority
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-delete
+      # https://ngrok.com/docs/api-reference/certificateauthorities/delete
       def delete
         @client.delete(
           id: @id
@@ -64,18 +64,21 @@ module NgrokAPI
       ##
       # Update attributes of a Certificate Authority by ID
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-update
+      # https://ngrok.com/docs/api-reference/certificateauthorities/update
       def update(
         description: nil,
         metadata: nil
       )
-        @description = description if description
-        @metadata = metadata if metadata
-        @client.update(
+        result = @client.update(
           id: @id,
           description: description,
           metadata: metadata
         )
+        # Non-bang methods return error bodies without a resource ID.
+        if result.id && result.id == @id
+          initialize(client: @client, attrs: result.attrs)
+        end
+        result
       end
     end
   end

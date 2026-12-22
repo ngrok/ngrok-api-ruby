@@ -10,7 +10,9 @@ module NgrokAPI
         :api_key,
         :ddtags,
         :service,
-        :ddsite
+        :ddsite,
+        :intake_host,
+        :auth_scheme
 
       def initialize(client: nil, attrs: {})
         @client = client
@@ -19,6 +21,8 @@ module NgrokAPI
         @ddtags = @attrs['ddtags']
         @service = @attrs['service']
         @ddsite = @attrs['ddsite']
+        @intake_host = @attrs['intake_host']
+        @auth_scheme = @attrs['auth_scheme']
       end
 
       def ==(other)

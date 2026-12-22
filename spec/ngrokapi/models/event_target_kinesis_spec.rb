@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::EventTargetKinesis do
       expect(@event_target_kinesis == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@event_target_kinesis.to_s).to eq event_target_kinesis_result.to_s

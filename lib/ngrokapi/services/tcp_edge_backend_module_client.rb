@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-tcp-edge-backend-module
+    # https://ngrok.com/docs/api-reference/tcpedgebackendmodule
     class TCPEdgeBackendModuleClient
       # The API path for the requests
       PATH = '/edges/tcp/%{id}/backend'
@@ -21,7 +21,7 @@ module NgrokAPI
       # @param [EndpointBackendMutate] a_module
       # @return [NgrokAPI::Models::EndpointBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-backend-module-replace
+      # https://ngrok.com/docs/api-reference/tcpedgebackendmodule/replace
       def replace(id: "", a_module: nil)
         path = '/edges/tcp/%{id}/backend'
         replacements = {
@@ -37,7 +37,7 @@ module NgrokAPI
       # @param [EndpointBackendMutate] a_module
       # @return [NgrokAPI::Models::EndpointBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-backend-module-replace
+      # https://ngrok.com/docs/api-reference/tcpedgebackendmodule/replace
       def replace!(id: "", a_module: nil)
         path = '/edges/tcp/%{id}/backend'
         replacements = {
@@ -52,7 +52,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EndpointBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-backend-module-get
+      # https://ngrok.com/docs/api-reference/tcpedgebackendmodule/get
       def get(id: "")
         path = '/edges/tcp/%{id}/backend'
         replacements = {
@@ -67,7 +67,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EndpointBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-backend-module-get
+      # https://ngrok.com/docs/api-reference/tcpedgebackendmodule/get
       def get!(id: "")
         path = '/edges/tcp/%{id}/backend'
         replacements = {
@@ -82,7 +82,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-backend-module-delete
+      # https://ngrok.com/docs/api-reference/tcpedgebackendmodule/delete
       def delete(id: "")
         path = '/edges/tcp/%{id}/backend'
         replacements = {
@@ -95,7 +95,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-backend-module-delete
+      # https://ngrok.com/docs/api-reference/tcpedgebackendmodule/delete
       def delete!(id: "")
         path = '/edges/tcp/%{id}/backend'
         replacements = {

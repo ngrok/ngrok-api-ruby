@@ -53,7 +53,7 @@ module NgrokAPI
       # completely replace the existing value. There is no way to delete an existing
       # module via this API, instead use the delete module API.
       #
-      # https://ngrok.com/docs/api#api-edges-tcp-update
+      # https://ngrok.com/docs/api-reference/edgestcp/update
       def update(
         description: nil,
         metadata: nil,
@@ -62,13 +62,7 @@ module NgrokAPI
         ip_restriction: nil,
         traffic_policy: nil
       )
-        @description = description if description
-        @metadata = metadata if metadata
-        @hostports = hostports if hostports
-        @backend = backend if backend
-        @ip_restriction = ip_restriction if ip_restriction
-        @traffic_policy = traffic_policy if traffic_policy
-        @client.update(
+        result = @client.update(
           id: @id,
           description: description,
           metadata: metadata,
@@ -77,12 +71,17 @@ module NgrokAPI
           ip_restriction: ip_restriction,
           traffic_policy: traffic_policy
         )
+        # Non-bang methods return error bodies without a resource ID.
+        if result.id && result.id == @id
+          initialize(client: @client, attrs: result.attrs)
+        end
+        result
       end
 
       ##
       # Delete a TCP Edge by ID
       #
-      # https://ngrok.com/docs/api#api-edges-tcp-delete
+      # https://ngrok.com/docs/api-reference/edgestcp/delete
       def delete
         @client.delete(
           id: @id

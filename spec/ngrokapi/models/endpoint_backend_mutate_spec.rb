@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::EndpointBackendMutate do
       expect(@endpoint_backend_mutate == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@endpoint_backend_mutate.to_s).to eq endpoint_backend_mutate_result.to_s

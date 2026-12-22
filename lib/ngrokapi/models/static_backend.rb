@@ -46,7 +46,7 @@ module NgrokAPI
       ##
       # Delete a static backend by ID.
       #
-      # https://ngrok.com/docs/api#api-static-backends-delete
+      # https://ngrok.com/docs/api-reference/staticbackends/delete
       def delete
         @client.delete(
           id: @id
@@ -56,24 +56,25 @@ module NgrokAPI
       ##
       # Update static backend by ID
       #
-      # https://ngrok.com/docs/api#api-static-backends-update
+      # https://ngrok.com/docs/api-reference/staticbackends/update
       def update(
         description: nil,
         metadata: nil,
         address: "",
         tls: nil
       )
-        @description = description if description
-        @metadata = metadata if metadata
-        @address = address if address
-        @tls = tls if tls
-        @client.update(
+        result = @client.update(
           id: @id,
           description: description,
           metadata: metadata,
           address: address,
           tls: tls
         )
+        # Non-bang methods return error bodies without a resource ID.
+        if result.id && result.id == @id
+          initialize(client: @client, attrs: result.attrs)
+        end
+        result
       end
     end
   end

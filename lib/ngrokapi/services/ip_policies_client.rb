@@ -10,7 +10,7 @@ module NgrokAPI
     #  Policy module. They can also be used with IP Restrictions to control source
     #  IP ranges that can start tunnel sessions and connect to the API and dashboard.
     #
-    # https://ngrok.com/docs/api#api-ip-policies
+    # https://ngrok.com/docs/api-reference/ippolicies
     class IPPoliciesClient
       # The API path for the requests
       PATH = '/ip_policies'
@@ -31,7 +31,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this IP policy. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::IPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policies-create
+      # https://ngrok.com/docs/api-reference/ippolicies/create
       def create(description: "", metadata: "", action: nil)
         path = '/ip_policies'
         replacements = {
@@ -52,7 +52,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this IP policy. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::IPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policies-create
+      # https://ngrok.com/docs/api-reference/ippolicies/create
       def create!(description: "", metadata: "", action: nil)
         path = '/ip_policies'
         replacements = {
@@ -72,7 +72,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policies-delete
+      # https://ngrok.com/docs/api-reference/ippolicies/delete
       def delete(id: "")
         path = '/ip_policies/%{id}'
         replacements = {
@@ -90,7 +90,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policies-delete
+      # https://ngrok.com/docs/api-reference/ippolicies/delete
       def delete!(id: "")
         path = '/ip_policies/%{id}'
         replacements = {
@@ -105,7 +105,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::IPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policies-get
+      # https://ngrok.com/docs/api-reference/ippolicies/get
       def get(id: "")
         path = '/ip_policies/%{id}'
         replacements = {
@@ -123,7 +123,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::IPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policies-get
+      # https://ngrok.com/docs/api-reference/ippolicies/get
       def get!(id: "")
         path = '/ip_policies/%{id}'
         replacements = {
@@ -143,7 +143,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policies-list
+      # https://ngrok.com/docs/api-reference/ippolicies/list
       def list(
         before_id: nil,
         limit: nil,
@@ -176,7 +176,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policies-list
+      # https://ngrok.com/docs/api-reference/ippolicies/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -209,7 +209,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this IP policy. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::IPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policies-update
+      # https://ngrok.com/docs/api-reference/ippolicies/update
       def update(id: "", description: nil, metadata: nil)
         path = '/ip_policies/%{id}'
         replacements = {
@@ -231,7 +231,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this IP policy. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::IPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-ip-policies-update
+      # https://ngrok.com/docs/api-reference/ippolicies/update
       def update!(id: "", description: nil, metadata: nil)
         path = '/ip_policies/%{id}'
         replacements = {

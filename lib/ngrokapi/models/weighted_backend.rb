@@ -44,7 +44,7 @@ module NgrokAPI
       ##
       # Delete a Weighted backend by ID.
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-delete
+      # https://ngrok.com/docs/api-reference/weightedbackends/delete
       def delete
         @client.delete(
           id: @id
@@ -54,21 +54,23 @@ module NgrokAPI
       ##
       # Update Weighted backend by ID
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-update
+      # https://ngrok.com/docs/api-reference/weightedbackends/update
       def update(
         description: nil,
         metadata: nil,
         backends: {}
       )
-        @description = description if description
-        @metadata = metadata if metadata
-        @backends = backends if backends
-        @client.update(
+        result = @client.update(
           id: @id,
           description: description,
           metadata: metadata,
           backends: backends
         )
+        # Non-bang methods return error bodies without a resource ID.
+        if result.id && result.id == @id
+          initialize(client: @client, attrs: result.attrs)
+        end
+        result
       end
     end
   end

@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-tls-edge-ip-restriction-module
+    # https://ngrok.com/docs/api-reference/tlsedgeiprestrictionmodule
     class TLSEdgeIPRestrictionModuleClient
       # The API path for the requests
       PATH = '/edges/tls/%{id}/ip_restriction'
@@ -21,7 +21,7 @@ module NgrokAPI
       # @param [EndpointIPPolicyMutate] a_module
       # @return [NgrokAPI::Models::EndpointIPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-edge-ip-restriction-module-replace
+      # https://ngrok.com/docs/api-reference/tlsedgeiprestrictionmodule/replace
       def replace(id: "", a_module: nil)
         path = '/edges/tls/%{id}/ip_restriction'
         replacements = {
@@ -37,7 +37,7 @@ module NgrokAPI
       # @param [EndpointIPPolicyMutate] a_module
       # @return [NgrokAPI::Models::EndpointIPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-edge-ip-restriction-module-replace
+      # https://ngrok.com/docs/api-reference/tlsedgeiprestrictionmodule/replace
       def replace!(id: "", a_module: nil)
         path = '/edges/tls/%{id}/ip_restriction'
         replacements = {
@@ -52,7 +52,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EndpointIPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-edge-ip-restriction-module-get
+      # https://ngrok.com/docs/api-reference/tlsedgeiprestrictionmodule/get
       def get(id: "")
         path = '/edges/tls/%{id}/ip_restriction'
         replacements = {
@@ -67,7 +67,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EndpointIPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-edge-ip-restriction-module-get
+      # https://ngrok.com/docs/api-reference/tlsedgeiprestrictionmodule/get
       def get!(id: "")
         path = '/edges/tls/%{id}/ip_restriction'
         replacements = {
@@ -82,7 +82,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-edge-ip-restriction-module-delete
+      # https://ngrok.com/docs/api-reference/tlsedgeiprestrictionmodule/delete
       def delete(id: "")
         path = '/edges/tls/%{id}/ip_restriction'
         replacements = {
@@ -95,7 +95,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-edge-ip-restriction-module-delete
+      # https://ngrok.com/docs/api-reference/tlsedgeiprestrictionmodule/delete
       def delete!(id: "")
         path = '/edges/tls/%{id}/ip_restriction'
         replacements = {

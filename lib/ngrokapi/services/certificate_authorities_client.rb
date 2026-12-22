@@ -11,7 +11,7 @@ module NgrokAPI
     #  this CA. Certificate Authorities  are used only for mTLS validation only and
     #  thus a private key is not included in the resource.
     #
-    # https://ngrok.com/docs/api#api-certificate-authorities
+    # https://ngrok.com/docs/api-reference/certificateauthorities
     class CertificateAuthoritiesClient
       # The API path for the requests
       PATH = '/certificate_authorities'
@@ -32,7 +32,7 @@ module NgrokAPI
       # @param [string] ca_pem raw PEM of the Certificate Authority
       # @return [NgrokAPI::Models::CertificateAuthority] result from the API request
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-create
+      # https://ngrok.com/docs/api-reference/certificateauthorities/create
       def create(description: "", metadata: "", ca_pem:)
         path = '/certificate_authorities'
         replacements = {
@@ -54,7 +54,7 @@ module NgrokAPI
       # @param [string] ca_pem raw PEM of the Certificate Authority
       # @return [NgrokAPI::Models::CertificateAuthority] result from the API request
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-create
+      # https://ngrok.com/docs/api-reference/certificateauthorities/create
       def create!(description: "", metadata: "", ca_pem:)
         path = '/certificate_authorities'
         replacements = {
@@ -73,7 +73,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-delete
+      # https://ngrok.com/docs/api-reference/certificateauthorities/delete
       def delete(id: "")
         path = '/certificate_authorities/%{id}'
         replacements = {
@@ -89,7 +89,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-delete
+      # https://ngrok.com/docs/api-reference/certificateauthorities/delete
       def delete!(id: "")
         path = '/certificate_authorities/%{id}'
         replacements = {
@@ -104,7 +104,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::CertificateAuthority] result from the API request
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-get
+      # https://ngrok.com/docs/api-reference/certificateauthorities/get
       def get(id: "")
         path = '/certificate_authorities/%{id}'
         replacements = {
@@ -122,7 +122,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::CertificateAuthority] result from the API request
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-get
+      # https://ngrok.com/docs/api-reference/certificateauthorities/get
       def get!(id: "")
         path = '/certificate_authorities/%{id}'
         replacements = {
@@ -142,7 +142,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-list
+      # https://ngrok.com/docs/api-reference/certificateauthorities/list
       def list(
         before_id: nil,
         limit: nil,
@@ -175,7 +175,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-list
+      # https://ngrok.com/docs/api-reference/certificateauthorities/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -208,7 +208,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this Certificate Authority. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::CertificateAuthority] result from the API request
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-update
+      # https://ngrok.com/docs/api-reference/certificateauthorities/update
       def update(id: "", description: nil, metadata: nil)
         path = '/certificate_authorities/%{id}'
         replacements = {
@@ -230,7 +230,7 @@ module NgrokAPI
       # @param [string] metadata arbitrary user-defined machine-readable data of this Certificate Authority. optional, max 4096 bytes.
       # @return [NgrokAPI::Models::CertificateAuthority] result from the API request
       #
-      # https://ngrok.com/docs/api#api-certificate-authorities-update
+      # https://ngrok.com/docs/api-reference/certificateauthorities/update
       def update!(id: "", description: nil, metadata: nil)
         path = '/certificate_authorities/%{id}'
         replacements = {

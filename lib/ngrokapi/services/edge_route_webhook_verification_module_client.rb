@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-edge-route-webhook-verification-module
+    # https://ngrok.com/docs/api-reference/edgeroutewebhookverificationmodule
     class EdgeRouteWebhookVerificationModuleClient
       # The API path for the requests
       PATH = '/edges/https/%{edge_id}/routes/%{id}/webhook_verification'
@@ -22,7 +22,7 @@ module NgrokAPI
       # @param [EndpointWebhookValidation] a_module
       # @return [NgrokAPI::Models::EndpointWebhookValidation] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-webhook-verification-module-replace
+      # https://ngrok.com/docs/api-reference/edgeroutewebhookverificationmodule/replace
       def replace(edge_id: "", id: "", a_module: nil)
         path = '/edges/https/%{edge_id}/routes/%{id}/webhook_verification'
         replacements = {
@@ -40,7 +40,7 @@ module NgrokAPI
       # @param [EndpointWebhookValidation] a_module
       # @return [NgrokAPI::Models::EndpointWebhookValidation] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-webhook-verification-module-replace
+      # https://ngrok.com/docs/api-reference/edgeroutewebhookverificationmodule/replace
       def replace!(edge_id: "", id: "", a_module: nil)
         path = '/edges/https/%{edge_id}/routes/%{id}/webhook_verification'
         replacements = {
@@ -57,7 +57,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::EndpointWebhookValidation] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-webhook-verification-module-get
+      # https://ngrok.com/docs/api-reference/edgeroutewebhookverificationmodule/get
       def get(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/webhook_verification'
         replacements = {
@@ -74,7 +74,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::EndpointWebhookValidation] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-webhook-verification-module-get
+      # https://ngrok.com/docs/api-reference/edgeroutewebhookverificationmodule/get
       def get!(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/webhook_verification'
         replacements = {
@@ -91,7 +91,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-webhook-verification-module-delete
+      # https://ngrok.com/docs/api-reference/edgeroutewebhookverificationmodule/delete
       def delete(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/webhook_verification'
         replacements = {
@@ -106,7 +106,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-webhook-verification-module-delete
+      # https://ngrok.com/docs/api-reference/edgeroutewebhookverificationmodule/delete
       def delete!(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/webhook_verification'
         replacements = {

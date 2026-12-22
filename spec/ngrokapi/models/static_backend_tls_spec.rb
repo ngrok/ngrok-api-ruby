@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::StaticBackendTLS do
       expect(@static_backend_tls == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@static_backend_tls.to_s).to eq static_backend_tls_result.to_s

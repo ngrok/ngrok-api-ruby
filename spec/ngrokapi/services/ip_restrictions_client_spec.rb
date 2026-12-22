@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::IPRestrictionsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @ip_restrictions_client = NgrokAPI::Services::IPRestrictionsClient.new(client: @client)
   end
 
@@ -49,9 +49,9 @@ RSpec.describe NgrokAPI::Services::IPRestrictionsClient do
       data[:enforced] = "New enforced"
       data[:type] = "New type"
       data[:ip_policy_ids] = "New ip_policy_ids"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(ip_restriction_result)
-      result = @ip_restrictions_client.create(
+      result = @ip_restrictions_client.create!(
         description: "New description",
         metadata: "New metadata",
         enforced: "New enforced",
@@ -127,9 +127,9 @@ RSpec.describe NgrokAPI::Services::IPRestrictionsClient do
         id: ip_restriction_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(ip_restriction_result)
-      result = @ip_restrictions_client.get(
+      result = @ip_restrictions_client.get!(
         id: ip_restriction_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::IPRestriction)
@@ -182,9 +182,9 @@ RSpec.describe NgrokAPI::Services::IPRestrictionsClient do
       data[:metadata] = "New metadata"
       data[:enforced] = "New enforced"
       data[:ip_policy_ids] = "New ip_policy_ids"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(ip_restriction_result)
-      result = @ip_restrictions_client.update(
+      result = @ip_restrictions_client.update!(
         id: ip_restriction_result["id"],
         description: "New description",
         metadata: "New metadata",

@@ -14,13 +14,11 @@ RSpec.describe NgrokAPI::Models::ApplicationSession do
       expect(@application_session == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@application_session.to_s).to eq application_session_result.to_s
     end
   end
-
   describe "#delete" do
     it "calls delete on the client" do
       expect(@application_session.client).to receive(:delete)

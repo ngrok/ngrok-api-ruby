@@ -14,13 +14,11 @@ RSpec.describe NgrokAPI::Models::IPRestriction do
       expect(@ip_restriction == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@ip_restriction.to_s).to eq ip_restriction_result.to_s
     end
   end
-
   describe "#delete" do
     it "calls delete on the client" do
       expect(@ip_restriction.client).to receive(:delete)

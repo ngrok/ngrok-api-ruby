@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::EdgesHTTPSClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @edges_https_client = NgrokAPI::Services::EdgesHTTPSClient.new(client: @client)
   end
 
@@ -49,9 +49,9 @@ RSpec.describe NgrokAPI::Services::EdgesHTTPSClient do
       data[:hostports] = "New hostports"
       data[:mutual_tls] = "New mutual_tls"
       data[:tls_termination] = "New tls_termination"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(https_edge_result)
-      result = @edges_https_client.create(
+      result = @edges_https_client.create!(
         description: "New description",
         metadata: "New metadata",
         hostports: "New hostports",
@@ -86,9 +86,9 @@ RSpec.describe NgrokAPI::Services::EdgesHTTPSClient do
         id: https_edge_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(https_edge_result)
-      result = @edges_https_client.get(
+      result = @edges_https_client.get!(
         id: https_edge_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::HTTPSEdge)
@@ -144,9 +144,9 @@ RSpec.describe NgrokAPI::Services::EdgesHTTPSClient do
       data[:hostports] = "New hostports"
       data[:mutual_tls] = "New mutual_tls"
       data[:tls_termination] = "New tls_termination"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(https_edge_result)
-      result = @edges_https_client.update(
+      result = @edges_https_client.update!(
         id: https_edge_result["id"],
         description: "New description",
         metadata: "New metadata",

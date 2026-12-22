@@ -46,7 +46,7 @@ module NgrokAPI
       ##
       # Delete a TunnelGroup backend by ID.
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-delete
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/delete
       def delete
         @client.delete(
           id: @id
@@ -56,21 +56,23 @@ module NgrokAPI
       ##
       # Update TunnelGroup backend by ID
       #
-      # https://ngrok.com/docs/api#api-tunnel-group-backends-update
+      # https://ngrok.com/docs/api-reference/tunnelgroupbackends/update
       def update(
         description: nil,
         metadata: nil,
         labels: {}
       )
-        @description = description if description
-        @metadata = metadata if metadata
-        @labels = labels if labels
-        @client.update(
+        result = @client.update(
           id: @id,
           description: description,
           metadata: metadata,
           labels: labels
         )
+        # Non-bang methods return error bodies without a resource ID.
+        if result.id && result.id == @id
+          initialize(client: @client, attrs: result.attrs)
+        end
+        result
       end
     end
   end
