@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::ApplicationSessionsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @application_sessions_client = NgrokAPI::Services::ApplicationSessionsClient.new(client: @client)
   end
 
@@ -37,9 +37,9 @@ RSpec.describe NgrokAPI::Services::ApplicationSessionsClient do
         id: application_session_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(application_session_result)
-      result = @application_sessions_client.get(
+      result = @application_sessions_client.get!(
         id: application_session_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::ApplicationSession)

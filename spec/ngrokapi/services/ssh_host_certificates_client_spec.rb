@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::SSHHostCertificatesClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @ssh_host_certificates_client = NgrokAPI::Services::SSHHostCertificatesClient.new(client: @client)
   end
 
@@ -55,9 +55,9 @@ RSpec.describe NgrokAPI::Services::SSHHostCertificatesClient do
       data[:valid_until] = "New valid_until"
       data[:description] = "New description"
       data[:metadata] = "New metadata"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(ssh_host_certificate_result)
-      result = @ssh_host_certificates_client.create(
+      result = @ssh_host_certificates_client.create!(
         ssh_certificate_authority_id: "New ssh_certificate_authority_id",
         public_key: "New public_key",
         principals: "New principals",
@@ -135,9 +135,9 @@ RSpec.describe NgrokAPI::Services::SSHHostCertificatesClient do
         id: ssh_host_certificate_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(ssh_host_certificate_result)
-      result = @ssh_host_certificates_client.get(
+      result = @ssh_host_certificates_client.get!(
         id: ssh_host_certificate_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::SSHHostCertificate)
@@ -184,9 +184,9 @@ RSpec.describe NgrokAPI::Services::SSHHostCertificatesClient do
       data = {}
       data[:description] = "New description"
       data[:metadata] = "New metadata"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(ssh_host_certificate_result)
-      result = @ssh_host_certificates_client.update(
+      result = @ssh_host_certificates_client.update!(
         id: ssh_host_certificate_result["id"],
         description: "New description",
         metadata: "New metadata"

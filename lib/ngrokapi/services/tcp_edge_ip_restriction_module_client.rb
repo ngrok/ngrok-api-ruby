@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-tcp-edge-ip-restriction-module
+    # https://ngrok.com/docs/api-reference/tcpedgeiprestrictionmodule
     class TCPEdgeIPRestrictionModuleClient
       # The API path for the requests
       PATH = '/edges/tcp/%{id}/ip_restriction'
@@ -21,7 +21,7 @@ module NgrokAPI
       # @param [EndpointIPPolicyMutate] a_module
       # @return [NgrokAPI::Models::EndpointIPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-ip-restriction-module-replace
+      # https://ngrok.com/docs/api-reference/tcpedgeiprestrictionmodule/replace
       def replace(id: "", a_module: nil)
         path = '/edges/tcp/%{id}/ip_restriction'
         replacements = {
@@ -37,7 +37,7 @@ module NgrokAPI
       # @param [EndpointIPPolicyMutate] a_module
       # @return [NgrokAPI::Models::EndpointIPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-ip-restriction-module-replace
+      # https://ngrok.com/docs/api-reference/tcpedgeiprestrictionmodule/replace
       def replace!(id: "", a_module: nil)
         path = '/edges/tcp/%{id}/ip_restriction'
         replacements = {
@@ -52,7 +52,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EndpointIPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-ip-restriction-module-get
+      # https://ngrok.com/docs/api-reference/tcpedgeiprestrictionmodule/get
       def get(id: "")
         path = '/edges/tcp/%{id}/ip_restriction'
         replacements = {
@@ -67,7 +67,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EndpointIPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-ip-restriction-module-get
+      # https://ngrok.com/docs/api-reference/tcpedgeiprestrictionmodule/get
       def get!(id: "")
         path = '/edges/tcp/%{id}/ip_restriction'
         replacements = {
@@ -82,7 +82,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-ip-restriction-module-delete
+      # https://ngrok.com/docs/api-reference/tcpedgeiprestrictionmodule/delete
       def delete(id: "")
         path = '/edges/tcp/%{id}/ip_restriction'
         replacements = {
@@ -95,7 +95,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tcp-edge-ip-restriction-module-delete
+      # https://ngrok.com/docs/api-reference/tcpedgeiprestrictionmodule/delete
       def delete!(id: "")
         path = '/edges/tcp/%{id}/ip_restriction'
         replacements = {

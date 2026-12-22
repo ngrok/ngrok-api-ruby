@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::TLSEdgeTLSTerminationModuleClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @tls_edge_tls_termination_module_client = NgrokAPI::Services::TLSEdgeTLSTerminationModuleClient.new(client: @client)
   end
 
@@ -38,9 +38,9 @@ RSpec.describe NgrokAPI::Services::TLSEdgeTLSTerminationModuleClient do
         id: endpoint_tls_termination_result["id"],
       }
       data = "New a_module"
-      expect(@client).to receive(:put).with(path % replacements, data: data).
+      expect(@client).to receive(:put).with(path % replacements, data: data, danger: true).
         and_return(endpoint_tls_termination_result)
-      result = @tls_edge_tls_termination_module_client.replace(
+      result = @tls_edge_tls_termination_module_client.replace!(
         id: endpoint_tls_termination_result["id"],
         a_module: "New a_module"
       )
@@ -72,9 +72,9 @@ RSpec.describe NgrokAPI::Services::TLSEdgeTLSTerminationModuleClient do
         id: endpoint_tls_termination_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(endpoint_tls_termination_result)
-      result = @tls_edge_tls_termination_module_client.get(
+      result = @tls_edge_tls_termination_module_client.get!(
         id: endpoint_tls_termination_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::EndpointTLSTermination)

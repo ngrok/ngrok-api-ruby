@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::EdgeRouteWebsocketTCPConverterModuleClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @edge_route_websocket_tcp_converter_module_client = NgrokAPI::Services::EdgeRouteWebsocketTCPConverterModuleClient.new(client: @client)
   end
 
@@ -41,9 +41,9 @@ RSpec.describe NgrokAPI::Services::EdgeRouteWebsocketTCPConverterModuleClient do
         id: endpoint_websocket_tcp_converter_result["id"],
       }
       data = "New a_module"
-      expect(@client).to receive(:put).with(path % replacements, data: data).
+      expect(@client).to receive(:put).with(path % replacements, data: data, danger: true).
         and_return(endpoint_websocket_tcp_converter_result)
-      result = @edge_route_websocket_tcp_converter_module_client.replace(
+      result = @edge_route_websocket_tcp_converter_module_client.replace!(
         edge_id: endpoint_websocket_tcp_converter_result["edge_id"],
         id: endpoint_websocket_tcp_converter_result["id"],
         a_module: "New a_module"
@@ -79,9 +79,9 @@ RSpec.describe NgrokAPI::Services::EdgeRouteWebsocketTCPConverterModuleClient do
         id: endpoint_websocket_tcp_converter_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(endpoint_websocket_tcp_converter_result)
-      result = @edge_route_websocket_tcp_converter_module_client.get(
+      result = @edge_route_websocket_tcp_converter_module_client.get!(
         edge_id: endpoint_websocket_tcp_converter_result["edge_id"],
         id: endpoint_websocket_tcp_converter_result["id"]
       )

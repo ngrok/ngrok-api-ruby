@@ -52,7 +52,7 @@ module NgrokAPI
       ##
       # Delete an Agent Ingress by ID
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-delete
+      # https://ngrok.com/docs/api-reference/agentingresses/delete
       def delete
         @client.delete(
           id: @id
@@ -62,21 +62,23 @@ module NgrokAPI
       ##
       # Update attributes of an Agent Ingress by ID.
       #
-      # https://ngrok.com/docs/api#api-agent-ingresses-update
+      # https://ngrok.com/docs/api-reference/agentingresses/update
       def update(
         description: nil,
         metadata: nil,
         certificate_management_policy: nil
       )
-        @description = description if description
-        @metadata = metadata if metadata
-        @certificate_management_policy = certificate_management_policy if certificate_management_policy
-        @client.update(
+        result = @client.update(
           id: @id,
           description: description,
           metadata: metadata,
           certificate_management_policy: certificate_management_policy
         )
+        # Non-bang methods return error bodies without a resource ID.
+        if result.id && result.id == @id
+          initialize(client: @client, attrs: result.attrs)
+        end
+        result
       end
     end
   end

@@ -48,7 +48,7 @@ module NgrokAPI
       ##
       # Delete an ssh_credential by ID
       #
-      # https://ngrok.com/docs/api#api-ssh-credentials-delete
+      # https://ngrok.com/docs/api-reference/sshcredentials/delete
       def delete
         @client.delete(
           id: @id
@@ -58,21 +58,23 @@ module NgrokAPI
       ##
       # Update attributes of an ssh_credential by ID
       #
-      # https://ngrok.com/docs/api#api-ssh-credentials-update
+      # https://ngrok.com/docs/api-reference/sshcredentials/update
       def update(
         description: nil,
         metadata: nil,
         acl: nil
       )
-        @description = description if description
-        @metadata = metadata if metadata
-        @acl = acl if acl
-        @client.update(
+        result = @client.update(
           id: @id,
           description: description,
           metadata: metadata,
           acl: acl
         )
+        # Non-bang methods return error bodies without a resource ID.
+        if result.id && result.id == @id
+          initialize(client: @client, attrs: result.attrs)
+        end
+        result
       end
     end
   end

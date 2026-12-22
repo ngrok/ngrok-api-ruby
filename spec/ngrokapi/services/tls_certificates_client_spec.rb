@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::TLSCertificatesClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @tls_certificates_client = NgrokAPI::Services::TLSCertificatesClient.new(client: @client)
   end
 
@@ -46,9 +46,9 @@ RSpec.describe NgrokAPI::Services::TLSCertificatesClient do
       data[:metadata] = "New metadata"
       data[:certificate_pem] = "New certificate_pem"
       data[:private_key_pem] = "New private_key_pem"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(tls_certificate_result)
-      result = @tls_certificates_client.create(
+      result = @tls_certificates_client.create!(
         description: "New description",
         metadata: "New metadata",
         certificate_pem: "New certificate_pem",
@@ -123,9 +123,9 @@ RSpec.describe NgrokAPI::Services::TLSCertificatesClient do
         id: tls_certificate_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(tls_certificate_result)
-      result = @tls_certificates_client.get(
+      result = @tls_certificates_client.get!(
         id: tls_certificate_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::TLSCertificate)
@@ -172,9 +172,9 @@ RSpec.describe NgrokAPI::Services::TLSCertificatesClient do
       data = {}
       data[:description] = "New description"
       data[:metadata] = "New metadata"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(tls_certificate_result)
-      result = @tls_certificates_client.update(
+      result = @tls_certificates_client.update!(
         id: tls_certificate_result["id"],
         description: "New description",
         metadata: "New metadata"

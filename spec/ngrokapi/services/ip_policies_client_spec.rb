@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::IPPoliciesClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @ip_policies_client = NgrokAPI::Services::IPPoliciesClient.new(client: @client)
   end
 
@@ -41,9 +41,9 @@ RSpec.describe NgrokAPI::Services::IPPoliciesClient do
       data = {}
       data[:description] = "New description"
       data[:metadata] = "New metadata"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(ip_policy_result)
-      result = @ip_policies_client.create(
+      result = @ip_policies_client.create!(
         description: "New description",
         metadata: "New metadata",
         action: "New action"
@@ -117,9 +117,9 @@ RSpec.describe NgrokAPI::Services::IPPoliciesClient do
         id: ip_policy_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(ip_policy_result)
-      result = @ip_policies_client.get(
+      result = @ip_policies_client.get!(
         id: ip_policy_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::IPPolicy)
@@ -166,9 +166,9 @@ RSpec.describe NgrokAPI::Services::IPPoliciesClient do
       data = {}
       data[:description] = "New description"
       data[:metadata] = "New metadata"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(ip_policy_result)
-      result = @ip_policies_client.update(
+      result = @ip_policies_client.update!(
         id: ip_policy_result["id"],
         description: "New description",
         metadata: "New metadata"

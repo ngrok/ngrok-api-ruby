@@ -882,7 +882,7 @@
     
 <p>Delete a bot user by ID</p>
 
-<p><a href="https://ngrok.com/docs/api#api-bot-users-delete">ngrok.com/docs/api#api-bot-users-delete</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/botusers/delete">ngrok.com/docs/api-reference/botusers/delete</a></p>
 
 
   </div>
@@ -989,7 +989,7 @@
     
 <p>Update attributes of a bot user by ID.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-bot-users-update">ngrok.com/docs/api#api-bot-users-update</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/botusers/update">ngrok.com/docs/api-reference/botusers/update</a></p>
 
 
   </div>
@@ -1014,7 +1014,10 @@
 64
 65
 66
-67</pre>
+67
+68
+69
+70</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/ngrokapi/models/bot_user.rb', line 56</span>
@@ -1023,13 +1026,16 @@
   <span class='label'>name:</span> <span class='kw'>nil</span><span class='comma'>,</span>
   <span class='label'>active:</span> <span class='kw'>nil</span>
 <span class='rparen'>)</span>
-  <span class='ivar'>@name</span> <span class='op'>=</span> <span class='id identifier rubyid_name'>name</span> <span class='kw'>if</span> <span class='id identifier rubyid_name'>name</span>
-  <span class='ivar'>@active</span> <span class='op'>=</span> <span class='id identifier rubyid_active'>active</span> <span class='kw'>if</span> <span class='id identifier rubyid_active'>active</span>
-  <span class='ivar'>@client</span><span class='period'>.</span><span class='id identifier rubyid_update'>update</span><span class='lparen'>(</span>
+  <span class='id identifier rubyid_result'>result</span> <span class='op'>=</span> <span class='ivar'>@client</span><span class='period'>.</span><span class='id identifier rubyid_update'>update</span><span class='lparen'>(</span>
     <span class='label'>id:</span> <span class='ivar'>@id</span><span class='comma'>,</span>
     <span class='label'>name:</span> <span class='id identifier rubyid_name'>name</span><span class='comma'>,</span>
     <span class='label'>active:</span> <span class='id identifier rubyid_active'>active</span>
   <span class='rparen'>)</span>
+  <span class='comment'># Non-bang methods return error bodies without a resource ID.
+</span>  <span class='kw'>if</span> <span class='id identifier rubyid_result'>result</span><span class='period'>.</span><span class='id identifier rubyid_id'>id</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_result'>result</span><span class='period'>.</span><span class='id identifier rubyid_id'>id</span> <span class='op'>==</span> <span class='ivar'>@id</span>
+    <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='label'>client:</span> <span class='ivar'>@client</span><span class='comma'>,</span> <span class='label'>attrs:</span> <span class='id identifier rubyid_result'>result</span><span class='period'>.</span><span class='id identifier rubyid_attrs'>attrs</span><span class='rparen'>)</span>
+  <span class='kw'>end</span>
+  <span class='id identifier rubyid_result'>result</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -1041,9 +1047,9 @@
 </div>
 
       <div id="footer">
-  Generated on Fri Jan 23 21:38:01 2026 by
+  Generated on Tue Dec 22 16:01:51 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.36 (ruby-3.3.10).
+  0.9.36 (ruby-3.3.14).
 </div>
 
     </div>

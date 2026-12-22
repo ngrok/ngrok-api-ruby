@@ -46,7 +46,7 @@ module NgrokAPI
       end
 
       ##
-      # https://ngrok.com/docs/api#api-http-response-backends-delete
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/delete
       def delete
         @client.delete(
           id: @id
@@ -54,7 +54,7 @@ module NgrokAPI
       end
 
       ##
-      # https://ngrok.com/docs/api#api-http-response-backends-update
+      # https://ngrok.com/docs/api-reference/httpresponsebackends/update
       def update(
         description: nil,
         metadata: nil,
@@ -62,12 +62,7 @@ module NgrokAPI
         headers: nil,
         status_code: nil
       )
-        @description = description if description
-        @metadata = metadata if metadata
-        @body = body if body
-        @headers = headers if headers
-        @status_code = status_code if status_code
-        @client.update(
+        result = @client.update(
           id: @id,
           description: description,
           metadata: metadata,
@@ -75,6 +70,11 @@ module NgrokAPI
           headers: headers,
           status_code: status_code
         )
+        # Non-bang methods return error bodies without a resource ID.
+        if result.id && result.id == @id
+          initialize(client: @client, attrs: result.attrs)
+        end
+        result
       end
     end
   end

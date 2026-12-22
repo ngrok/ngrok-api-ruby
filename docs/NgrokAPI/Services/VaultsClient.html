@@ -104,7 +104,7 @@
     
 <p>Vaults is an api service for securely storing and managing sensitive data such as secrets, credentials, and tokens.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-vaults">ngrok.com/docs/api#api-vaults</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/vaults">ngrok.com/docs/api-reference/vaults</a></p>
 
 
   </div>
@@ -634,7 +634,7 @@
     
 <p>Create a new Vault</p>
 
-<p><a href="https://ngrok.com/docs/api#api-vaults-create">ngrok.com/docs/api#api-vaults-create</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/vaults/create">ngrok.com/docs/api-reference/vaults/create</a></p>
 
 
   </div>
@@ -769,7 +769,7 @@
     
 <p>Create a new Vault Throws an exception if API error.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-vaults-create">ngrok.com/docs/api#api-vaults-create</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/vaults/create">ngrok.com/docs/api-reference/vaults/create</a></p>
 
 
   </div>
@@ -904,7 +904,7 @@
     
 <p>Delete a Vault</p>
 
-<p><a href="https://ngrok.com/docs/api#api-vaults-delete">ngrok.com/docs/api#api-vaults-delete</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/vaults/delete">ngrok.com/docs/api-reference/vaults/delete</a></p>
 
 
   </div>
@@ -995,7 +995,7 @@
     
 <p>Delete a Vault Throws an exception if API error.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-vaults-delete">ngrok.com/docs/api#api-vaults-delete</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/vaults/delete">ngrok.com/docs/api-reference/vaults/delete</a></p>
 
 
   </div>
@@ -1086,7 +1086,7 @@
     
 <p>Get a Vault by ID</p>
 
-<p><a href="https://ngrok.com/docs/api#api-vaults-get">ngrok.com/docs/api#api-vaults-get</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/vaults/get">ngrok.com/docs/api-reference/vaults/get</a></p>
 
 
   </div>
@@ -1181,7 +1181,7 @@
     
 <p>Get a Vault by ID Throws an exception if API error.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-vaults-get">ngrok.com/docs/api#api-vaults-get</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/vaults/get">ngrok.com/docs/api-reference/vaults/get</a></p>
 
 
   </div>
@@ -1276,7 +1276,7 @@
     
 <p>Get Secrets by Vault ID</p>
 
-<p><a href="https://ngrok.com/docs/api#api-vaults-get-secrets-by-vault">ngrok.com/docs/api#api-vaults-get-secrets-by-vault</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/vaults/get-secrets-by-vault">ngrok.com/docs/api-reference/vaults/get-secrets-by-vault</a></p>
 
 
   </div>
@@ -1397,8 +1397,7 @@
 210
 211
 212
-213
-214</pre>
+213</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/ngrokapi/services/vaults_client.rb', line 190</span>
@@ -1414,7 +1413,6 @@
     <span class='label'>id:</span> <span class='id identifier rubyid_id'>id</span><span class='comma'>,</span>
   <span class='rbrace'>}</span>
   <span class='id identifier rubyid_result'>result</span> <span class='op'>=</span> <span class='ivar'>@client</span><span class='period'>.</span><span class='id identifier rubyid_list'>list</span><span class='lparen'>(</span>
-    <span class='label'>id:</span> <span class='id identifier rubyid_id'>id</span><span class='comma'>,</span>
     <span class='label'>before_id:</span> <span class='id identifier rubyid_before_id'>before_id</span><span class='comma'>,</span>
     <span class='label'>limit:</span> <span class='id identifier rubyid_limit'>limit</span><span class='comma'>,</span>
     <span class='label'>url:</span> <span class='id identifier rubyid_url'>url</span><span class='comma'>,</span>
@@ -1447,7 +1445,7 @@
     
 <p>Get Secrets by Vault ID Throws an exception if API error.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-vaults-get-secrets-by-vault">ngrok.com/docs/api#api-vaults-get-secrets-by-vault</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/vaults/get-secrets-by-vault">ngrok.com/docs/api-reference/vaults/get-secrets-by-vault</a></p>
 
 
   </div>
@@ -1545,6 +1543,7 @@
       <pre class="lines">
 
 
+226
 227
 228
 229
@@ -1569,12 +1568,10 @@
 248
 249
 250
-251
-252
-253</pre>
+251</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/ngrokapi/services/vaults_client.rb', line 227</span>
+      <pre class="code"><span class="info file"># File 'lib/ngrokapi/services/vaults_client.rb', line 226</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_get_secrets_by_vault!'>get_secrets_by_vault!</span><span class='lparen'>(</span>
   <span class='label'>id:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span>
@@ -1587,7 +1584,6 @@
     <span class='label'>id:</span> <span class='id identifier rubyid_id'>id</span><span class='comma'>,</span>
   <span class='rbrace'>}</span>
   <span class='id identifier rubyid_result'>result</span> <span class='op'>=</span> <span class='ivar'>@client</span><span class='period'>.</span><span class='id identifier rubyid_list'>list</span><span class='lparen'>(</span>
-    <span class='label'>id:</span> <span class='id identifier rubyid_id'>id</span><span class='comma'>,</span>
     <span class='label'>before_id:</span> <span class='id identifier rubyid_before_id'>before_id</span><span class='comma'>,</span>
     <span class='label'>limit:</span> <span class='id identifier rubyid_limit'>limit</span><span class='comma'>,</span>
     <span class='label'>danger:</span> <span class='kw'>true</span><span class='comma'>,</span>
@@ -1622,7 +1618,7 @@
     
 <p>List all Vaults owned by account</p>
 
-<p><a href="https://ngrok.com/docs/api#api-vaults-list">ngrok.com/docs/api#api-vaults-list</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/vaults/list">ngrok.com/docs/api-reference/vaults/list</a></p>
 
 
   </div>
@@ -1730,6 +1726,8 @@
       <pre class="lines">
 
 
+263
+264
 265
 266
 267
@@ -1748,12 +1746,10 @@
 280
 281
 282
-283
-284
-285</pre>
+283</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/ngrokapi/services/vaults_client.rb', line 265</span>
+      <pre class="code"><span class="info file"># File 'lib/ngrokapi/services/vaults_client.rb', line 263</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_list'>list</span><span class='lparen'>(</span>
   <span class='label'>before_id:</span> <span class='kw'>nil</span><span class='comma'>,</span>
@@ -1795,7 +1791,7 @@
     
 <p>List all Vaults owned by account Throws an exception if API error.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-vaults-list">ngrok.com/docs/api#api-vaults-list</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/vaults/list">ngrok.com/docs/api-reference/vaults/list</a></p>
 
 
   </div>
@@ -1903,6 +1899,8 @@
       <pre class="lines">
 
 
+296
+297
 298
 299
 300
@@ -1923,12 +1921,10 @@
 315
 316
 317
-318
-319
-320</pre>
+318</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/ngrokapi/services/vaults_client.rb', line 298</span>
+      <pre class="code"><span class="info file"># File 'lib/ngrokapi/services/vaults_client.rb', line 296</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_list!'>list!</span><span class='lparen'>(</span>
   <span class='label'>before_id:</span> <span class='kw'>nil</span><span class='comma'>,</span>
@@ -1972,7 +1968,7 @@
     
 <p>Update an existing Vault by ID</p>
 
-<p><a href="https://ngrok.com/docs/api#api-vaults-update">ngrok.com/docs/api#api-vaults-update</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/vaults/update">ngrok.com/docs/api-reference/vaults/update</a></p>
 
 
   </div>
@@ -2127,7 +2123,7 @@
     
 <p>Update an existing Vault by ID Throws an exception if API error.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-vaults-update">ngrok.com/docs/api#api-vaults-update</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/vaults/update">ngrok.com/docs/api-reference/vaults/update</a></p>
 
 
   </div>
@@ -2273,9 +2269,9 @@
 </div>
 
       <div id="footer">
-  Generated on Fri Jan 23 21:38:02 2026 by
+  Generated on Tue Dec 22 16:01:52 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.36 (ruby-3.3.10).
+  0.9.36 (ruby-3.3.14).
 </div>
 
     </div>

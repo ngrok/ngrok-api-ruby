@@ -50,27 +50,29 @@ module NgrokAPI
       ##
       # Update an existing Vault by ID
       #
-      # https://ngrok.com/docs/api#api-vaults-update
+      # https://ngrok.com/docs/api-reference/vaults/update
       def update(
         name: nil,
         metadata: nil,
         description: nil
       )
-        @name = name if name
-        @metadata = metadata if metadata
-        @description = description if description
-        @client.update(
+        result = @client.update(
           id: @id,
           name: name,
           metadata: metadata,
           description: description
         )
+        # Non-bang methods return error bodies without a resource ID.
+        if result.id && result.id == @id
+          initialize(client: @client, attrs: result.attrs)
+        end
+        result
       end
 
       ##
       # Delete a Vault
       #
-      # https://ngrok.com/docs/api#api-vaults-delete
+      # https://ngrok.com/docs/api-reference/vaults/delete
       def delete
         @client.delete(
           id: @id

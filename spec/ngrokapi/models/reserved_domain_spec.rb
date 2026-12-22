@@ -14,13 +14,11 @@ RSpec.describe NgrokAPI::Models::ReservedDomain do
       expect(@reserved_domain == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@reserved_domain.to_s).to eq reserved_domain_result.to_s
     end
   end
-
   describe "#delete" do
     it "calls delete on the client" do
       expect(@reserved_domain.client).to receive(:delete)

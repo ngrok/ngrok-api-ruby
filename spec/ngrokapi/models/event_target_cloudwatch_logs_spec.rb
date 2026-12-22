@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::EventTargetCloudwatchLogs do
       expect(@event_target_cloudwatch_logs == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@event_target_cloudwatch_logs.to_s).to eq event_target_cloudwatch_logs_result.to_s

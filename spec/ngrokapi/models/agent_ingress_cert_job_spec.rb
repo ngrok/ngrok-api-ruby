@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::AgentIngressCertJob do
       expect(@agent_ingress_cert_job == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@agent_ingress_cert_job.to_s).to eq agent_ingress_cert_job_result.to_s

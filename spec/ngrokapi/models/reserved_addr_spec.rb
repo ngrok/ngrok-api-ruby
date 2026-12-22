@@ -14,13 +14,11 @@ RSpec.describe NgrokAPI::Models::ReservedAddr do
       expect(@reserved_addr == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@reserved_addr.to_s).to eq reserved_addr_result.to_s
     end
   end
-
   describe "#delete" do
     it "calls delete on the client" do
       expect(@reserved_addr.client).to receive(:delete)

@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::ApplicationUsersClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @application_users_client = NgrokAPI::Services::ApplicationUsersClient.new(client: @client)
   end
 
@@ -37,9 +37,9 @@ RSpec.describe NgrokAPI::Services::ApplicationUsersClient do
         id: application_user_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(application_user_result)
-      result = @application_users_client.get(
+      result = @application_users_client.get!(
         id: application_user_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::ApplicationUser)

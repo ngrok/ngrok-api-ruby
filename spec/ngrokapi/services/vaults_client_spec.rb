@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::VaultsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @vaults_client = NgrokAPI::Services::VaultsClient.new(client: @client)
   end
 
@@ -43,9 +43,9 @@ RSpec.describe NgrokAPI::Services::VaultsClient do
       data[:name] = "New name"
       data[:metadata] = "New metadata"
       data[:description] = "New description"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(vault_result)
-      result = @vaults_client.create(
+      result = @vaults_client.create!(
         name: "New name",
         metadata: "New metadata",
         description: "New description"
@@ -87,9 +87,9 @@ RSpec.describe NgrokAPI::Services::VaultsClient do
       data[:name] = "New name"
       data[:metadata] = "New metadata"
       data[:description] = "New description"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(vault_result)
-      result = @vaults_client.update(
+      result = @vaults_client.update!(
         id: vault_result["id"],
         name: "New name",
         metadata: "New metadata",
@@ -164,9 +164,9 @@ RSpec.describe NgrokAPI::Services::VaultsClient do
         id: vault_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(vault_result)
-      result = @vaults_client.get(
+      result = @vaults_client.get!(
         id: vault_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::Vault)

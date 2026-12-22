@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-tls-edge-mutual-tls-module
+    # https://ngrok.com/docs/api-reference/tlsedgemutualtlsmodule
     class TLSEdgeMutualTLSModuleClient
       # The API path for the requests
       PATH = '/edges/tls/%{id}/mutual_tls'
@@ -21,7 +21,7 @@ module NgrokAPI
       # @param [EndpointMutualTLSMutate] a_module
       # @return [NgrokAPI::Models::EndpointMutualTLS] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-edge-mutual-tls-module-replace
+      # https://ngrok.com/docs/api-reference/tlsedgemutualtlsmodule/replace
       def replace(id: "", a_module: nil)
         path = '/edges/tls/%{id}/mutual_tls'
         replacements = {
@@ -37,7 +37,7 @@ module NgrokAPI
       # @param [EndpointMutualTLSMutate] a_module
       # @return [NgrokAPI::Models::EndpointMutualTLS] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-edge-mutual-tls-module-replace
+      # https://ngrok.com/docs/api-reference/tlsedgemutualtlsmodule/replace
       def replace!(id: "", a_module: nil)
         path = '/edges/tls/%{id}/mutual_tls'
         replacements = {
@@ -52,7 +52,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EndpointMutualTLS] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-edge-mutual-tls-module-get
+      # https://ngrok.com/docs/api-reference/tlsedgemutualtlsmodule/get
       def get(id: "")
         path = '/edges/tls/%{id}/mutual_tls'
         replacements = {
@@ -67,7 +67,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::EndpointMutualTLS] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-edge-mutual-tls-module-get
+      # https://ngrok.com/docs/api-reference/tlsedgemutualtlsmodule/get
       def get!(id: "")
         path = '/edges/tls/%{id}/mutual_tls'
         replacements = {
@@ -82,7 +82,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-edge-mutual-tls-module-delete
+      # https://ngrok.com/docs/api-reference/tlsedgemutualtlsmodule/delete
       def delete(id: "")
         path = '/edges/tls/%{id}/mutual_tls'
         replacements = {
@@ -95,7 +95,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-tls-edge-mutual-tls-module-delete
+      # https://ngrok.com/docs/api-reference/tlsedgemutualtlsmodule/delete
       def delete!(id: "")
         path = '/edges/tls/%{id}/mutual_tls'
         replacements = {

@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-edge-route-ip-restriction-module
+    # https://ngrok.com/docs/api-reference/edgerouteiprestrictionmodule
     class EdgeRouteIPRestrictionModuleClient
       # The API path for the requests
       PATH = '/edges/https/%{edge_id}/routes/%{id}/ip_restriction'
@@ -22,7 +22,7 @@ module NgrokAPI
       # @param [EndpointIPPolicyMutate] a_module
       # @return [NgrokAPI::Models::EndpointIPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-ip-restriction-module-replace
+      # https://ngrok.com/docs/api-reference/edgerouteiprestrictionmodule/replace
       def replace(edge_id: "", id: "", a_module: nil)
         path = '/edges/https/%{edge_id}/routes/%{id}/ip_restriction'
         replacements = {
@@ -40,7 +40,7 @@ module NgrokAPI
       # @param [EndpointIPPolicyMutate] a_module
       # @return [NgrokAPI::Models::EndpointIPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-ip-restriction-module-replace
+      # https://ngrok.com/docs/api-reference/edgerouteiprestrictionmodule/replace
       def replace!(edge_id: "", id: "", a_module: nil)
         path = '/edges/https/%{edge_id}/routes/%{id}/ip_restriction'
         replacements = {
@@ -57,7 +57,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::EndpointIPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-ip-restriction-module-get
+      # https://ngrok.com/docs/api-reference/edgerouteiprestrictionmodule/get
       def get(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/ip_restriction'
         replacements = {
@@ -74,7 +74,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::EndpointIPPolicy] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-ip-restriction-module-get
+      # https://ngrok.com/docs/api-reference/edgerouteiprestrictionmodule/get
       def get!(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/ip_restriction'
         replacements = {
@@ -91,7 +91,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-ip-restriction-module-delete
+      # https://ngrok.com/docs/api-reference/edgerouteiprestrictionmodule/delete
       def delete(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/ip_restriction'
         replacements = {
@@ -106,7 +106,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edge-route-ip-restriction-module-delete
+      # https://ngrok.com/docs/api-reference/edgerouteiprestrictionmodule/delete
       def delete!(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}/ip_restriction'
         replacements = {

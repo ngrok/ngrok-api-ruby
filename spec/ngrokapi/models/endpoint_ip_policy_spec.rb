@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::EndpointIPPolicy do
       expect(@endpoint_ip_policy == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@endpoint_ip_policy.to_s).to eq endpoint_ip_policy_result.to_s

@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::EndpointCompression do
       expect(@endpoint_compression == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@endpoint_compression.to_s).to eq endpoint_compression_result.to_s

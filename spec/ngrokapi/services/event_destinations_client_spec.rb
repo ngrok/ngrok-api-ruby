@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::EventDestinationsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @event_destinations_client = NgrokAPI::Services::EventDestinationsClient.new(client: @client)
   end
 
@@ -47,9 +47,9 @@ RSpec.describe NgrokAPI::Services::EventDestinationsClient do
       data[:description] = "New description"
       data[:format] = "New format"
       data[:target] = "New target"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(event_destination_result)
-      result = @event_destinations_client.create(
+      result = @event_destinations_client.create!(
         metadata: "New metadata",
         description: "New description",
         format: "New format",
@@ -125,9 +125,9 @@ RSpec.describe NgrokAPI::Services::EventDestinationsClient do
         id: event_destination_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(event_destination_result)
-      result = @event_destinations_client.get(
+      result = @event_destinations_client.get!(
         id: event_destination_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::EventDestination)
@@ -181,9 +181,9 @@ RSpec.describe NgrokAPI::Services::EventDestinationsClient do
       data[:description] = "New description"
       data[:format] = "New format"
       data[:target] = "New target"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(event_destination_result)
-      result = @event_destinations_client.update(
+      result = @event_destinations_client.update!(
         id: event_destination_result["id"],
         metadata: "New metadata",
         description: "New description",

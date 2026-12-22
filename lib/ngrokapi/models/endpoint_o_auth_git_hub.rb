@@ -32,8 +32,9 @@ module NgrokAPI
       end
 
       def to_s
-        @attrs.to_s
+        @attrs.reject { |key, _| %w(client_secret).include?(key.to_s) }.to_s
       end
+      alias inspect to_s
 
       def to_h
         @attrs.to_h

@@ -5,7 +5,7 @@
 module NgrokAPI
   module Services
     ##
-    # https://ngrok.com/docs/api#api-edges-https-routes
+    # https://ngrok.com/docs/api-reference/edgeshttpsroutes
     class EdgesHTTPSRoutesClient
       # The API path for the requests
       PATH = '/edges/https/%{edge_id}/routes'
@@ -36,10 +36,10 @@ module NgrokAPI
       # @param [EndpointOIDC] oidc oidc module configuration or ``null``
       # @param [EndpointWebsocketTCPConverter] websocket_tcp_converter websocket to tcp adapter configuration or ``null``
       # @param [EndpointUserAgentFilter] user_agent_filter
-      # @param [EndpointTrafficPolicy] traffic_policy the traffic policy associated with this edge or null
+      # @param [EndpointTrafficPolicy] traffic_policy the Traffic Policy associated with this edge or null
       # @return [NgrokAPI::Models::HTTPSEdgeRoute] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-routes-create
+      # https://ngrok.com/docs/api-reference/edgeshttpsroutes/create
       def create(edge_id: "", match_type:, match:, description: "", metadata: "", backend: nil, ip_restriction: nil, circuit_breaker: nil, compression: nil, request_headers: nil, response_headers: nil, webhook_verification: nil, oauth: nil, saml: nil, oidc: nil, websocket_tcp_converter: nil, user_agent_filter: nil, policy: nil, traffic_policy: nil)
         path = '/edges/https/%{edge_id}/routes'
         replacements = {
@@ -88,10 +88,10 @@ module NgrokAPI
       # @param [EndpointOIDC] oidc oidc module configuration or ``null``
       # @param [EndpointWebsocketTCPConverter] websocket_tcp_converter websocket to tcp adapter configuration or ``null``
       # @param [EndpointUserAgentFilter] user_agent_filter
-      # @param [EndpointTrafficPolicy] traffic_policy the traffic policy associated with this edge or null
+      # @param [EndpointTrafficPolicy] traffic_policy the Traffic Policy associated with this edge or null
       # @return [NgrokAPI::Models::HTTPSEdgeRoute] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-routes-create
+      # https://ngrok.com/docs/api-reference/edgeshttpsroutes/create
       def create!(edge_id: "", match_type:, match:, description: "", metadata: "", backend: nil, ip_restriction: nil, circuit_breaker: nil, compression: nil, request_headers: nil, response_headers: nil, webhook_verification: nil, oauth: nil, saml: nil, oidc: nil, websocket_tcp_converter: nil, user_agent_filter: nil, policy: nil, traffic_policy: nil)
         path = '/edges/https/%{edge_id}/routes'
         replacements = {
@@ -126,7 +126,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::HTTPSEdgeRoute] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-routes-get
+      # https://ngrok.com/docs/api-reference/edgeshttpsroutes/get
       def get(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}'
         replacements = {
@@ -146,7 +146,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::HTTPSEdgeRoute] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-routes-get
+      # https://ngrok.com/docs/api-reference/edgeshttpsroutes/get
       def get!(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}'
         replacements = {
@@ -182,10 +182,10 @@ module NgrokAPI
       # @param [EndpointOIDC] oidc oidc module configuration or ``null``
       # @param [EndpointWebsocketTCPConverter] websocket_tcp_converter websocket to tcp adapter configuration or ``null``
       # @param [EndpointUserAgentFilter] user_agent_filter
-      # @param [EndpointTrafficPolicy] traffic_policy the traffic policy associated with this edge or null
+      # @param [EndpointTrafficPolicy] traffic_policy the Traffic Policy associated with this edge or null
       # @return [NgrokAPI::Models::HTTPSEdgeRoute] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-routes-update
+      # https://ngrok.com/docs/api-reference/edgeshttpsroutes/update
       def update(edge_id: "", id: "", match_type: "", match: "", description: "", metadata: "", backend: nil, ip_restriction: nil, circuit_breaker: nil, compression: nil, request_headers: nil, response_headers: nil, webhook_verification: nil, oauth: nil, saml: nil, oidc: nil, websocket_tcp_converter: nil, user_agent_filter: nil, policy: nil, traffic_policy: nil)
         path = '/edges/https/%{edge_id}/routes/%{id}'
         replacements = {
@@ -239,10 +239,10 @@ module NgrokAPI
       # @param [EndpointOIDC] oidc oidc module configuration or ``null``
       # @param [EndpointWebsocketTCPConverter] websocket_tcp_converter websocket to tcp adapter configuration or ``null``
       # @param [EndpointUserAgentFilter] user_agent_filter
-      # @param [EndpointTrafficPolicy] traffic_policy the traffic policy associated with this edge or null
+      # @param [EndpointTrafficPolicy] traffic_policy the Traffic Policy associated with this edge or null
       # @return [NgrokAPI::Models::HTTPSEdgeRoute] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-routes-update
+      # https://ngrok.com/docs/api-reference/edgeshttpsroutes/update
       def update!(edge_id: "", id: "", match_type: "", match: "", description: "", metadata: "", backend: nil, ip_restriction: nil, circuit_breaker: nil, compression: nil, request_headers: nil, response_headers: nil, webhook_verification: nil, oauth: nil, saml: nil, oidc: nil, websocket_tcp_converter: nil, user_agent_filter: nil, policy: nil, traffic_policy: nil)
         path = '/edges/https/%{edge_id}/routes/%{id}'
         replacements = {
@@ -278,7 +278,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-routes-delete
+      # https://ngrok.com/docs/api-reference/edgeshttpsroutes/delete
       def delete(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}'
         replacements = {
@@ -296,7 +296,7 @@ module NgrokAPI
       # @param [string] id unique identifier of this edge route
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-edges-https-routes-delete
+      # https://ngrok.com/docs/api-reference/edgeshttpsroutes/delete
       def delete!(edge_id: "", id: "")
         path = '/edges/https/%{edge_id}/routes/%{id}'
         replacements = {

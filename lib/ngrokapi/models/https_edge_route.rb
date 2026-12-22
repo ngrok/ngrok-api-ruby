@@ -77,7 +77,7 @@ module NgrokAPI
       # will completely replace the existing value. There is no way to delete an
       # existing module via this API, instead use the delete module API.
       #
-      # https://ngrok.com/docs/api#api-edges-https-routes-update
+      # https://ngrok.com/docs/api-reference/edgeshttpsroutes/update
       def update(
         match_type: "",
         match: "",
@@ -97,24 +97,7 @@ module NgrokAPI
         user_agent_filter: nil,
         traffic_policy: nil
       )
-        @match_type = match_type if match_type
-        @match = match if match
-        @description = description if description
-        @metadata = metadata if metadata
-        @backend = backend if backend
-        @ip_restriction = ip_restriction if ip_restriction
-        @circuit_breaker = circuit_breaker if circuit_breaker
-        @compression = compression if compression
-        @request_headers = request_headers if request_headers
-        @response_headers = response_headers if response_headers
-        @webhook_verification = webhook_verification if webhook_verification
-        @oauth = oauth if oauth
-        @saml = saml if saml
-        @oidc = oidc if oidc
-        @websocket_tcp_converter = websocket_tcp_converter if websocket_tcp_converter
-        @user_agent_filter = user_agent_filter if user_agent_filter
-        @traffic_policy = traffic_policy if traffic_policy
-        @client.update(
+        result = @client.update(
           edge_id: @edge_id,
           id: @id,
           match_type: match_type,
@@ -135,12 +118,17 @@ module NgrokAPI
           user_agent_filter: user_agent_filter,
           traffic_policy: traffic_policy
         )
+        # Non-bang methods return error bodies without a resource ID.
+        if result.id && result.id == @id
+          initialize(client: @client, attrs: result.attrs)
+        end
+        result
       end
 
       ##
       # Delete an HTTPS Edge Route by ID
       #
-      # https://ngrok.com/docs/api#api-edges-https-routes-delete
+      # https://ngrok.com/docs/api-reference/edgeshttpsroutes/delete
       def delete(
       )
         @client.delete(

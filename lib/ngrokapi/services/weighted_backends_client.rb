@@ -10,7 +10,7 @@ module NgrokAPI
     #  traffic is calculated by dividing a backend's weight by the sum of all
     #  weights.
     #
-    # https://ngrok.com/docs/api#api-weighted-backends
+    # https://ngrok.com/docs/api-reference/weightedbackends
     class WeightedBackendsClient
       # The API path for the requests
       PATH = '/backends/weighted'
@@ -31,7 +31,7 @@ module NgrokAPI
       # @param [Map<string, int64>] backends the ids of the child backends to their weights [0-10000]
       # @return [NgrokAPI::Models::WeightedBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-create
+      # https://ngrok.com/docs/api-reference/weightedbackends/create
       def create(description: "", metadata: "", backends: {})
         path = '/backends/weighted'
         replacements = {
@@ -53,7 +53,7 @@ module NgrokAPI
       # @param [Map<string, int64>] backends the ids of the child backends to their weights [0-10000]
       # @return [NgrokAPI::Models::WeightedBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-create
+      # https://ngrok.com/docs/api-reference/weightedbackends/create
       def create!(description: "", metadata: "", backends: {})
         path = '/backends/weighted'
         replacements = {
@@ -72,7 +72,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-delete
+      # https://ngrok.com/docs/api-reference/weightedbackends/delete
       def delete(id: "")
         path = '/backends/weighted/%{id}'
         replacements = {
@@ -88,7 +88,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::Empty] result from the API request
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-delete
+      # https://ngrok.com/docs/api-reference/weightedbackends/delete
       def delete!(id: "")
         path = '/backends/weighted/%{id}'
         replacements = {
@@ -103,7 +103,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::WeightedBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-get
+      # https://ngrok.com/docs/api-reference/weightedbackends/get
       def get(id: "")
         path = '/backends/weighted/%{id}'
         replacements = {
@@ -121,7 +121,7 @@ module NgrokAPI
       # @param [string] id a resource identifier
       # @return [NgrokAPI::Models::WeightedBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-get
+      # https://ngrok.com/docs/api-reference/weightedbackends/get
       def get!(id: "")
         path = '/backends/weighted/%{id}'
         replacements = {
@@ -140,7 +140,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-list
+      # https://ngrok.com/docs/api-reference/weightedbackends/list
       def list(
         before_id: nil,
         limit: nil,
@@ -170,7 +170,7 @@ module NgrokAPI
       # @param [string] url optional and mutually exclusive from before_id and limit
       # @return [NgrokAPI::Models::Listable] result from the API request
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-list
+      # https://ngrok.com/docs/api-reference/weightedbackends/list
       def list!(
         before_id: nil,
         limit: nil,
@@ -202,7 +202,7 @@ module NgrokAPI
       # @param [Map<string, int64>] backends the ids of the child backends to their weights [0-10000]
       # @return [NgrokAPI::Models::WeightedBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-update
+      # https://ngrok.com/docs/api-reference/weightedbackends/update
       def update(id: "", description: nil, metadata: nil, backends: {})
         path = '/backends/weighted/%{id}'
         replacements = {
@@ -226,7 +226,7 @@ module NgrokAPI
       # @param [Map<string, int64>] backends the ids of the child backends to their weights [0-10000]
       # @return [NgrokAPI::Models::WeightedBackend] result from the API request
       #
-      # https://ngrok.com/docs/api#api-weighted-backends-update
+      # https://ngrok.com/docs/api-reference/weightedbackends/update
       def update!(id: "", description: nil, metadata: nil, backends: {})
         path = '/backends/weighted/%{id}'
         replacements = {

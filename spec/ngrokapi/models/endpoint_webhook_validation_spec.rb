@@ -14,10 +14,11 @@ RSpec.describe NgrokAPI::Models::EndpointWebhookValidation do
       expect(@endpoint_webhook_validation == other).to eq true
     end
   end
-
-  describe "#to_s" do
-    it "stringifies as result.to_s" do
-      expect(@endpoint_webhook_validation.to_s).to eq endpoint_webhook_validation_result.to_s
-    end
+  it "omits secret from log output" do
+    model = described_class.new(attrs: { "secret" => "private-value" })
+    expect(model.to_s).not_to include("private-value")
+    expect(model.inspect).not_to include("private-value")
+    expect(model.secret).to eq("private-value")
+    expect(model.to_h["secret"]).to eq("private-value")
   end
 end

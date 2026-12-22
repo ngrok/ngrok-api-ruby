@@ -1,7 +1,13 @@
 <!-- Code generated for API Clients. DO NOT EDIT. -->
 ## 0.29.0
+* Create, list, get, update, revoke, and delete personal access tokens.
+* Set roles when you create or update service users.
+* Hide tokens, OAuth and OIDC client secrets, and webhook secrets in `to_s` and `inspect` on models that declare these fields.
+* Refresh models from the API response after an update. Failed updates leave local attributes unchanged.
+* Docs: recommend [access tokens](https://ngrok.com/docs/iam/access-tokens) over legacy API keys. `NGROK_API_KEY` accepts either.
 * Add support for `resolves_to` on Reserved Domains.
-* Deprecate API filtering via `id` and `url` query parameters. Please migrate to the filtering syntax described in [API Filtering](https://ngrok.com/docs/api/api-filtering).
+* Remove the `id:` keyword from `endpoints.list` and `endpoints.list!`. Use `filter: 'id == "ep_123"'` instead.
+* Deprecate the `id` and `url` query parameters for filtering. See [API Filtering](https://ngrok.com/docs/api/api-filtering).
 
 ## 0.28.0
 * Add support for CEL filtering when listing resources.

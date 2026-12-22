@@ -14,13 +14,11 @@ RSpec.describe NgrokAPI::Models::Secret do
       expect(@secret == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@secret.to_s).to eq secret_result.to_s
     end
   end
-
   describe "#delete" do
     it "calls delete on the client" do
       expect(@secret.client).to receive(:delete)

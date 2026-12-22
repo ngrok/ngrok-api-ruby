@@ -2066,7 +2066,7 @@
     
 <p>Delete an HTTPS Edge Route by ID</p>
 
-<p><a href="https://ngrok.com/docs/api#api-edges-https-routes-delete">ngrok.com/docs/api#api-edges-https-routes-delete</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/edgeshttpsroutes/delete">ngrok.com/docs/api-reference/edgeshttpsroutes/delete</a></p>
 
 
   </div>
@@ -2080,16 +2080,16 @@
       <pre class="lines">
 
 
-144
-145
-146
-147
-148
-149
-150</pre>
+132
+133
+134
+135
+136
+137
+138</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/ngrokapi/models/https_edge_route.rb', line 144</span>
+      <pre class="code"><span class="info file"># File 'lib/ngrokapi/models/https_edge_route.rb', line 132</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span>
 <span class='rparen'>)</span>
@@ -2177,7 +2177,7 @@
     
 <p>Updates an HTTPS Edge Route by ID. If a module is not specified in the update, it will not be modified. However, each module configuration that is specified will completely replace the existing value. There is no way to delete an existing module via this API, instead use the delete module API.</p>
 
-<p><a href="https://ngrok.com/docs/api#api-edges-https-routes-update">ngrok.com/docs/api#api-edges-https-routes-update</a></p>
+<p><a href="https://ngrok.com/docs/api-reference/edgeshttpsroutes/update">ngrok.com/docs/api-reference/edgeshttpsroutes/update</a></p>
 
 
   </div>
@@ -2236,19 +2236,7 @@
 123
 124
 125
-126
-127
-128
-129
-130
-131
-132
-133
-134
-135
-136
-137
-138</pre>
+126</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/ngrokapi/models/https_edge_route.rb', line 81</span>
@@ -2272,24 +2260,7 @@
   <span class='label'>user_agent_filter:</span> <span class='kw'>nil</span><span class='comma'>,</span>
   <span class='label'>traffic_policy:</span> <span class='kw'>nil</span>
 <span class='rparen'>)</span>
-  <span class='ivar'>@match_type</span> <span class='op'>=</span> <span class='id identifier rubyid_match_type'>match_type</span> <span class='kw'>if</span> <span class='id identifier rubyid_match_type'>match_type</span>
-  <span class='ivar'>@match</span> <span class='op'>=</span> <span class='id identifier rubyid_match'>match</span> <span class='kw'>if</span> <span class='id identifier rubyid_match'>match</span>
-  <span class='ivar'>@description</span> <span class='op'>=</span> <span class='id identifier rubyid_description'>description</span> <span class='kw'>if</span> <span class='id identifier rubyid_description'>description</span>
-  <span class='ivar'>@metadata</span> <span class='op'>=</span> <span class='id identifier rubyid_metadata'>metadata</span> <span class='kw'>if</span> <span class='id identifier rubyid_metadata'>metadata</span>
-  <span class='ivar'>@backend</span> <span class='op'>=</span> <span class='id identifier rubyid_backend'>backend</span> <span class='kw'>if</span> <span class='id identifier rubyid_backend'>backend</span>
-  <span class='ivar'>@ip_restriction</span> <span class='op'>=</span> <span class='id identifier rubyid_ip_restriction'>ip_restriction</span> <span class='kw'>if</span> <span class='id identifier rubyid_ip_restriction'>ip_restriction</span>
-  <span class='ivar'>@circuit_breaker</span> <span class='op'>=</span> <span class='id identifier rubyid_circuit_breaker'>circuit_breaker</span> <span class='kw'>if</span> <span class='id identifier rubyid_circuit_breaker'>circuit_breaker</span>
-  <span class='ivar'>@compression</span> <span class='op'>=</span> <span class='id identifier rubyid_compression'>compression</span> <span class='kw'>if</span> <span class='id identifier rubyid_compression'>compression</span>
-  <span class='ivar'>@request_headers</span> <span class='op'>=</span> <span class='id identifier rubyid_request_headers'>request_headers</span> <span class='kw'>if</span> <span class='id identifier rubyid_request_headers'>request_headers</span>
-  <span class='ivar'>@response_headers</span> <span class='op'>=</span> <span class='id identifier rubyid_response_headers'>response_headers</span> <span class='kw'>if</span> <span class='id identifier rubyid_response_headers'>response_headers</span>
-  <span class='ivar'>@webhook_verification</span> <span class='op'>=</span> <span class='id identifier rubyid_webhook_verification'>webhook_verification</span> <span class='kw'>if</span> <span class='id identifier rubyid_webhook_verification'>webhook_verification</span>
-  <span class='ivar'>@oauth</span> <span class='op'>=</span> <span class='id identifier rubyid_oauth'>oauth</span> <span class='kw'>if</span> <span class='id identifier rubyid_oauth'>oauth</span>
-  <span class='ivar'>@saml</span> <span class='op'>=</span> <span class='id identifier rubyid_saml'>saml</span> <span class='kw'>if</span> <span class='id identifier rubyid_saml'>saml</span>
-  <span class='ivar'>@oidc</span> <span class='op'>=</span> <span class='id identifier rubyid_oidc'>oidc</span> <span class='kw'>if</span> <span class='id identifier rubyid_oidc'>oidc</span>
-  <span class='ivar'>@websocket_tcp_converter</span> <span class='op'>=</span> <span class='id identifier rubyid_websocket_tcp_converter'>websocket_tcp_converter</span> <span class='kw'>if</span> <span class='id identifier rubyid_websocket_tcp_converter'>websocket_tcp_converter</span>
-  <span class='ivar'>@user_agent_filter</span> <span class='op'>=</span> <span class='id identifier rubyid_user_agent_filter'>user_agent_filter</span> <span class='kw'>if</span> <span class='id identifier rubyid_user_agent_filter'>user_agent_filter</span>
-  <span class='ivar'>@traffic_policy</span> <span class='op'>=</span> <span class='id identifier rubyid_traffic_policy'>traffic_policy</span> <span class='kw'>if</span> <span class='id identifier rubyid_traffic_policy'>traffic_policy</span>
-  <span class='ivar'>@client</span><span class='period'>.</span><span class='id identifier rubyid_update'>update</span><span class='lparen'>(</span>
+  <span class='id identifier rubyid_result'>result</span> <span class='op'>=</span> <span class='ivar'>@client</span><span class='period'>.</span><span class='id identifier rubyid_update'>update</span><span class='lparen'>(</span>
     <span class='label'>edge_id:</span> <span class='ivar'>@edge_id</span><span class='comma'>,</span>
     <span class='label'>id:</span> <span class='ivar'>@id</span><span class='comma'>,</span>
     <span class='label'>match_type:</span> <span class='id identifier rubyid_match_type'>match_type</span><span class='comma'>,</span>
@@ -2310,6 +2281,11 @@
     <span class='label'>user_agent_filter:</span> <span class='id identifier rubyid_user_agent_filter'>user_agent_filter</span><span class='comma'>,</span>
     <span class='label'>traffic_policy:</span> <span class='id identifier rubyid_traffic_policy'>traffic_policy</span>
   <span class='rparen'>)</span>
+  <span class='comment'># Non-bang methods return error bodies without a resource ID.
+</span>  <span class='kw'>if</span> <span class='id identifier rubyid_result'>result</span><span class='period'>.</span><span class='id identifier rubyid_id'>id</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_result'>result</span><span class='period'>.</span><span class='id identifier rubyid_id'>id</span> <span class='op'>==</span> <span class='ivar'>@id</span>
+    <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='label'>client:</span> <span class='ivar'>@client</span><span class='comma'>,</span> <span class='label'>attrs:</span> <span class='id identifier rubyid_result'>result</span><span class='period'>.</span><span class='id identifier rubyid_attrs'>attrs</span><span class='rparen'>)</span>
+  <span class='kw'>end</span>
+  <span class='id identifier rubyid_result'>result</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -2321,9 +2297,9 @@
 </div>
 
       <div id="footer">
-  Generated on Fri Jan 23 21:38:03 2026 by
+  Generated on Tue Dec 22 16:01:52 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.36 (ruby-3.3.10).
+  0.9.36 (ruby-3.3.14).
 </div>
 
     </div>

@@ -14,7 +14,6 @@ RSpec.describe NgrokAPI::Models::Tunnel do
       expect(@tunnel == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@tunnel.to_s).to eq tunnel_result.to_s

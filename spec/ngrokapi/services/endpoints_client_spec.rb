@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::EndpointsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @endpoints_client = NgrokAPI::Services::EndpointsClient.new(client: @client)
   end
 
@@ -55,9 +55,9 @@ RSpec.describe NgrokAPI::Services::EndpointsClient do
       data[:metadata] = "New metadata"
       data[:bindings] = "New bindings"
       data[:pooling_enabled] = "New pooling_enabled"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(endpoint_result)
-      result = @endpoints_client.create(
+      result = @endpoints_client.create!(
         url: "New url",
         type: "New type",
         traffic_policy: "New traffic_policy",
@@ -104,9 +104,9 @@ RSpec.describe NgrokAPI::Services::EndpointsClient do
         id: endpoint_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(endpoint_result)
-      result = @endpoints_client.get(
+      result = @endpoints_client.get!(
         id: endpoint_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::Endpoint)
@@ -155,9 +155,9 @@ RSpec.describe NgrokAPI::Services::EndpointsClient do
       data[:metadata] = "New metadata"
       data[:bindings] = "New bindings"
       data[:pooling_enabled] = "New pooling_enabled"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(endpoint_result)
-      result = @endpoints_client.update(
+      result = @endpoints_client.update!(
         id: endpoint_result["id"],
         url: "New url",
         traffic_policy: "New traffic_policy",

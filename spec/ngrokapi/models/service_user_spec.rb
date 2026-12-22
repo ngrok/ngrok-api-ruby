@@ -14,31 +14,15 @@ RSpec.describe NgrokAPI::Models::ServiceUser do
       expect(@service_user == other).to eq true
     end
   end
-
   describe "#to_s" do
     it "stringifies as result.to_s" do
       expect(@service_user.to_s).to eq service_user_result.to_s
     end
   end
-
   describe "#delete" do
     it "calls delete on the client" do
       expect(@service_user.client).to receive(:delete)
       @service_user.delete
-    end
-  end
-
-  describe "#update" do
-    it "calls update on the client" do
-      new_name = 'New name'
-      new_active = 'New active'
-      expect(@service_user.client).to receive(:update)
-      @service_user.update(
-        name: new_name,
-        active: new_active
-      )
-      expect(@service_user.name).to eq new_name
-      expect(@service_user.active).to eq new_active
     end
   end
 end

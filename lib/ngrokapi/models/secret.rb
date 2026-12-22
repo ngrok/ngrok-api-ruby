@@ -54,7 +54,7 @@ module NgrokAPI
       ##
       # Delete a Secret
       #
-      # https://ngrok.com/docs/api#api-secrets-delete
+      # https://ngrok.com/docs/api-reference/secrets/delete
       def delete
         @client.delete(
           id: @id

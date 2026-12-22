@@ -44,7 +44,7 @@ module NgrokAPI
       # purposes of traffic restriction it will be treated as if the IP policy remains
       # but has zero rules.
       #
-      # https://ngrok.com/docs/api#api-ip-policies-delete
+      # https://ngrok.com/docs/api-reference/ippolicies/delete
       def delete
         @client.delete(
           id: @id
@@ -54,18 +54,21 @@ module NgrokAPI
       ##
       # Update attributes of an IP policy by ID
       #
-      # https://ngrok.com/docs/api#api-ip-policies-update
+      # https://ngrok.com/docs/api-reference/ippolicies/update
       def update(
         description: nil,
         metadata: nil
       )
-        @description = description if description
-        @metadata = metadata if metadata
-        @client.update(
+        result = @client.update(
           id: @id,
           description: description,
           metadata: metadata
         )
+        # Non-bang methods return error bodies without a resource ID.
+        if result.id && result.id == @id
+          initialize(client: @client, attrs: result.attrs)
+        end
+        result
       end
     end
   end

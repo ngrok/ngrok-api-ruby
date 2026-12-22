@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::EventSubscriptionsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @event_subscriptions_client = NgrokAPI::Services::EventSubscriptionsClient.new(client: @client)
   end
 
@@ -46,9 +46,9 @@ RSpec.describe NgrokAPI::Services::EventSubscriptionsClient do
       data[:description] = "New description"
       data[:sources] = "New sources"
       data[:destination_ids] = "New destination_ids"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(event_subscription_result)
-      result = @event_subscriptions_client.create(
+      result = @event_subscriptions_client.create!(
         metadata: "New metadata",
         description: "New description",
         sources: "New sources",
@@ -123,9 +123,9 @@ RSpec.describe NgrokAPI::Services::EventSubscriptionsClient do
         id: event_subscription_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(event_subscription_result)
-      result = @event_subscriptions_client.get(
+      result = @event_subscriptions_client.get!(
         id: event_subscription_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::EventSubscription)
@@ -178,9 +178,9 @@ RSpec.describe NgrokAPI::Services::EventSubscriptionsClient do
       data[:description] = "New description"
       data[:sources] = "New sources"
       data[:destination_ids] = "New destination_ids"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(event_subscription_result)
-      result = @event_subscriptions_client.update(
+      result = @event_subscriptions_client.update!(
         id: event_subscription_result["id"],
         metadata: "New metadata",
         description: "New description",

@@ -10,7 +10,7 @@ RSpec.describe NgrokAPI::Services::HTTPResponseBackendsClient do
   end
 
   before(:each) do
-    @client = class_double("HttpClient")
+    @client = instance_double(NgrokAPI::HttpClient)
     @http_response_backends_client = NgrokAPI::Services::HTTPResponseBackendsClient.new(client: @client)
   end
 
@@ -49,9 +49,9 @@ RSpec.describe NgrokAPI::Services::HTTPResponseBackendsClient do
       data[:body] = "New body"
       data[:headers] = "New headers"
       data[:status_code] = "New status_code"
-      expect(@client).to receive(:post).with(path % replacements, data: data).
+      expect(@client).to receive(:post).with(path % replacements, data: data, danger: true).
         and_return(http_response_backend_result)
-      result = @http_response_backends_client.create(
+      result = @http_response_backends_client.create!(
         description: "New description",
         metadata: "New metadata",
         body: "New body",
@@ -127,9 +127,9 @@ RSpec.describe NgrokAPI::Services::HTTPResponseBackendsClient do
         id: http_response_backend_result["id"],
       }
       data = {}
-      expect(@client).to receive(:get).with(path % replacements, data: data).
+      expect(@client).to receive(:get).with(path % replacements, data: data, danger: true).
         and_return(http_response_backend_result)
-      result = @http_response_backends_client.get(
+      result = @http_response_backends_client.get!(
         id: http_response_backend_result["id"]
       )
       expect(result.class).to eq(NgrokAPI::Models::HTTPResponseBackend)
@@ -185,9 +185,9 @@ RSpec.describe NgrokAPI::Services::HTTPResponseBackendsClient do
       data[:body] = "New body"
       data[:headers] = "New headers"
       data[:status_code] = "New status_code"
-      expect(@client).to receive(:patch).with(path % replacements, data: data).
+      expect(@client).to receive(:patch).with(path % replacements, data: data, danger: true).
         and_return(http_response_backend_result)
-      result = @http_response_backends_client.update(
+      result = @http_response_backends_client.update!(
         id: http_response_backend_result["id"],
         description: "New description",
         metadata: "New metadata",
