@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    ngrok-api (0.29.0)
+    ngrok-api (0.30.0)
 
 GEM
   remote: https://rubygems.org/
